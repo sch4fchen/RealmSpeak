@@ -12,6 +12,7 @@ import com.robin.game.objects.GameObject;
 import com.robin.general.swing.DieRoller;
 import com.robin.general.swing.FrameManager;
 import com.robin.general.swing.IconGroup;
+import com.robin.magic_realm.components.CharacterActionChitComponent;
 import com.robin.magic_realm.components.MonsterChitComponent;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.utility.Constants;
@@ -152,6 +153,10 @@ public class TransmorphEffect implements ISpellEffect {
 				// Clear the list
 				spell.setBoolean(Constants.ACTIVATED_ITEMS,false);
 			}
+			
+			if (spell.getCaster().isCharacter()) {
+				applyWither(spell.getCaster());
+			}
 		}
 		else if ("roll".equals(transmorph) || "mist".equals(transmorph) || "statue".equals(transmorph)) {
 			if (target.isCharacter()) {
@@ -207,12 +212,27 @@ public class TransmorphEffect implements ISpellEffect {
 					}
 				}
 			}
+			
+			if (target.isCharacter()) {
+				applyWither(new CharacterWrapper(target.getGameObject()));
+			}
 		}
 		if (spell.getGameObject().hasThisAttribute(Constants.ONLY_MOVE)) {
 			target.getGameObject().removeThisAttribute(Constants.ONLY_MOVE);
 		}
 	}
 	
+	private static void applyWither(CharacterWrapper character) {
+		if (character.hasCurse(Constants.WITHER) && !character.isNullifiedCurses() && !character.immuneToCurses()) {
+			ArrayList<CharacterActionChitComponent> toFatigue = new ArrayList<>();
+			toFatigue.addAll(character.getActiveEffortChits());
+			toFatigue.addAll(character.getAlertedChits());
+			toFatigue.addAll(character.getColorChits());
+			for (CharacterActionChitComponent chit : toFatigue) {
+				chit.makeFatigued();
+			}
+		}
+	}
 	public static GameObject prepareTransformation(String transformName, RealmComponent target, SpellWrapper spell, JFrame frame){
 		GameData data = spell.getGameObject().getGameData();
 		GameObject trans = data.createNewObject();
