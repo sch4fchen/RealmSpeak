@@ -5193,7 +5193,9 @@ public class CharacterWrapper extends GameObjectWrapper {
 			charFam.setPlayerEmail(getPlayerEmail());
 			charFam.setWantsCombat(false); // same default
 			TileLocation tl = getCurrentLocation();
-			tl.clearing.add(charFam.getGameObject(),null);
+			if (tl!=null) {
+				tl.clearing.add(charFam.getGameObject(),null);
+			}
 			RealmComponent rc = RealmComponent.getRealmComponent(charFam.getGameObject());
 			
 			addMinion(familiar);
