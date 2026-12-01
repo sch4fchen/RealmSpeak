@@ -519,7 +519,10 @@ public class TileComponent extends ChitComponent {
 	}
 
 	public ClearingDetail getClearing(int clearingNum) {
-		for (ClearingDetail clearing : clearings[getFacingIndex()]) {
+		// Use actual game state (not the shift-preview visual flag) so a mouseover flip
+		// cannot affect game-logic queries like spellCanEnergize().
+		int gameIndex = isLightSideUp() ? NORMAL_INDEX : ENCHANTED_INDEX;
+		for (ClearingDetail clearing : clearings[gameIndex]) {
 			if (clearing.getNum() == clearingNum) {
 				return clearing;
 			}
