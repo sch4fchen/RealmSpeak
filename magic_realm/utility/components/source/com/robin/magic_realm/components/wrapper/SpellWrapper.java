@@ -878,8 +878,8 @@ public class SpellWrapper extends GameObjectWrapper implements BattleChit {
 		return affectTargets(parent,theGame,expireImmediately,true,simultaneousSpells);
 	}
 	private ArrayList<String> affectTargets(JFrame parent,GameWrapper theGame,boolean expireImmediately, boolean includeNullifyEffects, ArrayList<SpellWrapper> simultaneousSpells) {
-		if (getBoolean(SPELL_AFFECTED)) {
-			// Don't affect twice in a row!!
+		if (getBoolean(SPELL_AFFECTED) && !isInert()) {
+			// Don't affect twice in a row!! (If INERT+AFFECTED are both set, that's an inconsistent state — allow re-energize to self-heal it.)
 			return null;
 		}
 		if (parent==null) {

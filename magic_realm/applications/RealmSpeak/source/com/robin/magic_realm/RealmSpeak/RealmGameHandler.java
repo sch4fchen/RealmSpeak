@@ -586,7 +586,7 @@ public class RealmGameHandler extends RealmSpeakInternalFrame {
 			}
 			
 			QuestRequirementParams params = new QuestRequirementParams();
-			if (ch.testQuestRequirements(null, params)) {
+			if (ch.testQuestRequirements((JFrame) SwingUtilities.getWindowAncestor(this), params)) {
 				updateGlobalChat();
 			}
 			if (hostPrefs.hasPref(Constants.SR_DEDUCT_VPS) && !hostPrefs.hasPref(Constants.EXP_DEVELOPMENT_SR)) {
@@ -2104,7 +2104,7 @@ public class RealmGameHandler extends RealmSpeakInternalFrame {
 
 		updatePickFrame();
 
-		// Energize permanent spells
+		// Energize permanent spells as needed (e.g. when a color chit is played mid-turn)
 		SpellMasterWrapper spellMaster = SpellMasterWrapper.getSpellMaster(client.getGameData());
 		spellMaster.energizePermanentSpells(getMainFrame(), game);
 
