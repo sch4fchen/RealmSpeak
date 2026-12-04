@@ -181,7 +181,7 @@ public class TileComponent extends ChitComponent {
 	}
 
 	public boolean isEnchanted() {
-		return !isLightSideUp();
+		return getFacingIndex()==ENCHANTED_INDEX;
 	}
 
 	public int getFacingIndex() {
