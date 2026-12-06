@@ -1934,8 +1934,8 @@ public class CharacterWrapper extends GameObjectWrapper {
 	}
 	
 	public TileComponent getCurrentTile() {
-		TileComponent tile = (TileComponent)RealmComponent.getRealmComponent(getGameObject().getHeldBy());
-		return tile;
+		RealmComponent rc = RealmComponent.getRealmComponent(getGameObject().getHeldBy());
+		return (rc instanceof TileComponent) ? (TileComponent) rc : null;
 	}
 	public void moveToLocation(JFrame frame,TileLocation location) {
 		// Clear out any plain sight items
