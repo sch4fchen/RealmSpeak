@@ -53,7 +53,9 @@ public class SummonAidEffect implements ISpellEffect {
 
 	@Override
 	public void unapply(SpellEffectContext context) {
-		long id = Long.parseLong(context.Spell.getGameObject().getThisAttribute("SummonedNative"));
+		String summonedIdStr = context.Spell.getGameObject().getThisAttribute("SummonedNative");
+		if (summonedIdStr == null) return; // spell expired/cancelled before a native was summoned
+		long id = Long.parseLong(summonedIdStr);
 		
 		GameObject buddy = context.getGameData().getGameObjects().stream()
 							.filter(go -> go.equalsId(id))
