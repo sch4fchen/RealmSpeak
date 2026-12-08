@@ -393,9 +393,9 @@ public class DenizenCombatSheet extends CombatSheet {
 						hotspotHash.put(Integer.valueOf(POS_DEFENDER_BOX1),title);
 					}
 				}
-				// Hireling assign — check all attacker positions, not just BOX1 (in rounds 2+ attackers may be in BOX2/3 from the prior position step)
+				// Hireling assign — check all attacker positions (unpositioned=POS_ATTACKERS, positioned=BOX1/2/3)
 				if (isOwnedByActive
-						&& (layoutHash.get(Integer.valueOf(POS_ATTACKERS))!=null || !getAllBoxListFromLayout(POS_ATTACKERS_BOX1).isEmpty())
+						&& !getAllBoxListsFromLayout(new Integer[]{POS_ATTACKERS,POS_ATTACKERS_BOX1,POS_ATTACKERS_BOX2,POS_ATTACKERS_BOX3}).isEmpty()
 						&& sheetOwner.getTarget()==null
 						&& sheetOwner.get2ndTarget()==null) {
 					hotspotHash.put(Integer.valueOf(POS_DEFENDER_TARGET_BOX3),sheetOwner.getGameObject().getName()+" Target");
@@ -708,8 +708,9 @@ public class DenizenCombatSheet extends CombatSheet {
 			case POS_DEFENDER_TARGET_DUCK_THRUST:
 				if (combatFrame.getActionState()==Constants.COMBAT_ASSIGN) {
 					if (sheetOwner.getTarget()==null && sheetOwner.get2ndTarget()==null) {
-						// Assign Target for denizen (sheetOwner)
-						combatFrame.assignTarget(sheetOwner,layoutHash.getList(Integer.valueOf(POS_ATTACKERS_BOX1)));
+						// Assign Target for denizen (sheetOwner) — include all attacker positions (unpositioned + boxed)
+						ArrayList<RealmComponent> attackers = getAllBoxListsFromLayout(new Integer[]{POS_ATTACKERS,POS_ATTACKERS_BOX1,POS_ATTACKERS_BOX2,POS_ATTACKERS_BOX3});
+						combatFrame.assignTarget(sheetOwner,attackers);
 						updateLayout(); // so target can move to new box, if needed
 						repaint();
 					}
