@@ -1219,9 +1219,9 @@ public class ActionRow {
 						}
 					}
 					
+					boolean walkingTheWoods = (path==null || character.usesWalkingTheWoods(path)) && character.canWalkWoods(current.tile,current.clearing,location.clearing);
 					if (hostPrefs.hasPref(Constants.SR_ADV_GROUNDED_MISSIONS_AND_TASKS)) {
-						if (!character.moveRandomly() && !magicPath && !gates && !pathfinder && (!current.isTileOnly() || current.isFlying()) &&
-								(path==null || character.usesWalkingTheWoods(path)) && character.canWalkWoods(current.tile,current.clearing,location.clearing)) {
+						if (!character.moveRandomly() && !magicPath && !gates && !pathfinder && (!current.isTileOnly() || current.isFlying()) && walkingTheWoods) {
 							for (GameObject item:character.getInventory()) {
 								if (RealmComponent.getRealmComponent(item).isGoldSpecial()) {
 									GoldSpecialChitComponent gs = (GoldSpecialChitComponent)RealmComponent.getRealmComponent(item);
@@ -1291,14 +1291,22 @@ public class ActionRow {
 					}
 					
 					for (CharacterWrapper follower :  actionFollowers) {
-						if ((!overridePath && !offroadTravel) || path!=null || gates) {
+						if (((!overridePath||walkingTheWoods) && !offroadTravel) || path!=null || gates) {
 							if (follower.canFollow()) {
-								follower.moveToLocation(gameHandler.getMainFrame(),location);
-								// Followers ALWAYS learn secrets (unless walking woods...?)
-								if (!overridePath && !offroadTravel) {
-									follower.updatePathKnowledge(path);
-									if (reverse!=null) {
-										follower.updatePathKnowledge(reverse);
+								boolean followerMovesWithGuide = true;
+								if (walkingTheWoods && path == null) {
+									if (!follower.canWalkWoods(current.tile,current.clearing,location.clearing)) {
+										followerMovesWithGuide = false;
+									}
+								}
+								if (followerMovesWithGuide) {
+									follower.moveToLocation(gameHandler.getMainFrame(),location);
+									// Followers ALWAYS learn secrets
+									if ((!overridePath||walkingTheWoods) && !offroadTravel) {
+										follower.updatePathKnowledge(path);
+										if (reverse!=null) {
+											follower.updatePathKnowledge(reverse);
+										}
 									}
 								}
 								if (gates) {
@@ -1345,7 +1353,7 @@ public class ActionRow {
 					if (magicPath) {
 						result = result+" (using Magic Path)";
 					}
-					if (!overridePath && !offroadTravel && !current.isBetweenClearings() && (path.isNarrow() || (reverse!=null && reverse.isNarrow()))) {
+					if ((!overridePath||walkingTheWoods) && !offroadTravel && !current.isBetweenClearings() && (path.isNarrow() || (reverse!=null && reverse.isNarrow()))) {
 						// Other characters in the same clearing who have found hidden enemies
 						// for the day should gain a discovery when this move occurs (on either end of the path!)
 						// Exception: minions (Familiar, Phantasm) cannot be spied on per MR rules.

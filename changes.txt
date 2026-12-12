@@ -27,6 +27,7 @@ BUGS/ISSUES:
 # Fix crash, causing monster blocking to be skipped on narrow paths
 # Fix Liquid Metal as oneshot
 # Fix Wither curse after removing a transmorph spell
+# Fix followers learning road knowledge when following a beast walking the woods
 
 Version 1.2.6.6
 NEW FEATURES:
