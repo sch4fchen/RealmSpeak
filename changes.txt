@@ -18,6 +18,7 @@ NEW FEATURES:
 QUEST UPDATE:
 # QuestRequirementDiscovery: add guilds to discovery list
 # Update to guild guest G15 Knight's Tactics
+# Update to guild guest G04 Visit the Thief Guild
 BUGS/ISSUES:
 # Familiar can not not be spied on or grant path discovery
 # Fix re-energizing self-targeted inert permanent spells blocked in combat
