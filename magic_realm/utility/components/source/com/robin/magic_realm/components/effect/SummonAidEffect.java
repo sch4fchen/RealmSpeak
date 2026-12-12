@@ -6,6 +6,7 @@ import java.util.function.Predicate;
 
 import com.robin.game.objects.GameObject;
 import com.robin.general.util.Extensions;
+import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.attribute.RelationshipType;
 import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.utility.SetupCardUtility;
@@ -29,15 +30,16 @@ public class SummonAidEffect implements ISpellEffect {
 		//find all possible groups to summon from
 		ArrayList<String>friends = character.getRelationshipList(Constants.GAME_RELATIONSHIP, RelationshipType.FRIENDLY);
 		ArrayList<String>allies = character.getRelationshipList(Constants.GAME_RELATIONSHIP, RelationshipType.ALLY);
-		Predicate<GameObject>notdead = go -> {
+		Predicate<GameObject> available = go -> {
 				CharacterWrapper cw = new CharacterWrapper(go);
-				return !cw.isDead() && cw.getCurrentTile() != null;
+				RealmComponent rc = RealmComponent.getRealmComponent(go);
+				return !cw.isDead() && rc.getOwnerId() == null;
 		};
-		
+
 		//find a guy to summon
 		Optional<GameObject>buddy = Extensions.coalesce(
-				SpellUtility.findNativeFromTheseGroups(allies, notdead, context.Game),
-				SpellUtility.findNativeFromTheseGroups(friends, notdead, context.Game));
+				SpellUtility.findNativeFromTheseGroups(allies, available, context.Game),
+				SpellUtility.findNativeFromTheseGroups(friends, available, context.Game));
 		
 		if(!buddy.isPresent()){
 			//no one to summon
@@ -53,7 +55,9 @@ public class SummonAidEffect implements ISpellEffect {
 
 	@Override
 	public void unapply(SpellEffectContext context) {
-		long id = Long.parseLong(context.Spell.getGameObject().getThisAttribute("SummonedNative"));
+		String summonedIdStr = context.Spell.getGameObject().getThisAttribute("SummonedNative");
+		if (summonedIdStr == null) return; // spell expired/cancelled before a native was summoned
+		long id = Long.parseLong(summonedIdStr);
 		
 		GameObject buddy = context.getGameData().getGameObjects().stream()
 							.filter(go -> go.equalsId(id))
