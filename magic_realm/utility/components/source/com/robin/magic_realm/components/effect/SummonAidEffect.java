@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Optional;
 import java.util.function.Predicate;
 
+import javax.swing.JOptionPane;
+
 import com.robin.game.objects.GameObject;
 import com.robin.general.util.Extensions;
 import com.robin.magic_realm.components.RealmComponent;
@@ -21,6 +23,7 @@ public class SummonAidEffect implements ISpellEffect {
 		
 		//This spell requires 1 gold as a "sacrifice"
 		if(character.getGold() < 1){
+			JOptionPane.showMessageDialog(context.Parent, "Summon Aid failed: requires 1 gold to cast.", "Summon Aid", JOptionPane.WARNING_MESSAGE);
 			context.Spell.expireSpell();
 			return;
 		}
@@ -35,14 +38,14 @@ public class SummonAidEffect implements ISpellEffect {
 				RealmComponent rc = RealmComponent.getRealmComponent(go);
 				return !cw.isDead() && rc.getOwnerId() == null;
 		};
-
+		
 		//find a guy to summon
 		Optional<GameObject>buddy = Extensions.coalesce(
 				SpellUtility.findNativeFromTheseGroups(allies, available, context.Game),
 				SpellUtility.findNativeFromTheseGroups(friends, available, context.Game));
 		
 		if(!buddy.isPresent()){
-			//no one to summon
+			JOptionPane.showMessageDialog(context.Parent, "Summon Aid failed: no available friendly or allied natives to summon.", "Summon Aid", JOptionPane.WARNING_MESSAGE);
 			context.Spell.cancelSpell();
 			return;
 		}
