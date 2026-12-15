@@ -378,24 +378,29 @@ public class DenizenCombatSheet extends CombatSheet {
 						|| (combatFrame.getActiveParticipant().get2ndTarget()==null && combatFrame.getActiveParticipant().isCharacter() && (new CharacterWrapper(combatFrame.getActiveParticipant().getGameObject())).getActiveWeapons() !=null && (new CharacterWrapper(combatFrame.getActiveParticipant().getGameObject())).getActiveWeapons().size() > 1)) 
 						&& (spell==null || battleMage)) {
 					String title = combatFrame.getActiveCharacter().getGameObject().getName()+" Target";
-					if (containsEnemy(
-							combatFrame.getActiveParticipant(),
-							layoutHash.getList(Integer.valueOf(POS_ATTACKERS_BOX1)))) {
+					// Unpositioned attackers (Round 1 / just-lured) sit in POS_ATTACKERS, not in a box
+					ArrayList<RealmComponent> unposAttackers = getAllBoxListsFromLayout(new Integer[]{POS_ATTACKERS});
+					ArrayList<RealmComponent> posAttackers = getAllBoxListsFromLayout(new Integer[]{POS_ATTACKERS_BOX1,POS_ATTACKERS_BOX2,POS_ATTACKERS_BOX3});
+					if (containsEnemy(combatFrame.getActiveParticipant(), unposAttackers)) {
+						hotspotHash.put(Integer.valueOf(POS_ATTACKERS),title);
+					}
+					if (containsEnemy(combatFrame.getActiveParticipant(), posAttackers)) {
 						hotspotHash.put(Integer.valueOf(POS_ATTACKERS_BOX1),title);
 					}
-					if (containsEnemy(
-							combatFrame.getActiveParticipant(),
-							layoutHash.getList(Integer.valueOf(POS_DEFENDER_TARGET_BOX3)))) {
-						hotspotHash.put(Integer.valueOf(POS_DEFENDER_TARGET_BOX3),title);
+					// Denizen in the HQ's target area: visible in secret/unpositioned slot on non-owner view
+					for (Integer dtPos : new Integer[]{POS_DEFENDER_TARGETS,POS_DEFENDER_TARGET_BOX1,POS_DEFENDER_TARGET_BOX2,POS_DEFENDER_TARGET_BOX3}) {
+						if (containsEnemy(combatFrame.getActiveParticipant(), getAllBoxListsFromLayout(new Integer[]{dtPos}))) {
+							hotspotHash.put(dtPos,title);
+						}
 					}
 					RealmComponent sheetOwnerOwner = sheetOwner.getOwner();
 					if (combatFrame.allowsTreachery() || !combatFrame.getActiveParticipant().equals(sheetOwnerOwner)) {
 						hotspotHash.put(Integer.valueOf(POS_DEFENDER_BOX1),title);
 					}
 				}
-				// Hireling assign — check all attacker positions, not just BOX1 (in rounds 2+ attackers may be in BOX2/3 from the prior position step)
+				// Hireling assign — check all attacker positions (unpositioned=POS_ATTACKERS, positioned=BOX1/2/3)
 				if (isOwnedByActive
-						&& (layoutHash.get(Integer.valueOf(POS_ATTACKERS))!=null || !getAllBoxListFromLayout(POS_ATTACKERS_BOX1).isEmpty())
+						&& !getAllBoxListsFromLayout(new Integer[]{POS_ATTACKERS,POS_ATTACKERS_BOX1,POS_ATTACKERS_BOX2,POS_ATTACKERS_BOX3}).isEmpty()
 						&& sheetOwner.getTarget()==null
 						&& sheetOwner.get2ndTarget()==null) {
 					hotspotHash.put(Integer.valueOf(POS_DEFENDER_TARGET_BOX3),sheetOwner.getGameObject().getName()+" Target");
@@ -583,6 +588,13 @@ public class DenizenCombatSheet extends CombatSheet {
 			return;
 		}
 		switch(index) {
+			case POS_ATTACKERS:
+				if (combatFrame.getActionState()==Constants.COMBAT_ASSIGN) {
+					// Assign Target for character — unpositioned attacker area (Round 1 / just-lured)
+					combatFrame.assignTarget(filterEnemies(combatFrame.getActiveParticipant(),
+						getAllBoxListsFromLayout(new Integer[]{POS_ATTACKERS,POS_ATTACKERS_BOX1,POS_ATTACKERS_BOX2,POS_ATTACKERS_BOX3})));
+				}
+				break;
 			case POS_ATTACKERS_BOX1:
 			case POS_ATTACKERS_BOX2:
 			case POS_ATTACKERS_BOX3:
@@ -595,8 +607,9 @@ public class DenizenCombatSheet extends CombatSheet {
 					combatFrame.updateRandomAssignment();
 				}
 				else if (combatFrame.getActionState()==Constants.COMBAT_ASSIGN) {
-					// Assign Target for character
-					combatFrame.assignTarget(filterEnemies(combatFrame.getActiveParticipant(),layoutHash.getList(Integer.valueOf(POS_ATTACKERS_BOX1))));
+					// Assign Target for character — include unpositioned attackers too
+					combatFrame.assignTarget(filterEnemies(combatFrame.getActiveParticipant(),
+						getAllBoxListsFromLayout(new Integer[]{POS_ATTACKERS,POS_ATTACKERS_BOX1,POS_ATTACKERS_BOX2,POS_ATTACKERS_BOX3})));
 				}
 				else if (combatFrame.getActionState()==Constants.COMBAT_POSITIONING) {
 					ArrayList<RealmComponent> list = getAllBoxListFromLayout(POS_ATTACKERS_BOX1);
@@ -697,6 +710,14 @@ public class DenizenCombatSheet extends CombatSheet {
 					combatFrame.assignTarget(list);
 				}
 				break;
+			case POS_DEFENDER_TARGETS:
+				if (combatFrame.getActionState()==Constants.COMBAT_ASSIGN) {
+					// Unpositioned defender-target slot: shown here on non-owner view due to secrecy.
+					// HQ already has a target (placed there by Random Assignment); character assigns to it.
+					combatFrame.assignTarget(filterEnemies(combatFrame.getActiveParticipant(),
+						getAllBoxListsFromLayout(new Integer[]{POS_DEFENDER_TARGETS,POS_DEFENDER_TARGET_BOX1,POS_DEFENDER_TARGET_BOX2,POS_DEFENDER_TARGET_BOX3})));
+				}
+				break;
 			case POS_DEFENDER_TARGET_BOX1:
 			case POS_DEFENDER_TARGET_BOX2:
 			case POS_DEFENDER_TARGET_BOX3:
@@ -708,14 +729,16 @@ public class DenizenCombatSheet extends CombatSheet {
 			case POS_DEFENDER_TARGET_DUCK_THRUST:
 				if (combatFrame.getActionState()==Constants.COMBAT_ASSIGN) {
 					if (sheetOwner.getTarget()==null && sheetOwner.get2ndTarget()==null) {
-						// Assign Target for denizen (sheetOwner)
-						combatFrame.assignTarget(sheetOwner,layoutHash.getList(Integer.valueOf(POS_ATTACKERS_BOX1)));
+						// Assign Target for denizen (sheetOwner) — include all attacker positions (unpositioned + boxed)
+						ArrayList<RealmComponent> attackers = getAllBoxListsFromLayout(new Integer[]{POS_ATTACKERS,POS_ATTACKERS_BOX1,POS_ATTACKERS_BOX2,POS_ATTACKERS_BOX3});
+						combatFrame.assignTarget(sheetOwner,attackers);
 						updateLayout(); // so target can move to new box, if needed
 						repaint();
 					}
 					else {
-						// Assign Target for character from defenders target box
-						combatFrame.assignTarget(layoutHash.getList(Integer.valueOf(POS_DEFENDER_TARGET_BOX3)));
+						// Assign Target for character from defenders target area (all positions)
+						combatFrame.assignTarget(filterEnemies(combatFrame.getActiveParticipant(),
+							getAllBoxListsFromLayout(new Integer[]{POS_DEFENDER_TARGETS,POS_DEFENDER_TARGET_BOX1,POS_DEFENDER_TARGET_BOX2,POS_DEFENDER_TARGET_BOX3})));
 					}
 				}
 				else if (combatFrame.getActionState()==Constants.COMBAT_POSITIONING) {
