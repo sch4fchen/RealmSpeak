@@ -10,10 +10,10 @@ import java.nio.file.*;
 
 /**
  * Modal dialog for the full update flow:
- *   1. "Checking…" spinner
+ *   1. "Checking" spinner
  *   2. Update-available details + buttons
  *   3. Download progress bar
- *   4. "Restarting…" label then System.exit
+ *   4. "Restarting" label then System.exit
  *
  * All network/file I/O runs on a background thread; UI updates hop to the EDT.
  *
@@ -30,7 +30,7 @@ public class UpdateDialog extends JDialog {
 	 * If no source is configured, shows an informational message instead.
 	 */
 	public static void showUpdateDialog(Frame owner) {
-		UpdateSource source = resolveSource();
+		ManifestUpdateSource source = resolveSource();
 		if (source == null) {
 			JTextPane msg = new JTextPane();
 				msg.setContentType("text/html");
@@ -50,13 +50,13 @@ public class UpdateDialog extends JDialog {
 		dlg.setVisible(true);
 	}
 
-	private static UpdateSource resolveSource() {
+	private static ManifestUpdateSource resolveSource() {
 		Path configFile = AppUpdater.getInstallDir().resolve(UPDATE_SOURCE_FILE);
 		if (Files.exists(configFile)) {
 			try {
-				String content = Files.readString(configFile, StandardCharsets.UTF_8);
+				String content = new String(Files.readAllBytes(configFile), StandardCharsets.UTF_8);
 				String manifestUrl = parseConfigKey(content, "manifest_url");
-				if (manifestUrl != null && !manifestUrl.isBlank()) {
+				if (manifestUrl != null && !manifestUrl.trim().isEmpty()) {
 					return new ManifestUpdateSource(manifestUrl);
 				}
 			} catch (IOException ignored) {
@@ -80,8 +80,8 @@ public class UpdateDialog extends JDialog {
 
 	// ---- instance ----
 
-	private final UpdateSource source;
-	private final JLabel statusLabel = new JLabel("Checking for updates…", SwingConstants.CENTER);
+	private final ManifestUpdateSource source;
+	private final JLabel statusLabel = new JLabel("Checking for updates...", SwingConstants.CENTER);
 	private final JTextArea releaseNotes = new JTextArea(8, 50);
 	private final JScrollPane notesScroll = new JScrollPane(releaseNotes);
 	private final JProgressBar progressBar = new JProgressBar(0, 100);
@@ -94,7 +94,7 @@ public class UpdateDialog extends JDialog {
 	private UpdateInfo pendingUpdate;
 	private String releasePageUrl;
 
-	public UpdateDialog(Frame owner, UpdateSource source) {
+	public UpdateDialog(Frame owner, ManifestUpdateSource source) {
 		super(owner, "Check for Updates (" + source.getSourceName() + ")", true);
 		this.source = source;
 		buildUI();
@@ -143,7 +143,7 @@ public class UpdateDialog extends JDialog {
 	}
 
 	private void showChecking() {
-		statusLabel.setText("Checking for updates…");
+		statusLabel.setText("Checking for updates...");
 		notesScroll.setVisible(false);
 		progressBar.setVisible(false);
 		updateButton.setVisible(false);
@@ -184,13 +184,13 @@ public class UpdateDialog extends JDialog {
 		pendingUpdate = info;
 		releasePageUrl = info.releasePageUrl;
 		statusLabel.setText("<html>Update available: <b>" + info.tag + "</b> &nbsp; (current: " + currentTag + ")</html>");
-		releaseNotes.setText(info.releaseNotes.isBlank() ? "(no release notes)" : info.releaseNotes);
+		releaseNotes.setText((info.releaseNotes==null || info.releaseNotes.trim().isEmpty()) ? "(no release notes)" : info.releaseNotes);
 		releaseNotes.setCaretPosition(0);
 		notesScroll.setVisible(true);
 		progressBar.setVisible(false);
 		updateButton.setVisible(true);
 		// Only show page link when a URL is actually provided
-		viewButton.setVisible(releasePageUrl != null && !releasePageUrl.isBlank());
+		viewButton.setVisible(releasePageUrl != null && !releasePageUrl.trim().isEmpty());
 		cancelButton.setText("Cancel");
 		pack();
 	}
@@ -210,7 +210,7 @@ public class UpdateDialog extends JDialog {
 		updateButton.setEnabled(false);
 		viewButton.setEnabled(false);
 		cancelButton.setEnabled(false);
-		statusLabel.setText("Downloading " + pendingUpdate.tag + "…");
+		statusLabel.setText("Downloading " + pendingUpdate.tag + "...");
 		notesScroll.setVisible(false);
 		progressBar.setValue(0);
 		progressBar.setString("0%");
@@ -224,7 +224,7 @@ public class UpdateDialog extends JDialog {
 				AppUpdater.download(info.downloadUrl, tempZip, pct -> SwingUtilities.invokeLater(() -> {
 					if (pct < 0) {
 						progressBar.setIndeterminate(true);
-						progressBar.setString("Downloading…");
+						progressBar.setString("Downloading...");
 					} else {
 						progressBar.setIndeterminate(false);
 						progressBar.setValue(pct);
@@ -234,12 +234,12 @@ public class UpdateDialog extends JDialog {
 				SwingUtilities.invokeLater(() -> {
 					progressBar.setIndeterminate(false);
 					progressBar.setValue(100);
-					progressBar.setString("Installing…");
-					statusLabel.setText("Installing…");
+					progressBar.setString("Installing...");
+					statusLabel.setText("Installing...");
 				});
 				Path installDir = AppUpdater.getInstallDir();
 				SwingUtilities.invokeLater(() -> {
-					statusLabel.setText("<html>Restarting RealmSpeak…<br><small>" + installDir.toAbsolutePath() + "</small></html>");
+					statusLabel.setText("<html>Restarting RealmSpeak...<br><small>" + installDir.toAbsolutePath() + "</small></html>");
 					progressBar.setVisible(false);
 					pack();
 				});

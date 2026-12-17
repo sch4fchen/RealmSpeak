@@ -19,12 +19,12 @@ import java.util.Optional;
  *   version=1267
  *   url=https://example.com/RealmSpeak1267.zip
  *   notes=Optional release notes
- *   page_url=https://example.com/release-page  (optional)
+ *   page_url=https://example.com/release-page
  * </pre>
  *
  * Required keys: version, url. Optional: notes, page_url.
  */
-public class ManifestUpdateSource implements UpdateSource {
+public class ManifestUpdateSource {
 
 	private final String manifestUrl;
 
@@ -32,7 +32,6 @@ public class ManifestUpdateSource implements UpdateSource {
 		this.manifestUrl = manifestUrl;
 	}
 
-	@Override
 	public String getSourceName() {
 		try {
 			return new URL(manifestUrl).getHost();
@@ -41,7 +40,6 @@ public class ManifestUpdateSource implements UpdateSource {
 		}
 	}
 
-	@Override
 	public Optional<UpdateInfo> checkForUpdate(String currentTag) throws IOException {
 		String content = fetchManifest();
 		String version = parseKey(content, "version");
@@ -82,13 +80,12 @@ public class ManifestUpdateSource implements UpdateSource {
 			byte[] chunk = new byte[4096];
 			int n;
 			while ((n = in.read(chunk)) != -1) buf.write(chunk, 0, n);
-			return buf.toString(StandardCharsets.UTF_8);
+			return buf.toString(StandardCharsets.UTF_8.toString());
 		} finally {
 			conn.disconnect();
 		}
 	}
 
-	/** Returns the value for the given key, or null if the key is absent. */
 	private static String parseKey(String content, String key) {
 		for (String line : content.split("\\r?\\n")) {
 			line = line.trim();

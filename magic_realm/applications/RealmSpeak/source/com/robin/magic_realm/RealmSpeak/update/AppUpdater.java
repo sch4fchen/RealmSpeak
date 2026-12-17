@@ -17,9 +17,9 @@ public class AppUpdater {
 	/** Returns the directory containing RealmSpeakFull.jar (the install dir). */
 	public static Path getInstallDir() {
 		try {
-			return Path.of(AppUpdater.class.getProtectionDomain().getCodeSource().getLocation().toURI()).getParent();
+			return Paths.get(AppUpdater.class.getProtectionDomain().getCodeSource().getLocation().toURI()).getParent();
 		} catch (Exception e) {
-			return Path.of(".").toAbsolutePath().normalize();
+			return Paths.get(".").toAbsolutePath().normalize();
 		}
 	}
 
@@ -29,7 +29,7 @@ public class AppUpdater {
 	}
 
 	/**
-	 * Downloads url to destFile, calling progressCallback with percent complete (0–100).
+	 * Downloads url to destFile, calling progressCallback with percent complete (0-100).
 	 * progressCallback receives -1 if content-length is unknown.
 	 */
 	public static void download(String urlString, Path destFile, Consumer<Integer> progressCallback) throws IOException {
@@ -150,13 +150,12 @@ public class AppUpdater {
 	private static void launchUnixScript(Path installDir) throws IOException {
 		Path script = Files.createTempFile("rs_update_", ".sh");
 		String cp = "mail.jar:activation.jar:RealmSpeakFull.jar";
-		Files.writeString(script,
-				"#!/bin/bash\n"
+		String content = "#!/bin/bash\n"
 				+ "sleep 3\n"
 				+ "cd \"" + installDir.toAbsolutePath() + "\"\n"
 				+ "java -Xms1g -Xmx4g -XX:+UseG1GC -XX:MaxGCPauseMillis=100 "
-				+ "-cp \"" + cp + "\" com.robin.magic_realm.RealmSpeak.RealmSpeakFrame &\n",
-				StandardCharsets.UTF_8);
+				+ "-cp \"" + cp + "\" com.robin.magic_realm.RealmSpeak.RealmSpeakFrame &\n";
+		Files.write(script, content.getBytes(StandardCharsets.UTF_8));
 		script.toFile().setExecutable(true);
 		new ProcessBuilder("/bin/bash", script.toAbsolutePath().toString()).inheritIO().start();
 	}
@@ -166,15 +165,14 @@ public class AppUpdater {
 		String install = installDir.toAbsolutePath().toString();
 		String stage   = staging.toAbsolutePath().toString();
 		String cp = "mail.jar;activation.jar;RealmSpeakFull.jar";
-		Files.writeString(script,
-				"@echo off\r\n"
+		String content = "@echo off\r\n"
 				+ "timeout /t 3 /nobreak > nul\r\n"
 				+ "robocopy \"" + stage + "\" \"" + install + "\" /E /IS /IT /IM > nul\r\n"
 				+ "rd /s /q \"" + stage + "\"\r\n"
 				+ "cd /d \"" + install + "\"\r\n"
 				+ "start javaw -Xms1g -Xmx4g -XX:+UseG1GC -XX:MaxGCPauseMillis=100 "
-				+ "-cp \"" + cp + "\" com.robin.magic_realm.RealmSpeak.RealmSpeakFrame\r\n",
-				StandardCharsets.UTF_8);
+				+ "-cp \"" + cp + "\" com.robin.magic_realm.RealmSpeak.RealmSpeakFrame\r\n";
+		Files.write(script, content.getBytes(StandardCharsets.UTF_8));
 		new ProcessBuilder("cmd.exe", "/c", script.toAbsolutePath().toString()).inheritIO().start();
 	}
 }

@@ -12,7 +12,8 @@ QuestReward: MarkGate: current tile, current clearing, regex, random/all/choose
 QuestRequirement: GateLocation: current tile, current clearing, regex, marked, add/remove mark, must not have mark
 
 Version 1.2.6.8
-
+NEW FEATURES:
+# In-App Updater
 
 Version 1.2.6.7
 NEW FEATURES:

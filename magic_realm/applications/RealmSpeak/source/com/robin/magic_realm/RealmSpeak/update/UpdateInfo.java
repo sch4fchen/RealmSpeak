@@ -20,7 +20,7 @@ public class UpdateInfo {
 
 	/** True if latestTag is strictly newer than currentTag (or currentTag is null/empty). */
 	static boolean isNewer(String latestTag, String currentTag) {
-		if (currentTag == null || currentTag.isBlank()) return true;
+		if (currentTag == null || currentTag.trim().isEmpty()) return true;
 		int[] latest = parseTag(latestTag);
 		int[] current = parseTag(currentTag);
 		if (latest[0] != current[0]) return latest[0] > current[0];
@@ -29,7 +29,7 @@ public class UpdateInfo {
 
 	/**
 	 * Returns [baseVersion, buildNumber] where buildNumber is -1 for bare base tags
-	 * and 0+ for qualified tags (e.g. "RealmSpeak1263-inigone.3" → [1263, 3]).
+	 * and 0+ for qualified tags (e.g. "RealmSpeak1263-inigone.3" -> [1263, 3]).
 	 */
 	static int[] parseTag(String tag) {
 		String normalized = tag.trim().replaceFirst("^\\D+", "");
