@@ -24,6 +24,7 @@ import java.nio.file.*;
 public class UpdateDialog extends JDialog {
 
 	private static final String UPDATE_SOURCE_FILE = "update-source.txt";
+	private static final String MANIFEST_URL = "manifest_url";
 
 	/**
 	 * Reads update-source.txt from the install dir and shows the dialog.
@@ -55,7 +56,7 @@ public class UpdateDialog extends JDialog {
 		if (Files.exists(configFile)) {
 			try {
 				String content = new String(Files.readAllBytes(configFile), StandardCharsets.UTF_8);
-				String manifestUrl = parseConfigKey(content, "url");
+				String manifestUrl = parseConfigKey(content, MANIFEST_URL);
 				if (manifestUrl != null && !manifestUrl.trim().isEmpty()) {
 					return new ManifestUpdateSource(manifestUrl);
 				}

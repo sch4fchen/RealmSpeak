@@ -1,0 +1,5 @@
+#RealmSpeak update manifest
+version=1269
+url=https://www.dropbox.com/scl/fi/t0xl9k1yyawh6yqzevqzc/RealmSpeak_1269.zip?rlkey=pf764gmmh9nc4mmo9uahdhbhz&st=vy961gz0&dl=1
+notes=Updater
+page_url=https://boardgamegeek.com/thread/3812365/realmspeak-release-version-1267-well-performed-upd#
