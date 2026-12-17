@@ -55,7 +55,7 @@ public class UpdateDialog extends JDialog {
 		if (Files.exists(configFile)) {
 			try {
 				String content = new String(Files.readAllBytes(configFile), StandardCharsets.UTF_8);
-				String manifestUrl = parseConfigKey(content, "manifest_url");
+				String manifestUrl = parseConfigKey(content, "url");
 				if (manifestUrl != null && !manifestUrl.trim().isEmpty()) {
 					return new ManifestUpdateSource(manifestUrl);
 				}
