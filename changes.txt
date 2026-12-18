@@ -14,6 +14,8 @@ QuestRequirement: GateLocation: current tile, current clearing, regex, marked, a
 Version 1.2.6.8
 NEW FEATURES:
 # In-App Updater
+QUEST UPDATE:
+# Update to quest Q2001 Little Lambs Eat Ivy
 
 Version 1.2.6.7
 NEW FEATURES:
@@ -21,8 +23,8 @@ NEW FEATURES:
 # Improve memory usage after shutting down a game 
 QUEST UPDATE:
 # QuestRequirementDiscovery: add guilds to discovery list
-# Update to guild guest G15 Knight's Tactics
-# Update to guild guest G04 Visit the Thief Guild
+# Update to guild quest G15 Knight's Tactics
+# Update to guild quest G04 Visit the Thief Guild
 BUGS/ISSUES:
 # Familiar can not not be spied on or grant path discovery
 # Fix re-energizing self-targeted inert permanent spells blocked in combat
