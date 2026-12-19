@@ -1001,8 +1001,28 @@ public class CenteredMapView extends JComponent {
 		
 		// Draw clearingPlot, if any
 		if (clearingPlot!=null && clearingPlot.size()>1) {
-			g.setColor(PLOT_PATH_COLOR);
-			drawMovePath(g, clearingPlot, scale, sx, sy);
+			HostPrefWrapper hostPrefs = HostPrefWrapper.findHostPrefs(gameData);
+			if (hostPrefs != null && hostPrefs.hasPref(Constants.OPT_LEGACY_MOVE_LINES)) {
+				g.setColor(Color.yellow);
+				Point last = null;
+				for (TileLocation tl : clearingPlot) {
+					g.setStroke(tl.hasClearing() ? PLOT_PATH_STROKE : PLOT_OFFROAD_PATH_STROKE);
+					Point p = findLocationPoint(tl);
+					if (p != last) {
+						double csx = p.x * scale;
+						double csy = p.y * scale;
+						p.x = ((int)csx) + sx;
+						p.y = ((int)csy) + sy;
+						if (last != null) {
+							g.drawLine(last.x, last.y, p.x, p.y);
+						}
+						last = p;
+					}
+				}
+			} else {
+				g.setColor(PLOT_PATH_COLOR);
+				drawMovePath(g, clearingPlot, scale, sx, sy);
+			}
 		}
 		
 		// Draw position colors, if any
