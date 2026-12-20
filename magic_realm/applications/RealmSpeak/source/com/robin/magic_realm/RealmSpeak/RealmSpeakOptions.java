@@ -42,6 +42,7 @@ public class RealmSpeakOptions {
 	public static final String SHOW_SEASON_ICON = "sSeasI";
 	public static final String MAP_FOLLOW_CHARACTER = "mapFollowCharacter";
 	public static final String MAP_CENTER_ON_CHARACTER = "mapCenterOnCharacter";
+	public static final String LEGACY_MOVE_LINES = "legacyMoveLines";
 	public static final String COMBAT_CONTROLS_PLACEMENT_2 = "combatControlsPlacement2";
 	public static final String NUMBER_OF_CHAT_LINES = "nlChat";
 	public static final String HEADER_CHAT_LINES = "hChatL";
@@ -141,6 +142,7 @@ public class RealmSpeakOptions {
 			ChatLineCharacter.setHeaderMode(HeaderMode.valueOf(headerMode));
 		}
 		CenteredMapView.setFollowEnabled(options.getBoolean(MAP_FOLLOW_CHARACTER));
+		CenteredMapView.setLegacyMoveLines(options.getBoolean(LEGACY_MOVE_LINES));
 		CombatFrame.setAutoPositioningAttackers(options.getBoolean(AUTO_POSITIONING_ATTACKERS));
 		CombatFrame.setControlsPlacement2(options.getBoolean(COMBAT_CONTROLS_PLACEMENT_2));
 		SoundCache.setSoundEnabled(options.getBoolean(ENABLE_SOUND,true));

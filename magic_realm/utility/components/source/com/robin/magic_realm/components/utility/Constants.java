@@ -911,7 +911,6 @@ public class Constants {
 	public static final String EXP_OFFROAD_TRAVEL = "OffroadTravel";
 	public static final String EXP_OFFROAD_TRAVEL_NO_ROADWAYS = "OffroadTravelNoRoadways";
 	public static final String EXP_WALK_WOODS_NO_ROADWAYS = "WalkWoodsNoRoadways";
-	public static final String OPT_LEGACY_MOVE_LINES = "LegacyMoveLines";
 
 	// 3rd edition rules
 	public static final String TE_KNIGHT_ADJUSTMENT = "KnightAdjustment";

@@ -35,6 +35,8 @@ public class CenteredMapView extends JComponent {
 	private static boolean followEnabled = true;
 	public static void setFollowEnabled(boolean enabled) { followEnabled = enabled; }
 	public static boolean isFollowEnabled() { return followEnabled; }
+	private static boolean legacyMoveLines = false;
+	public static void setLegacyMoveLines(boolean legacy) { legacyMoveLines = legacy; }
 
 	private static CenteredMapView singleton;
 	public static void initSingleton(GameData data) {
@@ -55,7 +57,7 @@ public class CenteredMapView extends JComponent {
 		}
 	}
 	
-	private static final float[] DASH = {0.1f,24.2f};
+	private static final float[] DASH = {0.1f,26.0f};
 	private static final Font SEASON_FONT = new Font("Dialog",Font.BOLD,12);
 	private static final Font INSTRUCTION_FONT = new Font("Dialog",Font.BOLD,18);
 	private static final Color MAP_ATTENTION_COLOR = new Color(100,255,100,190);
@@ -64,10 +66,10 @@ public class CenteredMapView extends JComponent {
 	private static final Font MAP_ATTENTION_FONT_SMALL = new Font("Arial",Font.BOLD,16);
 	private static final Stroke THIN_STROKE = new BasicStroke(2);
 	private static final Stroke THICK_STROKE = new BasicStroke(3);
-	private static final Stroke PLOT_PATH_STROKE = new BasicStroke(6.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
-	private static final Stroke PLOT_OFFROAD_PATH_STROKE = new BasicStroke(6.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
+	private static final Stroke PLOT_PATH_STROKE = new BasicStroke(10.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
+	private static final Stroke PLOT_OFFROAD_PATH_STROKE = new BasicStroke(10.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
 	private static final Color HIGHLIGHT_COLOR = new Color(255,255,255,120);
-	private static final Color PLOT_PATH_COLOR = new Color(144,238,144);
+	private static final Color PLOT_PATH_COLOR = new Color(255,255,0,128);
 	
 	private static double MIN_SCALE = 0.1;
 	private static double MAX_SCALE = 1.0;
@@ -1001,8 +1003,7 @@ public class CenteredMapView extends JComponent {
 		
 		// Draw clearingPlot, if any
 		if (clearingPlot!=null && clearingPlot.size()>1) {
-			HostPrefWrapper hostPrefs = HostPrefWrapper.findHostPrefs(gameData);
-			if (hostPrefs != null && hostPrefs.hasPref(Constants.OPT_LEGACY_MOVE_LINES)) {
+			if (legacyMoveLines) {
 				g.setColor(Color.yellow);
 				Point last = null;
 				for (TileLocation tl : clearingPlot) {

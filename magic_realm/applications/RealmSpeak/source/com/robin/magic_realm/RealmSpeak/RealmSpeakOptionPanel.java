@@ -64,6 +64,7 @@ public class RealmSpeakOptionPanel extends JDialog {
 	protected JCheckBox followCharacterOption;
 	protected JCheckBox centerOnCharacterOnTurnStartOption;
 	protected JCheckBox combatControlsOldPlacementOption;
+	protected JCheckBox legacyMoveLinesOption;
 	
 	protected ChatLineViewOption[] showChatLinesOption;
 	protected JRadioButton showChatLineHeaderCharacterNameOption; 
@@ -198,6 +199,7 @@ public class RealmSpeakOptionPanel extends JDialog {
 		followCharacterOption.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.MAP_FOLLOW_CHARACTER));
 		centerOnCharacterOnTurnStartOption.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.MAP_CENTER_ON_CHARACTER));
 		combatControlsOldPlacementOption.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.COMBAT_CONTROLS_PLACEMENT_2));
+		legacyMoveLinesOption.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.LEGACY_MOVE_LINES));
 		int lines = options.getOptions().getInt(RealmSpeakOptions.NUMBER_OF_CHAT_LINES);
 		for (int i=0;i<showChatLinesOption.length;i++) {
 			showChatLinesOption[i].setSelected(showChatLinesOption[i].getLines()==lines);
@@ -267,6 +269,7 @@ public class RealmSpeakOptionPanel extends JDialog {
 		options.getOptions().set(RealmSpeakOptions.MAP_FOLLOW_CHARACTER,followCharacterOption.isSelected());
 		options.getOptions().set(RealmSpeakOptions.MAP_CENTER_ON_CHARACTER,centerOnCharacterOnTurnStartOption.isSelected());
 		options.getOptions().set(RealmSpeakOptions.COMBAT_CONTROLS_PLACEMENT_2,combatControlsOldPlacementOption.isSelected());
+		options.getOptions().set(RealmSpeakOptions.LEGACY_MOVE_LINES,legacyMoveLinesOption.isSelected());
 		options.getOptions().set(RealmSpeakOptions.NUMBER_OF_CHAT_LINES,getSelectedNumberOfChatLines());
 		options.getOptions().set(RealmSpeakOptions.HEADER_CHAT_LINES,getSelectedChatHeaderMode().toString());
 		if (dailyCombatOffOption.isSelected()) {
@@ -609,7 +612,7 @@ public class RealmSpeakOptionPanel extends JDialog {
 		return panel;
 	}
 	private JPanel getMapOptionsPanel() {
-		JPanel panel = new JPanel(new GridLayout(6,1));
+		JPanel panel = new JPanel(new GridLayout(7,1));
 		panel.setBorder(BorderFactory.createTitledBorder("Map View and Combat Controls"));
 		mapSliderOption = new JCheckBox("Show Zoom Slider");
 		panel.add(mapSliderOption);
@@ -623,6 +626,8 @@ public class RealmSpeakOptionPanel extends JDialog {
 		panel.add(centerOnCharacterOnTurnStartOption);
 		combatControlsOldPlacementOption = new JCheckBox("Combat Controls - alternative placement");
 		panel.add(combatControlsOldPlacementOption);
+		legacyMoveLinesOption = new JCheckBox("Legacy Move Plan Lines");
+		panel.add(legacyMoveLinesOption);
 		return panel;
 	}
 	private JPanel getChatDisplayOptionsPanel() {
