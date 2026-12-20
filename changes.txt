@@ -16,6 +16,7 @@ NEW FEATURES:
 # In-App Updater
 QUEST UPDATE:
 # Update to quest Q2001 Little Lambs Eat Ivy
+# Fix DenizenCombatSheet assign hotspot gaps
 
 Version 1.2.6.7
 NEW FEATURES:
