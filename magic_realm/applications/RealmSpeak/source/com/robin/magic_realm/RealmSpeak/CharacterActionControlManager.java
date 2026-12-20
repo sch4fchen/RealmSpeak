@@ -271,7 +271,7 @@ public class CharacterActionControlManager {
 					recordingARed = !pm.canAddAction("O,O",character.isPonyActive());
 				}
 				if (doRecord(DayAction.OFFROAD_TRAVEL_ACTION.getCode(),null,2,1)) {
-					// Add a tile-only marker so the map can draw "?" to the tile centre
+					// Add a tile-only marker so the map can draw "?" symbols toward the warning chit position
 					if (getCharacter().getClearingPlot()==null) {
 						getCharacter().rebuildClearingPlot();
 					}
