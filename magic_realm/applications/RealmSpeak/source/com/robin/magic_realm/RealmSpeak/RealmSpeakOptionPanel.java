@@ -199,7 +199,7 @@ public class RealmSpeakOptionPanel extends JDialog {
 		followCharacterOption.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.MAP_FOLLOW_CHARACTER));
 		centerOnCharacterOnTurnStartOption.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.MAP_CENTER_ON_CHARACTER));
 		combatControlsOldPlacementOption.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.COMBAT_CONTROLS_PLACEMENT_2));
-		legacyMoveLinesOption.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.LEGACY_MOVE_LINES));
+		legacyMoveLinesOption.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.LEGACY_MOVE_LINES,true));
 		int lines = options.getOptions().getInt(RealmSpeakOptions.NUMBER_OF_CHAT_LINES);
 		for (int i=0;i<showChatLinesOption.length;i++) {
 			showChatLinesOption[i].setSelected(showChatLinesOption[i].getLines()==lines);
