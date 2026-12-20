@@ -626,7 +626,7 @@ public class RealmSpeakOptionPanel extends JDialog {
 		panel.add(centerOnCharacterOnTurnStartOption);
 		combatControlsOldPlacementOption = new JCheckBox("Combat Controls - alternative placement");
 		panel.add(combatControlsOldPlacementOption);
-		legacyMoveLinesOption = new JCheckBox("Legacy Move Plan Lines");
+		legacyMoveLinesOption = new JCheckBox("Legacy Style Move Plan Lines");
 		panel.add(legacyMoveLinesOption);
 		return panel;
 	}

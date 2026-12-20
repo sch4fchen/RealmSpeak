@@ -270,7 +270,17 @@ public class CharacterActionControlManager {
 					character.updatePhaseManagerWithCurrentActions(pm);
 					recordingARed = !pm.canAddAction("O,O",character.isPonyActive());
 				}
-				doRecord(DayAction.OFFROAD_TRAVEL_ACTION.getCode(),null,2,1);
+				if (doRecord(DayAction.OFFROAD_TRAVEL_ACTION.getCode(),null,2,1)) {
+					// Add a tile-only marker so the map can draw "?" to the tile centre
+					if (getCharacter().getClearingPlot()==null) {
+						getCharacter().rebuildClearingPlot();
+					}
+					TileLocation current = getCharacter().getPlannedLocation();
+					if (current!=null && current.tile!=null) {
+						getCharacter().getClearingPlot().add(new TileLocation(current.tile));
+						getGameHandler().getInspector().getMap().setClearingPlot(new ArrayList<>(getCharacter().getClearingPlot()));
+					}
+				}
 			}
 		};
 		offroadAction.putValue(Action.SHORT_DESCRIPTION,DayAction.OFFROAD_TRAVEL_ACTION.getName());

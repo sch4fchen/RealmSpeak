@@ -67,7 +67,7 @@ public class CenteredMapView extends JComponent {
 	private static final Stroke THIN_STROKE = new BasicStroke(2);
 	private static final Stroke THICK_STROKE = new BasicStroke(3);
 	private static final Stroke PLOT_PATH_STROKE = new BasicStroke(10.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
-	private static final Stroke PLOT_OFFROAD_PATH_STROKE = new BasicStroke(10.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
+	private static final Stroke PLOT_PATH_LEGACY_STROKE = new BasicStroke(5,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND);
 	private static final Color HIGHLIGHT_COLOR = new Color(255,255,255,120);
 	private static final Color PLOT_PATH_COLOR = new Color(255,255,0,128);
 	
@@ -521,11 +521,9 @@ public class CenteredMapView extends JComponent {
 					clearingPos = GraphicsUtil.midPoint(c1,c2);
 				}
 				else {
-					// I hate the offroad point for the dotted lines
-	//				Point p = tl.tile.getOffroadPoint();
-	//				clearingPos = new Point(p.x+plotPos.x,p.y+plotPos.y);
+					Point p = tl.tile.getOffroadPoint();
 					Rectangle r = tl.tile.getLastPaintLocation();
-					clearingPos = new Point(r.x+(r.width>>1),r.y+(r.height>>1));
+					clearingPos = new Point(p.x+r.x, p.y+r.y);
 				}
 				if (clearingPos!=null) {
 					return new Point(clearingPos.x,clearingPos.y);
@@ -1007,7 +1005,7 @@ public class CenteredMapView extends JComponent {
 				g.setColor(Color.yellow);
 				Point last = null;
 				for (TileLocation tl : clearingPlot) {
-					g.setStroke(tl.hasClearing() ? PLOT_PATH_STROKE : PLOT_OFFROAD_PATH_STROKE);
+					g.setStroke(PLOT_PATH_LEGACY_STROKE);
 					Point p = findLocationPoint(tl);
 					if (p != last) {
 						double csx = p.x * scale;
@@ -1981,16 +1979,105 @@ public class CenteredMapView extends JComponent {
 		}
 	}
 
+	private boolean clearingHasGate(ClearingDetail cd) {
+		for (RealmComponent rc : cd.getDeepClearingComponents()) {
+			if (rc.isGate()) return true;
+		}
+		return false;
+	}
+
+	private void drawGateSymbols(Graphics2D g, Point p1, Point p2) {
+		double dx = p2.x - p1.x;
+		double dy = p2.y - p1.y;
+		double dist = Math.sqrt(dx * dx + dy * dy);
+		if (dist < 1) return;
+		Font font = new Font("Dialog", Font.BOLD, 16);
+		g.setFont(font);
+		FontMetrics fm = g.getFontMetrics(font);
+		int sw = fm.stringWidth("⚡");
+		int sh = fm.getAscent();
+		int count = Math.max(1, (int)(dist / 22));
+		for (int i = 0; i <= count; i++) {
+			double t = (double)i / count;
+			int x = (int)(p1.x + t * dx) - sw / 2;
+			int y = (int)(p1.y + t * dy) + sh / 2;
+			g.drawString("⚡", x, y);
+		}
+	}
+
+	private void drawOffRoadSymbols(Graphics2D g, Point p1, Point p2) {
+		double dx = p2.x - p1.x;
+		double dy = p2.y - p1.y;
+		double dist = Math.sqrt(dx * dx + dy * dy);
+		if (dist < 1) return;
+		Font font = new Font("Dialog", Font.BOLD, 19);
+		g.setFont(font);
+		FontMetrics fm = g.getFontMetrics(font);
+		int sw = fm.stringWidth("?");
+		int sh = fm.getAscent();
+		int count = Math.max(1, (int)(dist / 22));
+		for (int i = 0; i <= count; i++) {
+			double t = (double)i / count;
+			int x = (int)(p1.x + t * dx) - sw / 2;
+			int y = (int)(p1.y + t * dy) + sh / 2;
+			g.drawString("?", x, y);
+		}
+	}
+
+
+	private void drawFlySymbols(Graphics2D g, Point p1, Point p2) {
+		double dx = p2.x - p1.x;
+		double dy = p2.y - p1.y;
+		double dist = Math.sqrt(dx * dx + dy * dy);
+		if (dist < 1) return;
+		Color prevColor = g.getColor();
+		g.setColor(new Color(180,180,180,179));
+		Font font = new Font("Dialog", Font.PLAIN, 19);
+		g.setFont(font);
+		FontMetrics fm = g.getFontMetrics(font);
+		int sw = fm.stringWidth("\u2601");
+		int sh = fm.getAscent();
+		int count = Math.max(1, (int)(dist / 22));
+		for (int i = 0; i <= count; i++) {
+			double t = (double)i / count;
+			int x = (int)(p1.x + t * dx) - sw / 2;
+			int y = (int)(p1.y + t * dy) + sh / 2;
+			g.drawString("\u2601", x, y);
+		}
+		g.setColor(prevColor);
+	}
+
 	private void drawMoveLeg(Graphics2D g, TileLocation from, TileLocation to, double scale, int sx, int sy) {
-		if (!from.hasClearing() || !to.hasClearing() || from.isBetweenClearings() || from.isBetweenTiles()) {
-			boolean onPath = from.hasClearing() && to.hasClearing();
-			g.setStroke(onPath ? PLOT_PATH_STROKE : PLOT_OFFROAD_PATH_STROKE);
+		// Gate-to-gate: both clearings have a gate — draw blue * symbols
+		if (from.hasClearing() && to.hasClearing()
+				&& clearingHasGate(from.clearing.correctSide())
+				&& clearingHasGate(to.clearing.correctSide())) {
 			Point p1 = findLocationPoint(from);
 			Point p2 = findLocationPoint(to);
 			if (p1 != null && p2 != null) {
 				p1 = toScreenPoint(p1, scale, sx, sy);
 				p2 = toScreenPoint(p2, scale, sx, sy);
-				if (!p1.equals(p2)) g.drawLine(p1.x, p1.y, p2.x, p2.y);
+				if (!p1.equals(p2)) drawGateSymbols(g, p1, p2);
+			}
+			return;
+		}
+		if (!from.hasClearing() || !to.hasClearing() || from.isBetweenClearings() || from.isBetweenTiles()) {
+			boolean onPath = from.hasClearing() && to.hasClearing();
+			Point p1 = findLocationPoint(from);
+			Point p2 = findLocationPoint(to);
+			if (p1 != null && p2 != null) {
+				p1 = toScreenPoint(p1, scale, sx, sy);
+				p2 = toScreenPoint(p2, scale, sx, sy);
+				if (!p1.equals(p2)) {
+					if (onPath) {
+						g.setStroke(PLOT_PATH_STROKE);
+						g.drawLine(p1.x, p1.y, p2.x, p2.y);
+					} else if (to.isFlying()) {
+						drawFlySymbols(g, p1, p2);
+					} else {
+						drawOffRoadSymbols(g, p1, p2);
+					}
+				}
 			}
 			return;
 		}
