@@ -2124,24 +2124,27 @@ public class RealmGameHandler extends RealmSpeakInternalFrame {
 				}
 			});
 		}
-		// Remove non-HQ hired native band members: they are in the owner's HIRELING_BLOCK
-		// (rank 1-5 woodsfolk, bashkar, etc.) and should not appear in the character list.
+		// Remove non-HQ hired native band members:
 		// Spell-controlled non-HQ natives (Hypnotize etc.) have owner_id but are NOT in
 		// HIRELING_BLOCK, so they are preserved.
 		boolean needSubmit = false;
-		Iterator<GameObject> filterIter = characterGameObjects.iterator();
-		while (filterIter.hasNext()) {
-			GameObject go = filterIter.next();
+		Collection<GameObject> hirelingsToRemove = new ArrayList<>();
+		for (GameObject go : characterGameObjects) {
 			RealmComponent rc = RealmComponent.getRealmComponent(go);
 			if (rc.isNative() && !rc.isNativeLeader()) {
 				RealmComponent owner = rc.getOwner();
-				if (owner != null && owner.getGameObject().hasAttribute(CharacterWrapper.HIRELING_BLOCK, "H" + go.getStringId())) {
-					new CharacterWrapper(go).removePlayerName();
-					needSubmit = true;
-					filterIter.remove();
+				if (owner != null) {
+					CharacterWrapper ownerCharacter = new CharacterWrapper(owner.getGameObject());
+					if (ownerCharacter.isHirelingOfCharacter(go)) {
+						new CharacterWrapper(go).removePlayerName();
+						needSubmit = true;
+						hirelingsToRemove.add(go);
+					}
 				}
 			}
 		}
+		characterGameObjects.removeAll(hirelingsToRemove);
+		
 		ArrayList<GameObject> charactersAndMinions = new ArrayList<>();
 		for (GameObject go : characterGameObjects) {
 			CharacterWrapper character = new CharacterWrapper(go);
