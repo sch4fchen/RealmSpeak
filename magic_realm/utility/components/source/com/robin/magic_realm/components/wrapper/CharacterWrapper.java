@@ -7639,7 +7639,7 @@ public class CharacterWrapper extends GameObjectWrapper {
 		}
 	}
 	public boolean isHirelingOfCharacter(GameObject go) {
-		return getGameObject().hasAttribute(CharacterWrapper.HIRELING_BLOCK, "H" + go.getStringId());
+		return getGameObject().hasAttribute(HIRELING_BLOCK, "H" + go.getStringId());
 	}
 	/**
 	 * @return		All hirelings hired by this character (whether or not they are following)
