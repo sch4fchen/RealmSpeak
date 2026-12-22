@@ -91,6 +91,15 @@ public class QuestRewardMarkTraveler extends QuestReward {
 				Quest.GameObjectAddQuestMark(allTravelers.get(RandomNumber.getRandom(allTravelers.size())),questId);
 			}
 		}
+		if (!chooseTraveler() && !randomTraveler()) {
+			for (GameObject traveler : allTravelers) {
+				if (removeMark()) {
+					Quest.GameObjectRemoveQuestMark(traveler,questId);
+				} else {
+					Quest.GameObjectAddQuestMark(traveler,questId);
+				}
+			}
+		}
 	}
 
 	public String getDescription() {

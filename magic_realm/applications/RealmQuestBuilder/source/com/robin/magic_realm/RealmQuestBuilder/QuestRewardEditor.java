@@ -297,6 +297,13 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardMarkItem.ITEM_ACTIVE, "Must be activated?", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkItem.ITEM_DEACTIVE, "Must be deactivated?", FieldType.Boolean));
 				break;
+			case MarkTile:
+				list.add(new QuestPropertyBlock(QuestRewardMarkTile.TILE_REGEX, "Tile name filter (regex)", FieldType.Regex, null, new String[] { "tile" }));
+				list.add(new QuestPropertyBlock(QuestRewardMarkTile.CHOOSE_TILE, "Choose tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkTile.RANDOM_TILE, "Random tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkTile.CHARACTERS_TILE, "Characters tile only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkTile.REMOVE, "Remove mark", FieldType.Boolean));
+				break;
 			case MarkTraveler:
 				list.add(new QuestPropertyBlock(QuestRewardMarkTraveler.TRAVELER_REGEX, "Traveler name filter (regex)", FieldType.Regex, null, new String[] { Constants.TRAVELER_TEMPLATE }));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTraveler.CHOOSE_TRAVELER, "Choose traveler", FieldType.Boolean));

@@ -1,4 +1,3 @@
-QuestReward: MarkTile: current tile, specific tile (regex or tile type), random/all/choose
 QuestRequirement: DwellingLocation: current tile, current clearing, regex, only/not guilds, only/not general dwelling,!virtual_dwelling, marked, add/remove mark, must not have mark
 QuestReward: MarkDwelling: current tile, current clearing, regex, only/not guilds, only/not general dwelling,!virtual_dwelling, random/all/choose
 QuestRequirement: TreasureLocation: current tile, current clearing, regex, marked, add/remove mark, must not have mark
@@ -15,6 +14,8 @@ Version 1.2.6.8
 NEW FEATURES:
 # In-App Updater
 QUEST UPDATE:
+# QuestRewardMarkTile
+BUGS/ISSUES:
 # Update to quest Q2001 Little Lambs Eat Ivy
 # Fix DenizenCombatSheet assign hotspot gaps
 # Fix non-HQ hired native band members appearing in character list
