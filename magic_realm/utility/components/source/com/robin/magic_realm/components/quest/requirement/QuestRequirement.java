@@ -38,6 +38,7 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 		FoundHiddenEnemies,
 		GameEnd,
 		GamePhase, // end of phase, end of day, start of evening, midnight, birdsong
+		GateLocation,
 		Gender,
 		Guild,
 		GuildLocation,
@@ -123,12 +124,14 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 					return "Tests if the game ended.";
 				case GamePhase:
 					return "Tests for a specific game phase (Birdsong, End-of-phase, End-of-turn, Evening).";
+				case GateLocation:
+					return "Tests if the character is in the clearing or tile with a certain gate.";
 				case Gender:
 					return "Tests for the characters gender.";
 				case Guild:
 					return "Tests if the character has a certain guild level.";
 				case GuildLocation:
-					return "Tests if the character is in the clearing with a certain guild.";
+					return "Tests if the character is in the clearing or tile with a certain guild.";
 				case Hidden:
 					return "Tests if the character is hidden.";
 				case HideResult:
@@ -350,6 +353,9 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 				break;
 			case GamePhase:
 				requirement = new QuestRequirementGamePhase(go);
+				break;
+			case GateLocation:
+				requirement = new QuestRequirementGateLocation(go);
 				break;
 			case Gender:
 				requirement = new QuestRequirementGender(go);

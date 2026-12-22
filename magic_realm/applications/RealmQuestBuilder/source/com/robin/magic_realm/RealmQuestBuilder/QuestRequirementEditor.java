@@ -189,18 +189,27 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 			case GamePhase:
 				list.add(new QuestPropertyBlock(QuestRequirementGamePhase.GAME_PHASE_TYPE, "Only at", FieldType.StringSelector, GamePhaseType.values()));
 				break;
+			case GateLocation:
+				list.add(new QuestPropertyBlock(QuestRequirementGateLocation.GATE, "Gate", FieldType.Regex, null, new String[] { RealmComponent.GATE }));
+				list.add(new QuestPropertyBlock(QuestRequirementGateLocation.TILE, "Check in whole tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementGateLocation.REQ_MARK, "Gate requires mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementGateLocation.REQ_NO_MARK, "Gate must have no mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementGateLocation.ADD_MARK, "Add mark to Gate", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementGateLocation.REMOVE_MARK, "Remove mark from Gate", FieldType.Boolean));
+				break;
 			case Gender:
 				list.add(new QuestPropertyBlock(QuestRequirementGender.GENDER, "Gender", FieldType.StringSelector, new String[] { GenderType.Female.toString(), GenderType.Male.toString() }));
 				break;
 			case Guild:
-				list.add(new QuestPropertyBlock(QuestRequirementGuild.GUILD, "Guild", FieldType.Regex, null, new String[] { "guild" }));
+				list.add(new QuestPropertyBlock(QuestRequirementGuild.GUILD, "Guild", FieldType.Regex, null, new String[] { RealmComponent.GUILD }));
 				list.add(new QuestPropertyBlock(QuestRequirementGuild.GUILD_LEVEL, "Guild level (1-3)", FieldType.Number));
 				list.add(new QuestPropertyBlock(QuestRequirementGuild.EXCEED_LEVEL, "Exceed target level allowed", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementGuild.SUBCEED_LEVEL, "Subceed target level allowed", FieldType.Boolean));
 				break;
 			case GuildLocation:
-				list.add(new QuestPropertyBlock(QuestRequirementGuildLocation.GUILD, "Guild", FieldType.Regex, null, new String[] { "guild" }));
+				list.add(new QuestPropertyBlock(QuestRequirementGuildLocation.GUILD, "Guild", FieldType.Regex, null, new String[] { RealmComponent.GUILD }));
 				list.add(new QuestPropertyBlock(QuestRequirementGuildLocation.CURRENT_GUILD, "Check for current Guild", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementGuildLocation.TILE, "Check in whole tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementGuildLocation.REQ_MARK, "Guild requires mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementGuildLocation.REQ_NO_MARK, "Guild must have no mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementGuildLocation.ADD_MARK, "Add mark to Guild", FieldType.Boolean));
