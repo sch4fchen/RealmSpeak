@@ -32,7 +32,7 @@ public class QuestRewardMarkTile extends QuestReward {
 			tiles.add(character.getCurrentLocation().tile.getGameObject());
 		} else {
 			GamePool pool = new GamePool(character.getGameData().getGameObjects());
-			tiles = pool.find("tile");
+			tiles = pool.find(RealmComponent.TILE);
 		}
 		String regex = getTileRegEx().trim();
 		Pattern pattern = regex.length()==0?null:Pattern.compile(regex);
@@ -70,15 +70,6 @@ public class QuestRewardMarkTile extends QuestReward {
 				Quest.GameObjectRemoveQuestMark(allTiles.get(RandomNumber.getRandom(allTiles.size())),questId);
 			} else {
 				Quest.GameObjectAddQuestMark(allTiles.get(RandomNumber.getRandom(allTiles.size())),questId);
-			}
-		}
-		if (!chooseTile() && !randomTile()) {
-			for (GameObject tile : allTiles) {
-				if (removeMark()) {
-					Quest.GameObjectRemoveQuestMark(tile,questId);
-				} else {
-					Quest.GameObjectAddQuestMark(tile,questId);
-				}
 			}
 		}
 	}

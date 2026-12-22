@@ -287,6 +287,22 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardMarkedDenizensAbility.FRIENDLINESS, "Adds Friendliness", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkedDenizensAbility.REMOVE_UNCONTROLLED_HIRELINGS, "Unhire uncontrolled marked denizens", FieldType.Boolean));
 				break;
+			case MarkGate:
+				list.add(new QuestPropertyBlock(QuestRewardMarkGate.GATE_REGEX, "Gate name filter (regex)", FieldType.Regex, null, new String[] { RealmComponent.GATE }));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGate.CHOOSE_GATE, "Choose gate", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGate.RANDOM_GATE, "Random gate", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGate.CHARACTERS_CLEARING, "In characters clearing only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGate.CHARACTERS_TILE, "In characters tile only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGate.REMOVE, "Remove mark", FieldType.Boolean));
+				break;
+			case MarkGuild:
+				list.add(new QuestPropertyBlock(QuestRewardMarkGuild.GUILD_REGEX, "Guild name filter (regex)", FieldType.Regex, null, new String[] { RealmComponent.GUILD }));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGuild.CHOOSE_GUILD, "Choose guild", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGuild.RANDOM_GUILD, "Random guild", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGuild.CHARACTERS_CLEARING, "In characters clearing only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGuild.CHARACTERS_TILE, "In characters tile only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkGuild.REMOVE, "Remove mark", FieldType.Boolean));
+				break;
 			case MarkItem:
 				list.add(new QuestPropertyBlock(QuestRewardMarkItem.ITEM_REGEX, "Item RegEx", FieldType.Regex));
 				list.add(new QuestPropertyBlock(QuestRewardMarkItem.ITEM_CHITTYPES, "Item Type Restriction", FieldType.ChitType));
@@ -298,7 +314,7 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardMarkItem.ITEM_DEACTIVE, "Must be deactivated?", FieldType.Boolean));
 				break;
 			case MarkTile:
-				list.add(new QuestPropertyBlock(QuestRewardMarkTile.TILE_REGEX, "Tile name filter (regex)", FieldType.Regex, null, new String[] { "tile" }));
+				list.add(new QuestPropertyBlock(QuestRewardMarkTile.TILE_REGEX, "Tile name filter (regex)", FieldType.Regex, null, new String[] { RealmComponent.TILE }));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTile.CHOOSE_TILE, "Choose tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTile.RANDOM_TILE, "Random tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTile.CHARACTERS_TILE, "Characters tile only", FieldType.Boolean));

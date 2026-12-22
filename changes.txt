@@ -6,8 +6,6 @@ QuestRequirement: ChitSoundWarning: regex, sound, warning, always same tile, mar
 QuestReward: MarkChitSoundWarning: regex, sound, warning, random/all/choose
 QuestRequirement: MissionCampaignTaskLocation: current tile, current clearing, regex, must own it, marked, add/remove mark, must not have mark
 QuestReward: MarkMissionCampaignTask: current tile, current clearing, regex, all owned, random/all/choose
-QuestReward: MarkGuild: current tile, current clearing, regex, random/all/choose
-QuestReward: MarkGate: current tile, current clearing, regex, random/all/choose
 QuestRequirement: GateLocation: current tile, current clearing, regex, marked, add/remove mark, must not have mark
 
 Version 1.2.6.8
@@ -15,6 +13,8 @@ NEW FEATURES:
 # In-App Updater
 QUEST UPDATE:
 # QuestRewardMarkTile
+# QuestRewardMarkGate
+# QuestRewardMarkGuild
 BUGS/ISSUES:
 # Update to quest Q2001 Little Lambs Eat Ivy
 # Fix DenizenCombatSheet assign hotspot gaps

@@ -51,7 +51,7 @@ public class QuestRewardMarkTraveler extends QuestReward {
 			}
 		} else {
 			GamePool pool = new GamePool(character.getGameData().getGameObjects());
-			travelers = pool.find("traveler");
+			travelers = pool.find(RealmComponent.TRAVELER);
 		}
 		String regex = getTravelerRegEx().trim();
 		Pattern pattern = regex.length()==0?null:Pattern.compile(regex);
@@ -89,15 +89,6 @@ public class QuestRewardMarkTraveler extends QuestReward {
 				Quest.GameObjectRemoveQuestMark(allTravelers.get(RandomNumber.getRandom(allTravelers.size())),questId);
 			} else {
 				Quest.GameObjectAddQuestMark(allTravelers.get(RandomNumber.getRandom(allTravelers.size())),questId);
-			}
-		}
-		if (!chooseTraveler() && !randomTraveler()) {
-			for (GameObject traveler : allTravelers) {
-				if (removeMark()) {
-					Quest.GameObjectRemoveQuestMark(traveler,questId);
-				} else {
-					Quest.GameObjectAddQuestMark(traveler,questId);
-				}
 			}
 		}
 	}
