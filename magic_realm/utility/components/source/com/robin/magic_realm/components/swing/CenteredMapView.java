@@ -36,7 +36,6 @@ public class CenteredMapView extends JComponent {
 	public static void setFollowEnabled(boolean enabled) { followEnabled = enabled; }
 	public static boolean isFollowEnabled() { return followEnabled; }
 	private static boolean legacyMoveLines = false;
-	/** When true, draws the planned move path as straight opaque lines (legacy style) rather than dots and symbols. */
 	public static void setLegacyMoveLines(boolean legacy) { legacyMoveLines = legacy; }
 
 	private static CenteredMapView singleton;
@@ -69,6 +68,7 @@ public class CenteredMapView extends JComponent {
 	private static final Stroke THICK_STROKE = new BasicStroke(3);
 	private static final Stroke PLOT_PATH_STROKE = new BasicStroke(10.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
 	private static final Stroke PLOT_PATH_LEGACY_STROKE = new BasicStroke(5,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND);
+	private static final Stroke PLOT_OFFROAD_PATH_LEGACY_STROKE = new BasicStroke(5,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
 	private static final Color HIGHLIGHT_COLOR = new Color(255,255,255,120);
 	private static final Color PLOT_PATH_COLOR = new Color(255,255,0,128);
 	
@@ -1006,7 +1006,7 @@ public class CenteredMapView extends JComponent {
 				g.setColor(Color.yellow);
 				Point last = null;
 				for (TileLocation tl : clearingPlot) {
-					g.setStroke(PLOT_PATH_LEGACY_STROKE);
+					g.setStroke(tl.hasClearing()?PLOT_PATH_LEGACY_STROKE:PLOT_OFFROAD_PATH_LEGACY_STROKE);
 					Point p = findLocationPoint(tl);
 					if (p != last) {
 						double csx = p.x * scale;
@@ -1981,7 +1981,6 @@ public class CenteredMapView extends JComponent {
 		}
 	}
 
-	/** Returns true if the given clearing contains a gate chit. */
 	private boolean clearingHasGate(ClearingDetail cd) {
 		for (RealmComponent rc : cd.getDeepClearingComponents()) {
 			if (rc.isGate()) return true;
@@ -1989,7 +1988,6 @@ public class CenteredMapView extends JComponent {
 		return false;
 	}
 
-	/** Draws ⚡ emoji symbols evenly spaced along the line from p1 to p2, used for gate-to-gate move legs. */
 	private void drawGateSymbols(Graphics2D g, Point p1, Point p2) {
 		double dx = p2.x - p1.x;
 		double dy = p2.y - p1.y;
@@ -2009,7 +2007,6 @@ public class CenteredMapView extends JComponent {
 		}
 	}
 
-	/** Draws "?" symbols evenly spaced along the line from p1 to p2, used for offroad move legs. */
 	private void drawOffRoadSymbols(Graphics2D g, Point p1, Point p2) {
 		double dx = p2.x - p1.x;
 		double dy = p2.y - p1.y;
@@ -2030,7 +2027,6 @@ public class CenteredMapView extends JComponent {
 	}
 
 
-	/** Draws ☁ (U+2601) symbols evenly spaced along the line from p1 to p2, used for flying move legs. Saves and restores the graphics color. */
 	private void drawFlySymbols(Graphics2D g, Point p1, Point p2) {
 		double dx = p2.x - p1.x;
 		double dy = p2.y - p1.y;
@@ -2053,8 +2049,7 @@ public class CenteredMapView extends JComponent {
 		g.setColor(prevColor);
 	}
 
-	/** Draws one leg of the planned move path between two TileLocations, choosing the marker style based on move type:
-	 *  gate-to-gate → ⚡, flying → ☁, offroad → ?, road/path → curved dots. */
+	/** Draws one leg of the planned move path between two TileLocations, choosing the marker style based on move type */
 	private void drawMoveLeg(Graphics2D g, TileLocation from, TileLocation to, double scale, int sx, int sy) {
 		// Gate-to-gate: both clearings have a gate — draw ⚡ symbols
 		if (from.hasClearing() && to.hasClearing()
