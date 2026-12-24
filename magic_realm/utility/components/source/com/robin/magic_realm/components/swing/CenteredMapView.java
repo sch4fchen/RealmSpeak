@@ -1981,77 +1981,49 @@ public class CenteredMapView extends JComponent {
 		}
 	}
 
-	private boolean clearingHasGate(ClearingDetail cd) {
+	private static boolean clearingHasGate(ClearingDetail cd) {
 		for (RealmComponent rc : cd.getDeepClearingComponents()) {
 			if (rc.isGate()) return true;
 		}
 		return false;
 	}
 
-	private void drawGateSymbols(Graphics2D g, Point p1, Point p2) {
-		double dx = p2.x - p1.x;
-		double dy = p2.y - p1.y;
-		double dist = Math.sqrt(dx * dx + dy * dy);
-		if (dist < 1) return;
-		Font font = new Font("Dialog", Font.BOLD, 16);
-		g.setFont(font);
-		FontMetrics fm = g.getFontMetrics(font);
-		int sw = fm.stringWidth("⚡");
-		int sh = fm.getAscent();
-		int count = Math.max(1, (int)(dist / 22));
-		for (int i = 0; i <= count; i++) {
-			double t = (double)i / count;
-			int x = (int)(p1.x + t * dx) - sw / 2;
-			int y = (int)(p1.y + t * dy) + sh / 2;
-			g.drawString("⚡", x, y);
-		}
+	private static void drawGateSymbols(Graphics2D g, Point p1, Point p2) {
+		drawSpecialMovementSymbols(g,p1,p2,"⚡",Font.BOLD,16);
 	}
 
-	private void drawOffRoadSymbols(Graphics2D g, Point p1, Point p2) {
-		double dx = p2.x - p1.x;
-		double dy = p2.y - p1.y;
-		double dist = Math.sqrt(dx * dx + dy * dy);
-		if (dist < 1) return;
-		Font font = new Font("Dialog", Font.BOLD, 19);
-		g.setFont(font);
-		FontMetrics fm = g.getFontMetrics(font);
-		int sw = fm.stringWidth("?");
-		int sh = fm.getAscent();
-		int count = Math.max(1, (int)(dist / 22));
-		for (int i = 0; i <= count; i++) {
-			double t = (double)i / count;
-			int x = (int)(p1.x + t * dx) - sw / 2;
-			int y = (int)(p1.y + t * dy) + sh / 2;
-			g.drawString("?", x, y);
-		}
+	private static void drawOffRoadSymbols(Graphics2D g, Point p1, Point p2) {
+		drawSpecialMovementSymbols(g,p1,p2,"?",Font.BOLD,19);
 	}
 
-
-	private void drawFlySymbols(Graphics2D g, Point p1, Point p2) {
-		double dx = p2.x - p1.x;
-		double dy = p2.y - p1.y;
-		double dist = Math.sqrt(dx * dx + dy * dy);
-		if (dist < 1) return;
+	private static void drawFlySymbols(Graphics2D g, Point p1, Point p2) {
 		Color prevColor = g.getColor();
 		g.setColor(new Color(180,180,180,179));
-		Font font = new Font("Dialog", Font.PLAIN, 19);
+		drawSpecialMovementSymbols(g,p1,p2,"\u2601",Font.PLAIN,19);
+		g.setColor(prevColor);
+	}
+	
+	private static void drawSpecialMovementSymbols(Graphics2D g, Point p1, Point p2, String symbol, int fontType, int fontSize) {
+		double dx = p2.x - p1.x;
+		double dy = p2.y - p1.y;
+		double dist = Math.sqrt(dx * dx + dy * dy);
+		if (dist < 1) return;
+		Font font = new Font("Dialog", fontType, fontSize);
 		g.setFont(font);
 		FontMetrics fm = g.getFontMetrics(font);
-		int sw = fm.stringWidth("\u2601");
+		int sw = fm.stringWidth(symbol);
 		int sh = fm.getAscent();
 		int count = Math.max(1, (int)(dist / 22));
 		for (int i = 0; i <= count; i++) {
 			double t = (double)i / count;
 			int x = (int)(p1.x + t * dx) - sw / 2;
 			int y = (int)(p1.y + t * dy) + sh / 2;
-			g.drawString("\u2601", x, y);
+			g.drawString(symbol, x, y);
 		}
-		g.setColor(prevColor);
 	}
 
 	/** Draws one leg of the planned move path between two TileLocations, choosing the marker style based on move type */
 	private void drawMoveLeg(Graphics2D g, TileLocation from, TileLocation to, double scale, int sx, int sy) {
-		// Gate-to-gate: both clearings have a gate — draw ⚡ symbols
 		if (from.hasClearing() && to.hasClearing()
 				&& clearingHasGate(from.clearing.correctSide())
 				&& clearingHasGate(to.clearing.correctSide())) {
@@ -2146,7 +2118,7 @@ public class CenteredMapView extends JComponent {
 		if (!p1.equals(p2)) g.drawLine(p1.x, p1.y, p2.x, p2.y);
 	}
 
-	private PathDetail findEdgePath(ClearingDetail clearing, TileComponent targetTile) {
+	private static PathDetail findEdgePath(ClearingDetail clearing, TileComponent targetTile) {
 		ArrayList<PathDetail> paths = clearing.getConnectedPaths();
 		if (paths == null) return null;
 		for (PathDetail path : paths) {
@@ -2158,20 +2130,20 @@ public class CenteredMapView extends JComponent {
 		return null;
 	}
 
-	private Point tileAbsolutePoint(Point tileLocal, TileComponent tile) {
+	private static Point tileAbsolutePoint(Point tileLocal, TileComponent tile) {
 		Rectangle loc = tile.getLastPaintLocation();
 		if (loc == null) return null;
 		Point rotated = tile.convertPoint(tileLocal);
 		return new Point(loc.x + rotated.x, loc.y + rotated.y);
 	}
 
-	private Point tileAbsolutePosition(ClearingDetail clearing, TileComponent tile) {
+	private static Point tileAbsolutePosition(ClearingDetail clearing, TileComponent tile) {
 		Point abs = clearing.getAbsolutePosition();
 		if (abs != null) return abs;
 		return tileAbsolutePoint(clearing.getPosition(), tile);
 	}
 
-	private Point toScreenPoint(Point mapAbs, double scale, int sx, int sy) {
+	private static Point toScreenPoint(Point mapAbs, double scale, int sx, int sy) {
 		return new Point((int)(mapAbs.x * scale) + sx, (int)(mapAbs.y * scale) + sy);
 	}
 
