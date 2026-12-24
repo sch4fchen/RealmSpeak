@@ -3,6 +3,8 @@ package com.robin.magic_realm.components.swing;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.geom.Point2D;
+import java.awt.geom.Path2D;
+import java.awt.geom.QuadCurve2D;
 import java.awt.image.BufferedImage;
 import java.util.*;
 
@@ -33,6 +35,9 @@ public class CenteredMapView extends JComponent {
 	private static boolean followEnabled = true;
 	public static void setFollowEnabled(boolean enabled) { followEnabled = enabled; }
 	public static boolean isFollowEnabled() { return followEnabled; }
+	private static boolean legacyMoveLines = false;
+	/** When true, draws the planned move path as straight opaque lines (legacy style) rather than dots and symbols. */
+	public static void setLegacyMoveLines(boolean legacy) { legacyMoveLines = legacy; }
 
 	private static CenteredMapView singleton;
 	public static void initSingleton(GameData data) {
@@ -53,7 +58,7 @@ public class CenteredMapView extends JComponent {
 		}
 	}
 	
-	private static final float[] DASH = {7.0f,10.0f};
+	private static final float[] DASH = {0.1f,26.0f};
 	private static final Font SEASON_FONT = new Font("Dialog",Font.BOLD,12);
 	private static final Font INSTRUCTION_FONT = new Font("Dialog",Font.BOLD,18);
 	private static final Color MAP_ATTENTION_COLOR = new Color(100,255,100,190);
@@ -62,9 +67,10 @@ public class CenteredMapView extends JComponent {
 	private static final Font MAP_ATTENTION_FONT_SMALL = new Font("Arial",Font.BOLD,16);
 	private static final Stroke THIN_STROKE = new BasicStroke(2);
 	private static final Stroke THICK_STROKE = new BasicStroke(3);
-	private static final Stroke PLOT_PATH_STROKE = new BasicStroke(5,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND);
-	private static final Stroke PLOT_OFFROAD_PATH_STROKE = new BasicStroke(5,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
+	private static final Stroke PLOT_PATH_STROKE = new BasicStroke(10.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
+	private static final Stroke PLOT_PATH_LEGACY_STROKE = new BasicStroke(5,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND);
 	private static final Color HIGHLIGHT_COLOR = new Color(255,255,255,120);
+	private static final Color PLOT_PATH_COLOR = new Color(255,255,0,128);
 	
 	private static double MIN_SCALE = 0.1;
 	private static double MAX_SCALE = 1.0;
@@ -516,11 +522,9 @@ public class CenteredMapView extends JComponent {
 					clearingPos = GraphicsUtil.midPoint(c1,c2);
 				}
 				else {
-					// I hate the offroad point for the dotted lines
-	//				Point p = tl.tile.getOffroadPoint();
-	//				clearingPos = new Point(p.x+plotPos.x,p.y+plotPos.y);
+					Point p = tl.tile.getOffroadPoint();
 					Rectangle r = tl.tile.getLastPaintLocation();
-					clearingPos = new Point(r.x+(r.width>>1),r.y+(r.height>>1));
+					clearingPos = new Point(p.x+r.x, p.y+r.y);
 				}
 				if (clearingPos!=null) {
 					return new Point(clearingPos.x,clearingPos.y);
@@ -998,23 +1002,26 @@ public class CenteredMapView extends JComponent {
 		
 		// Draw clearingPlot, if any
 		if (clearingPlot!=null && clearingPlot.size()>1) {
-			g.setColor(Color.yellow);
-			Point last = null;
-			for (TileLocation tl : clearingPlot) {
-				g.setStroke(tl.hasClearing()?PLOT_PATH_STROKE:PLOT_OFFROAD_PATH_STROKE);
-				Point p = findLocationPoint(tl);
-				if (p!=last) { // only draw if the points are different (hence a line)
-					double csx = p.x*scale;
-					double csy = p.y*scale;
-					
-					p.x = ((int)csx)+sx;
-					p.y = ((int)csy)+sy;
-					
-					if (last!=null) {
-						g.drawLine(last.x,last.y,p.x,p.y);
+			if (legacyMoveLines) {
+				g.setColor(Color.yellow);
+				Point last = null;
+				for (TileLocation tl : clearingPlot) {
+					g.setStroke(PLOT_PATH_LEGACY_STROKE);
+					Point p = findLocationPoint(tl);
+					if (p != last) {
+						double csx = p.x * scale;
+						double csy = p.y * scale;
+						p.x = ((int)csx) + sx;
+						p.y = ((int)csy) + sy;
+						if (last != null) {
+							g.drawLine(last.x, last.y, p.x, p.y);
+						}
+						last = p;
 					}
-					last = p;
 				}
+			} else {
+				g.setColor(PLOT_PATH_COLOR);
+				drawMovePath(g, clearingPlot, scale, sx, sy);
 			}
 		}
 		
@@ -1966,6 +1973,213 @@ public class CenteredMapView extends JComponent {
 		}
 		return tileChooser("Select a tile to remove", tileList,hash);
 	}
+	/** Draws the full planned move path by iterating consecutive location pairs and delegating each leg to drawMoveLeg. */
+	private void drawMovePath(Graphics2D g, ArrayList<TileLocation> plot, double scale, int sx, int sy) {
+		g.setStroke(PLOT_PATH_STROKE);
+		for (int i = 0; i < plot.size() - 1; i++) {
+			drawMoveLeg(g, plot.get(i), plot.get(i + 1), scale, sx, sy);
+		}
+	}
+
+	/** Returns true if the given clearing contains a gate chit. */
+	private boolean clearingHasGate(ClearingDetail cd) {
+		for (RealmComponent rc : cd.getDeepClearingComponents()) {
+			if (rc.isGate()) return true;
+		}
+		return false;
+	}
+
+	/** Draws ⚡ emoji symbols evenly spaced along the line from p1 to p2, used for gate-to-gate move legs. */
+	private void drawGateSymbols(Graphics2D g, Point p1, Point p2) {
+		double dx = p2.x - p1.x;
+		double dy = p2.y - p1.y;
+		double dist = Math.sqrt(dx * dx + dy * dy);
+		if (dist < 1) return;
+		Font font = new Font("Dialog", Font.BOLD, 16);
+		g.setFont(font);
+		FontMetrics fm = g.getFontMetrics(font);
+		int sw = fm.stringWidth("⚡");
+		int sh = fm.getAscent();
+		int count = Math.max(1, (int)(dist / 22));
+		for (int i = 0; i <= count; i++) {
+			double t = (double)i / count;
+			int x = (int)(p1.x + t * dx) - sw / 2;
+			int y = (int)(p1.y + t * dy) + sh / 2;
+			g.drawString("⚡", x, y);
+		}
+	}
+
+	/** Draws "?" symbols evenly spaced along the line from p1 to p2, used for offroad move legs. */
+	private void drawOffRoadSymbols(Graphics2D g, Point p1, Point p2) {
+		double dx = p2.x - p1.x;
+		double dy = p2.y - p1.y;
+		double dist = Math.sqrt(dx * dx + dy * dy);
+		if (dist < 1) return;
+		Font font = new Font("Dialog", Font.BOLD, 19);
+		g.setFont(font);
+		FontMetrics fm = g.getFontMetrics(font);
+		int sw = fm.stringWidth("?");
+		int sh = fm.getAscent();
+		int count = Math.max(1, (int)(dist / 22));
+		for (int i = 0; i <= count; i++) {
+			double t = (double)i / count;
+			int x = (int)(p1.x + t * dx) - sw / 2;
+			int y = (int)(p1.y + t * dy) + sh / 2;
+			g.drawString("?", x, y);
+		}
+	}
+
+
+	/** Draws ☁ (U+2601) symbols evenly spaced along the line from p1 to p2, used for flying move legs. Saves and restores the graphics color. */
+	private void drawFlySymbols(Graphics2D g, Point p1, Point p2) {
+		double dx = p2.x - p1.x;
+		double dy = p2.y - p1.y;
+		double dist = Math.sqrt(dx * dx + dy * dy);
+		if (dist < 1) return;
+		Color prevColor = g.getColor();
+		g.setColor(new Color(180,180,180,179));
+		Font font = new Font("Dialog", Font.PLAIN, 19);
+		g.setFont(font);
+		FontMetrics fm = g.getFontMetrics(font);
+		int sw = fm.stringWidth("\u2601");
+		int sh = fm.getAscent();
+		int count = Math.max(1, (int)(dist / 22));
+		for (int i = 0; i <= count; i++) {
+			double t = (double)i / count;
+			int x = (int)(p1.x + t * dx) - sw / 2;
+			int y = (int)(p1.y + t * dy) + sh / 2;
+			g.drawString("\u2601", x, y);
+		}
+		g.setColor(prevColor);
+	}
+
+	/** Draws one leg of the planned move path between two TileLocations, choosing the marker style based on move type:
+	 *  gate-to-gate → ⚡, flying → ☁, offroad → ?, road/path → curved dots. */
+	private void drawMoveLeg(Graphics2D g, TileLocation from, TileLocation to, double scale, int sx, int sy) {
+		// Gate-to-gate: both clearings have a gate — draw ⚡ symbols
+		if (from.hasClearing() && to.hasClearing()
+				&& clearingHasGate(from.clearing.correctSide())
+				&& clearingHasGate(to.clearing.correctSide())) {
+			Point p1 = findLocationPoint(from);
+			Point p2 = findLocationPoint(to);
+			if (p1 != null && p2 != null) {
+				p1 = toScreenPoint(p1, scale, sx, sy);
+				p2 = toScreenPoint(p2, scale, sx, sy);
+				if (!p1.equals(p2)) drawGateSymbols(g, p1, p2);
+			}
+			return;
+		}
+		if (!from.hasClearing() || !to.hasClearing() || from.isBetweenClearings() || from.isBetweenTiles()) {
+			boolean onPath = from.hasClearing() && to.hasClearing();
+			Point p1 = findLocationPoint(from);
+			Point p2 = findLocationPoint(to);
+			if (p1 != null && p2 != null) {
+				p1 = toScreenPoint(p1, scale, sx, sy);
+				p2 = toScreenPoint(p2, scale, sx, sy);
+				if (!p1.equals(p2)) {
+					if (onPath) {
+						g.setStroke(PLOT_PATH_STROKE);
+						g.drawLine(p1.x, p1.y, p2.x, p2.y);
+					} else if (to.isFlying()) {
+						drawFlySymbols(g, p1, p2);
+					} else {
+						drawOffRoadSymbols(g, p1, p2);
+					}
+				}
+			}
+			return;
+		}
+		g.setStroke(PLOT_PATH_STROKE);
+		ClearingDetail fc = from.clearing.correctSide();
+		ClearingDetail tc = to.clearing.correctSide();
+		Point absFrom = fc.getAbsolutePosition();
+		Point absTo   = tc.getAbsolutePosition();
+		if (absFrom == null || absTo == null) return;
+
+		if (from.tile == to.tile) {
+			PathDetail path = fc.getConnectingPath(tc);
+			if (path != null && path.getArcPoint() != null) {
+				Point arcAbs = tileAbsolutePoint(path.getArcPoint(), from.tile);
+				if (arcAbs != null) {
+					Point p1   = toScreenPoint(absFrom, scale, sx, sy);
+					Point ctrl = toScreenPoint(arcAbs,  scale, sx, sy);
+					Point p2   = toScreenPoint(absTo,   scale, sx, sy);
+					g.draw(new QuadCurve2D.Float(p1.x, p1.y, ctrl.x, ctrl.y, p2.x, p2.y));
+					return;
+				}
+			}
+		} else {
+			PathDetail pathOut = findEdgePath(fc, to.tile);
+			PathDetail pathIn  = findEdgePath(tc, from.tile);
+			if (pathOut != null && pathIn != null) {
+				ClearingDetail edgeOut = pathOut.getEdgeAsClearing();
+				ClearingDetail edgeIn  = pathIn.getEdgeAsClearing();
+				if (edgeOut != null && edgeIn != null) {
+					Point edgeOutAbs = tileAbsolutePosition(edgeOut, from.tile);
+					Point edgeInAbs  = tileAbsolutePosition(edgeIn,  to.tile);
+					if (edgeOutAbs != null && edgeInAbs != null) {
+						Point fromP    = toScreenPoint(absFrom,     scale, sx, sy);
+						Point edgeOutP = toScreenPoint(edgeOutAbs,  scale, sx, sy);
+						Point edgeInP  = toScreenPoint(edgeInAbs,   scale, sx, sy);
+						Point toP      = toScreenPoint(absTo,       scale, sx, sy);
+						// Single path so the dot pattern is continuous across the tile boundary
+						Path2D.Float legPath = new Path2D.Float();
+						legPath.moveTo(fromP.x, fromP.y);
+						if (pathOut.getArcPoint() != null) {
+							Point ctrl = toScreenPoint(tileAbsolutePoint(pathOut.getArcPoint(), from.tile), scale, sx, sy);
+							if (ctrl != null) legPath.quadTo(ctrl.x, ctrl.y, edgeOutP.x, edgeOutP.y);
+							else legPath.lineTo(edgeOutP.x, edgeOutP.y);
+						} else {
+							legPath.lineTo(edgeOutP.x, edgeOutP.y);
+						}
+						if (!edgeOutP.equals(edgeInP)) legPath.lineTo(edgeInP.x, edgeInP.y);
+						if (pathIn.getArcPoint() != null) {
+							Point ctrl = toScreenPoint(tileAbsolutePoint(pathIn.getArcPoint(), to.tile), scale, sx, sy);
+							if (ctrl != null) legPath.quadTo(ctrl.x, ctrl.y, toP.x, toP.y);
+							else legPath.lineTo(toP.x, toP.y);
+						} else {
+							legPath.lineTo(toP.x, toP.y);
+						}
+						g.draw(legPath);
+						return;
+					}
+				}
+			}
+		}
+		Point p1 = toScreenPoint(absFrom, scale, sx, sy);
+		Point p2 = toScreenPoint(absTo,   scale, sx, sy);
+		if (!p1.equals(p2)) g.drawLine(p1.x, p1.y, p2.x, p2.y);
+	}
+
+	private PathDetail findEdgePath(ClearingDetail clearing, TileComponent targetTile) {
+		ArrayList<PathDetail> paths = clearing.getConnectedPaths();
+		if (paths == null) return null;
+		for (PathDetail path : paths) {
+			if (path.connectsToAnEdge()) {
+				ClearingDetail next = path.findConnection(clearing);
+				if (next != null && next.getParent() == targetTile) return path;
+			}
+		}
+		return null;
+	}
+
+	private Point tileAbsolutePoint(Point tileLocal, TileComponent tile) {
+		Rectangle loc = tile.getLastPaintLocation();
+		if (loc == null) return null;
+		Point rotated = tile.convertPoint(tileLocal);
+		return new Point(loc.x + rotated.x, loc.y + rotated.y);
+	}
+
+	private Point tileAbsolutePosition(ClearingDetail clearing, TileComponent tile) {
+		Point abs = clearing.getAbsolutePosition();
+		if (abs != null) return abs;
+		return tileAbsolutePoint(clearing.getPosition(), tile);
+	}
+
+	private Point toScreenPoint(Point mapAbs, double scale, int sx, int sy) {
+		return new Point((int)(mapAbs.x * scale) + sx, (int)(mapAbs.y * scale) + sy);
+	}
+
 	private GameObject tileChooser(String headline, ArrayList<String> tileList, Hashtable<String, GameObject> tileHash) {
 		Collections.sort(tileList);
 		ListChooser chooser = new ListChooser(new JFrame(), headline, tileList);
