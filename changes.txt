@@ -15,6 +15,7 @@ QUEST UPDATE:
 # QuestRequirementGateLocation
 # QuestRequirementDwellingLocation
 # QuestRequirementTreasureLocation
+# QuestRequirementMapChit
 BUGS/ISSUES:
 # Update to quest Q2001 Little Lambs Eat Ivy
 # Fix DenizenCombatSheet assign hotspot gaps

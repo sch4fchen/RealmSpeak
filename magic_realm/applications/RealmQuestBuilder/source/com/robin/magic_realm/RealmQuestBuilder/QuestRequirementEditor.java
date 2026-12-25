@@ -321,6 +321,15 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				break;
 			case MagicUser:
 				break;
+			case MapChit:
+				list.add(new QuestPropertyBlock(QuestRequirementMapChit.CHIT, "Chit name", FieldType.Regex, null, new String[] { "chit,sound|warning" }));
+				list.add(new QuestPropertyBlock(QuestRequirementMapChit.SOUND, "Check for sound chits", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMapChit.WARNING, "Check for warning chits", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMapChit.REQ_MARK, "Chit requires mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMapChit.REQ_NO_MARK, "Chit must have no mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMapChit.ADD_MARK, "Add mark to Chit", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMapChit.REMOVE_MARK, "Remove mark from Chit", FieldType.Boolean));
+				break;
 			case MinorCharacter:
 				list.add(new QuestPropertyBlock(QuestRequirementMinorCharacter.MINOR_CHARACTER, "Minor character ", FieldType.SmartTextLine, quest.getMinorCharacters().toArray()));
 				break;
