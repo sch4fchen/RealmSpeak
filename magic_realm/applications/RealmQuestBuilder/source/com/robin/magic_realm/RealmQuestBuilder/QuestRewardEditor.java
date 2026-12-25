@@ -346,6 +346,8 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.CHARACTERS_TILE, "In characters tile only", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.REMOVE, "Remove mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.DISCOVERY, "Needs discovery", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.TWT_ONLY, "TWT only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.NO_TWT, "No TWTs", FieldType.Boolean));
 				break;
 			case MarkVisitor:
 				list.add(new QuestPropertyBlock(QuestRewardMarkVisitor.VISITOR_REGEX, "Visitor name filter (regex)", FieldType.Regex, null, new String[] { Constants.VISITOR }));

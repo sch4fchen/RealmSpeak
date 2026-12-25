@@ -430,6 +430,8 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.ADD_MARK, "Add mark to Treasure Location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.REMOVE_MARK, "Remove mark from Treasure Location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.DISCOVERY, "Needs discovery", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.TWT_ONLY, "TWT only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.NO_TWT, "No TWTs", FieldType.Boolean));
 				break;
 			case Teleport:
 				list.add(new QuestPropertyBlock(QuestRequirementTeleport.TELEPORT_TYPE, "Teleport type", FieldType.StringSelector, getTeleportTypes().toArray()));

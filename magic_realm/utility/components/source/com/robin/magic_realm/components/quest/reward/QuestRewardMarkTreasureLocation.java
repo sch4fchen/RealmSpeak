@@ -24,6 +24,8 @@ public class QuestRewardMarkTreasureLocation extends QuestReward {
 	public static final String RANDOM_TREASURE_LOCATION = "_rnd_tl";
 	public static final String REMOVE = "_rmv_mrk";
 	public static final String DISCOVERY = "_discovery";
+	public static final String TWT_ONLY = "_twt_only";
+	public static final String NO_TWT = "_no_twt";
 	
 	public QuestRewardMarkTreasureLocation(GameObject go) {
 		super(go);
@@ -62,6 +64,8 @@ public class QuestRewardMarkTreasureLocation extends QuestReward {
 			if (pattern==null || pattern.matcher(go.getName()).find()) {
 				RealmComponent rc = RealmComponent.getRealmComponent(go);
 				if (requiresDiscovery() && !character.hasTreasureLocationDiscovery(rc.getName())) continue;
+				if (twtOnly() && !go.hasThisAttribute(RealmComponent.TREASURE_WITHIN_TREASURE)) continue;
+				if (noTwt() && go.hasThisAttribute(RealmComponent.TREASURE_WITHIN_TREASURE)) continue;
 				if (randomTreasureLocation() || chooseTreasureLocation()) {
 					if (removeMark() && !Quest.GameObjectHasQuestMark(go,questId)) continue;
 					if (!removeMark() && Quest.GameObjectHasQuestMark(go,questId)) continue;
@@ -155,5 +159,13 @@ public class QuestRewardMarkTreasureLocation extends QuestReward {
 	
 	public boolean requiresDiscovery() {
 		return getBoolean(DISCOVERY);
+	}
+	
+	public boolean twtOnly() {
+		return getBoolean(TWT_ONLY);
+	}
+	
+	public boolean noTwt() {
+		return getBoolean(NO_TWT);
 	}
 }

@@ -19,6 +19,8 @@ public class QuestRequirementTreasureLocation extends QuestRequirement {
 	public static final String ADD_MARK = "_add_mark";
 	public static final String REMOVE_MARK = "_remove_mark";
 	public static final String DISCOVERY = "_discovery";
+	public static final String TWT_ONLY = "_twt_only";
+	public static final String NO_TWT = "_no_twt";
 
 	public QuestRequirementTreasureLocation(GameObject go) {
 		super(go);
@@ -30,7 +32,7 @@ public class QuestRequirementTreasureLocation extends QuestRequirement {
 		if (currentTile()) {
 			if (loc == null || loc.tile == null) return false;
 			for (ClearingDetail cl : loc.tile.getClearings()) {
-				for (RealmComponent rc : cl.getClearingComponents()) {
+				for (RealmComponent rc : cl.getDeepClearingComponents()) {
 					if (rc.isTreasureLocation()) {
 						locationsToCheck.add(rc.getGameObject());
 					}
@@ -39,7 +41,7 @@ public class QuestRequirementTreasureLocation extends QuestRequirement {
 		}
 		else {
 			if (loc == null || loc.clearing == null) return false;
-			for (RealmComponent rc : loc.clearing.getClearingComponents()) {
+			for (RealmComponent rc : loc.clearing.getDeepClearingComponents()) {
 				if (rc.isTreasureLocation()) {
 					locationsToCheck.add(rc.getGameObject());
 				}
@@ -51,6 +53,9 @@ public class QuestRequirementTreasureLocation extends QuestRequirement {
 		for (GameObject treasureLocation : locationsToCheck) {
 			if (requiresMark() && !Quest.GameObjectHasQuestMark(treasureLocation, questId)) continue;;
 			if (requiresNoMark() && Quest.GameObjectHasQuestMark(treasureLocation, questId)) continue;
+			if (requiresDiscovery() && !character.hasTreasureLocationDiscovery(treasureLocation.getName())) continue;			
+			if (twtOnly() && !treasureLocation.hasThisAttribute(RealmComponent.TREASURE_WITHIN_TREASURE)) continue;
+			if (noTwt() && treasureLocation.hasThisAttribute(RealmComponent.TREASURE_WITHIN_TREASURE)) continue;
 			if (requiresDiscovery() && !character.hasTreasureLocationDiscovery(treasureLocation.getName())) continue;
 			if (getTreasureLocationName()==null || getTreasureLocationName().trim().isEmpty() || treasureLocation.getName().trim().matches(getTreasureLocationName())) {
 				updateTreasureLocationMark(treasureLocation,questId);
@@ -99,6 +104,12 @@ public class QuestRequirementTreasureLocation extends QuestRequirement {
 	}
 	public boolean requiresDiscovery() {
 		return getBoolean(DISCOVERY);
+	}
+	public boolean twtOnly() {
+		return getBoolean(TWT_ONLY);
+	}
+	public boolean noTwt() {
+		return getBoolean(NO_TWT);
 	}
 
 	public RequirementType getRequirementType() {
