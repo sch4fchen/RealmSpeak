@@ -17,7 +17,7 @@ public class QuestRequirementGateLocation extends QuestRequirement {
 	public static final String REQ_MARK = "_req_mark";
 	public static final String REQ_NO_MARK = "_req_no_mark";
 	public static final String ADD_MARK = "_add_mark";
-	public static final String REMOVE_MARK = "remove_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
 
 	public QuestRequirementGateLocation(GameObject go) {
 		super(go);

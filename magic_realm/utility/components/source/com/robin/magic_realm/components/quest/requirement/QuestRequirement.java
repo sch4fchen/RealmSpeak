@@ -70,6 +70,7 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 		SearchTile,
 		Stealing,
 		TimePassed,
+		TreasureLocation,
 		Teleport,
 		Trade,
 		Traveler,
@@ -187,6 +188,8 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 					return "Tests for a specific season.";
 				case Stealing:
 					return "Tests for a stealing specific item from a character and/or native.";
+				case TreasureLocation:
+					return "Tests if the character is in the clearing or tile with a certain treasure location.";
 				case Teleport:
 					return "Tests for that character is teleported.";
 				case TimePassed:
@@ -449,6 +452,9 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 				break;
 			case Stealing:
 				requirement = new QuestRequirementStealing(go);
+				break;
+			case TreasureLocation:
+				requirement = new QuestRequirementTreasureLocation(go);
 				break;
 			case Teleport:
 				requirement = new QuestRequirementTeleport(go);

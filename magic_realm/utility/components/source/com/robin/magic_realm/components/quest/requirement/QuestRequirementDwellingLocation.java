@@ -17,9 +17,9 @@ public class QuestRequirementDwellingLocation extends QuestRequirement {
 	public static final String REQ_MARK = "_req_mark";
 	public static final String REQ_NO_MARK = "_req_no_mark";
 	public static final String ADD_MARK = "_add_mark";
-	public static final String REMOVE_MARK = "remove_mark";
-	public static final String GENERAL_DWELLINGS_ONLY = "general_dwellings";
-	public static final String NON_GENERAL_DWELLINGS_ONLY = "non_general_dwellings";
+	public static final String REMOVE_MARK = "_remove_mark";
+	public static final String GENERAL_DWELLINGS_ONLY = "_general_dwellings";
+	public static final String NON_GENERAL_DWELLINGS_ONLY = "_non_general_dwellings";
 
 	public QuestRequirementDwellingLocation(GameObject go) {
 		super(go);
@@ -51,19 +51,19 @@ public class QuestRequirementDwellingLocation extends QuestRequirement {
 			}
 		}
 		
-		boolean foundGate = false;
+		boolean foundDwelling = false;
 		String questId = getParentQuest().getGameObject().getStringId();
 		for (GameObject dwelling : dwellingsToCheck) {
 			if (requiresMark() && !Quest.GameObjectHasQuestMark(dwelling, questId)) continue;;
 			if (requiresNoMark() && Quest.GameObjectHasQuestMark(dwelling, questId)) continue;
 			if (getDwellingName()==null || getDwellingName().trim().isEmpty() || dwelling.getName().trim().matches(getDwellingName())) {
 				updateDwellingMark(dwelling,questId);
-				foundGate = true;
+				foundDwelling = true;
 				continue;
 			}
 		}
 		
-		return foundGate;
+		return foundDwelling;
 	}
 	
 	private void updateDwellingMark(GameObject gate, String questId) {

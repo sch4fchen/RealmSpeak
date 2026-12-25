@@ -70,6 +70,7 @@ public abstract class QuestReward extends AbstractQuestObject {
 		MarkItem,
 		MarkTile,
 		MarkTraveler,
+		MarkTreasureLocation,
 		MarkVisitor,
 		MarkedView,
 		Mesmerize,
@@ -176,6 +177,7 @@ public abstract class QuestReward extends AbstractQuestObject {
 				case MarkGuild:					return "Marks a random or specific guild.";
 				case MarkItem:					return "Marks particular item(s) for later reference.  This is useful if you want to make sure a character owns (for example) a particular item.";
 				case MarkTile:					return "Marks a random or specific tile.";
+				case MarkTreasureLocation:		return "Marks a random or specific treasure location.";
 				case MarkTraveler:				return "Marks a random or specific traveler.  This is useful if you want to make sure a character hires a traveler or that a traveler is in a certain location.";
 				case MarkVisitor:				return "Marks a random or specific visitor.";
 				case MarkedView:				return "Enables or disables the Marked Things view in the quest view.";
@@ -469,6 +471,9 @@ public abstract class QuestReward extends AbstractQuestObject {
 				break;
 			case MarkTile:
 				reward = new QuestRewardMarkTile(go);
+				break;
+			case MarkTreasureLocation:
+				reward = new QuestRewardMarkTreasureLocation(go);
 				break;
 			case MarkTraveler:
 				reward = new QuestRewardMarkTraveler(go);
