@@ -16,11 +16,28 @@ import com.robin.magic_realm.components.wrapper.*;
 public class SetupCardUtility {
 	
 	private static int generatedMonsterCount = 0;
-	
+	private static boolean generatedMonsterCountSeeded = false;
+
 	public static void reset() {
 		generatedMonsterCount = 0;
+		generatedMonsterCountSeeded = false;
 	}
 	public static void updateGeneratedMonsterInt(GameObject go) {
+		if (!generatedMonsterCountSeeded) {
+			// Seed from game data so new monsters don't get NUMBER values that collide with
+			// survivors from a previous session (the counter resets to 0 on every JVM start).
+			GameData data = go.getGameData();
+			if (data != null) {
+				GamePool pool = new GamePool(data.getGameObjects());
+				ArrayList<String> query = new ArrayList<>();
+				query.add(Constants.GENERATED);
+				for (GameObject existing : pool.find(query)) {
+					int n = existing.getThisInt(Constants.NUMBER);
+					if (n > generatedMonsterCount) generatedMonsterCount = n;
+				}
+			}
+			generatedMonsterCountSeeded = true;
+		}
 		go.setThisAttribute(Constants.NUMBER,++generatedMonsterCount);
 	}
 
