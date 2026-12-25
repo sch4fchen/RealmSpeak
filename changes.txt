@@ -19,6 +19,7 @@ BUGS/ISSUES:
 # Update to quest Q2001 Little Lambs Eat Ivy
 # Fix DenizenCombatSheet assign hotspot gaps
 # Fix non-HQ hired native band members appearing in character list
+# Fix generated-monster NUMBER collision after save/load
 
 Version 1.2.6.7
 NEW FEATURES:

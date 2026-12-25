@@ -1609,7 +1609,7 @@ public class RealmSpeakFrame extends JFrameWithStatus {
 				JMenuItem checkForUpdates = new JMenuItem("Check for Updates...");
 				checkForUpdates.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent ev) {
-						UpdateDialog.showUpdateDialog(RealmSpeakFrame.this);
+						UpdateDialog.showUpdateDialog(RealmSpeakFrame.this, false);
 					}
 				});
 			helpMenu.add(checkForUpdates);

@@ -30,7 +30,7 @@ public class UpdateDialog extends JDialog {
 	 * Reads update-source.txt from the install dir and shows the dialog.
 	 * If no source is configured, shows an informational message instead.
 	 */
-	public static void showUpdateDialog(Frame owner) {
+	public static void showUpdateDialog(Frame owner, boolean backgroundUpdate) {
 		ManifestUpdateSource source = resolveSource();
 		if (source == null) {
 			JTextPane msg = new JTextPane();
@@ -47,8 +47,10 @@ public class UpdateDialog extends JDialog {
 				JOptionPane.showMessageDialog(owner, msg, "Check for Updates", JOptionPane.INFORMATION_MESSAGE);
 			return;
 		}
-		UpdateDialog dlg = new UpdateDialog(owner, source);
-		dlg.setVisible(true);
+		UpdateDialog dlg = new UpdateDialog(owner, source, backgroundUpdate);
+		if (!dlg.backgroundUpdate) {
+			dlg.setVisible(true);
+		}
 	}
 
 	private static ManifestUpdateSource resolveSource() {
@@ -94,10 +96,12 @@ public class UpdateDialog extends JDialog {
 
 	private UpdateInfo pendingUpdate;
 	private String releasePageUrl;
+	private boolean backgroundUpdate = false;
 
-	public UpdateDialog(Frame owner, ManifestUpdateSource source) {
+	public UpdateDialog(Frame owner, ManifestUpdateSource source, boolean backgroundUpdate) {
 		super(owner, "Check for Updates (" + source.getSourceName() + ")", true);
 		this.source = source;
+		this.backgroundUpdate = backgroundUpdate;
 		buildUI();
 		showChecking();
 		startCheckThread();
@@ -151,6 +155,9 @@ public class UpdateDialog extends JDialog {
 		viewButton.setVisible(false);
 		cancelButton.setText("Cancel");
 		pack();
+		if (backgroundUpdate) {
+			setVisible(false);
+		}
 	}
 
 	private void startCheckThread() {
@@ -162,7 +169,11 @@ public class UpdateDialog extends JDialog {
 					if (result.isPresent()) {
 						showUpdateAvailable(currentTag, result.get());
 					} else {
-						showUpToDate(currentTag);
+						if (backgroundUpdate) {
+							this.dispose();
+						} else {
+							showUpToDate(currentTag);
+						}
 					}
 				});
 			} catch (IOException ex) {
@@ -194,6 +205,7 @@ public class UpdateDialog extends JDialog {
 		viewButton.setVisible(releasePageUrl != null && !releasePageUrl.trim().isEmpty());
 		cancelButton.setText("Cancel");
 		pack();
+		setVisible(true);
 	}
 
 	private void showError(String message) {
