@@ -115,6 +115,9 @@ public class QuestRewardMarkGuild extends QuestReward {
 		if (charactersClearingOnly()) {
 			sb.append(" in current clearing");
 		}
+		if (charactersTileOnly()) {
+			sb.append(" in current tile");
+		}
 		sb.append(" matching the name: "+getGuildRegEx());
 		return sb.toString();
 	}

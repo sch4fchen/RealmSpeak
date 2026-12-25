@@ -32,6 +32,7 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 		Denizens,
 		Discovery, // must have a specific discovery
 		DiscoveryPathsPassagesOfLocation,
+		DwellingLocation,
 		Enchant,
 		Fighter,
 		Fly,
@@ -112,6 +113,8 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 					return "Tests for a specific recorded discovery.";
 				case DiscoveryPathsPassagesOfLocation:
 					return "Tests for recorded paths and passages discoveries of a specific quest location.";
+				case DwellingLocation:
+					return "Tests if the character is in the clearing or tile with a certain dwelling.";
 				case Enchant:
 					return "Tests for enchant action.";
 				case Fighter:
@@ -335,6 +338,9 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 				break;
 			case DiscoveryPathsPassagesOfLocation:
 				requirement = new QuestRequirementDiscoveryPathsPassagesOfLocation(go);
+				break;
+			case DwellingLocation:
+				requirement = new QuestRequirementDwellingLocation(go);
 				break;
 			case Enchant:
 				requirement = new QuestRequirementEnchant(go);

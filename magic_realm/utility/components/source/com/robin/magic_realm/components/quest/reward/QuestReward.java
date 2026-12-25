@@ -64,6 +64,7 @@ public abstract class QuestReward extends AbstractQuestObject {
 		MarkCharacter,
 		MarkDenizen,
 		MarkedDenizensAbility,
+		MarkDwelling,
 		MarkGate,
 		MarkGuild,
 		MarkItem,
@@ -170,8 +171,9 @@ public abstract class QuestReward extends AbstractQuestObject {
 				case MarkCharacter:				return "Mark a particular character for later reference.";
 				case MarkDenizen:				return "Mark a particular denizen for later reference.  This is useful if you want to make sure a character kills (for example) a particular monster.";
 				case MarkedDenizensAbility:		return "Adds or removes abilities for marked denizens.";
+				case MarkDwelling:				return "Marks a random or specific dwelling.";
 				case MarkGate:					return "Marks a random or specific gate.";
-				case MarkGuild:					return "Marks a random or specific gate.";
+				case MarkGuild:					return "Marks a random or specific guild.";
 				case MarkItem:					return "Marks particular item(s) for later reference.  This is useful if you want to make sure a character owns (for example) a particular item.";
 				case MarkTile:					return "Marks a random or specific tile.";
 				case MarkTraveler:				return "Marks a random or specific traveler.  This is useful if you want to make sure a character hires a traveler or that a traveler is in a certain location.";
@@ -452,6 +454,9 @@ public abstract class QuestReward extends AbstractQuestObject {
 				break;
 			case MarkedDenizensAbility:
 				reward = new QuestRewardMarkedDenizensAbility(go);
+				break;
+			case MarkDwelling:
+				reward = new QuestRewardMarkDwelling(go);
 				break;
 			case MarkGate:
 				reward = new QuestRewardMarkGate(go);

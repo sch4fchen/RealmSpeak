@@ -115,6 +115,9 @@ public class QuestRewardMarkGate extends QuestReward {
 		if (charactersClearingOnly()) {
 			sb.append(" in current clearing");
 		}
+		if (charactersTileOnly()) {
+			sb.append(" in current tile");
+		}
 		sb.append(" matching the name: "+getGateRegEx());
 		return sb.toString();
 	}

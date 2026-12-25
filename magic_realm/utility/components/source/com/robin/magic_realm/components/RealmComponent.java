@@ -412,6 +412,10 @@ public abstract class RealmComponent extends JComponent implements Comparable {
 		return (this instanceof DwellingChitComponent);
 	}
 	
+	public boolean isGeneralDwelling() {
+		return (this instanceof DwellingChitComponent) && getGameObject().hasThisAttribute("general_dwelling");
+	}
+	
 	public boolean isStateChit() {
 		return (this instanceof StateChitComponent);
 	}

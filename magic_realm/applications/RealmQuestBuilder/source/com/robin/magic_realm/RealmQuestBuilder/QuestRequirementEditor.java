@@ -172,6 +172,16 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRequirementDiscoveryPathsPassagesOfLocation.PASSAGES, "Secret Passages", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementDiscoveryPathsPassagesOfLocation.TILE_SIDES, "Tile sides", FieldType.StringSelector, QuestRequirementDiscoveryPathsPassagesOfLocation.TileSides.values()));
 				break;
+			case DwellingLocation:
+				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.DWELLING, "Dwelling", FieldType.Regex, null, new String[] { RealmComponent.DWELLING }));
+				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.TILE, "Check in whole tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.REQ_MARK, "Dwelling requires mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.REQ_NO_MARK, "Dwelling must have no mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.ADD_MARK, "Add mark to Dwelling", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.REMOVE_MARK, "Remove mark from Dwelling", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.GENERAL_DWELLINGS_ONLY, "Only general dwellings", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.NON_GENERAL_DWELLINGS_ONLY, "No general dwellings", FieldType.Boolean));
+				break;
 			case Enchant:
 				list.add(new QuestPropertyBlock(QuestRequirementEnchant.TYPE, "Target", FieldType.StringSelector, new String[] { "chit", RealmComponent.TILE} ));
 				list.add(new QuestPropertyBlock(QuestRequirementEnchant.CHIT, "Enchanted chit / chit must be on the tile", FieldType.StringSelector, getAllChitTypes() ));

@@ -287,6 +287,16 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardMarkedDenizensAbility.FRIENDLINESS, "Adds Friendliness", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkedDenizensAbility.REMOVE_UNCONTROLLED_HIRELINGS, "Unhire uncontrolled marked denizens", FieldType.Boolean));
 				break;
+			case MarkDwelling:
+				list.add(new QuestPropertyBlock(QuestRewardMarkDwelling.DWELLING_REGEX, "Dwelling name filter (regex)", FieldType.Regex, null, new String[] { RealmComponent.DWELLING }));
+				list.add(new QuestPropertyBlock(QuestRewardMarkDwelling.CHOOSE_DWELLING, "Choose dwelling", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkDwelling.RANDOM_DWELLING, "Random dwelling", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkDwelling.CHARACTERS_CLEARING, "In characters clearing only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkDwelling.CHARACTERS_TILE, "In characters tile only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkDwelling.REMOVE, "Remove mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkDwelling.GENERAL_DWELLINGS_ONLY, "Only general dwellings", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkDwelling.NON_GENERAL_DWELLINGS_ONLY, "No general dwellings", FieldType.Boolean));
+				break;
 			case MarkGate:
 				list.add(new QuestPropertyBlock(QuestRewardMarkGate.GATE_REGEX, "Gate name filter (regex)", FieldType.Regex, null, new String[] { RealmComponent.GATE }));
 				list.add(new QuestPropertyBlock(QuestRewardMarkGate.CHOOSE_GATE, "Choose gate", FieldType.Boolean));

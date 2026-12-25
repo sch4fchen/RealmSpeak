@@ -1,5 +1,3 @@
-QuestRequirement: DwellingLocation: current tile, current clearing, regex, only/not general dwelling,!virtual_dwelling, marked, add/remove mark, must not have mark
-QuestReward: MarkDwelling: current tile, current clearing, regex, only/not general dwelling,!virtual_dwelling, random/all/choose
 QuestRequirement: TreasureLocation: current tile, current clearing, regex, marked, add/remove mark, must not have mark
 QuestReward: MarkTreasureLocation: current tile, current clearing, regex, random/all/choose
 QuestRequirement: ChitSoundWarning: regex, sound, warning, always same tile, mark, add/remove mark, must not have mark
@@ -14,7 +12,9 @@ QUEST UPDATE:
 # QuestRewardMarkTile
 # QuestRewardMarkGate
 # QuestRewardMarkGuild
+# QuestRewardMarkDwelling
 # QuestRequirementGateLocation
+# QuestRequirementDwellingLocation
 BUGS/ISSUES:
 # Update to quest Q2001 Little Lambs Eat Ivy
 # Fix DenizenCombatSheet assign hotspot gaps
