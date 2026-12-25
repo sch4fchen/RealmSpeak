@@ -245,6 +245,10 @@ public class RealmSpeakFrame extends JFrameWithStatus {
  		});
 		exportHTMLFileManager = new FileManager(this,"Export Destination",null);
 		readFramePreferences();
+		
+		if (realmSpeakOptions.getOptions().getBoolean(RealmSpeakOptions.BACKGROUND_UPDATES)) {
+			UpdateDialog.showUpdateDialog(RealmSpeakFrame.this, true);
+		}
 	}
 	
 	private RealmSpeakOptions realmSpeakOptions;

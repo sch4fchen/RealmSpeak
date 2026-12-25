@@ -61,6 +61,7 @@ public class RealmSpeakOptions {
 	public static final String COMBAT_NEXT_PHASE_WARNING = "combatNextPhaseWarning";
 	public static final String AUTO_POSITIONING_ATTACKERS = "autoPositioningAttackers";
 	public static final String ENABLE_SOUND = "enableSound";
+	public static final String BACKGROUND_UPDATES = "backgroudUpdates";
 	
 	PreferenceManager options;
 	

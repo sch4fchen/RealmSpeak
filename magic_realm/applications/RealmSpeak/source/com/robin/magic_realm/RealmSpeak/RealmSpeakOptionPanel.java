@@ -36,6 +36,8 @@ public class RealmSpeakOptionPanel extends JDialog {
 	protected JRadioButton fullTextOption;
 	protected JRadioButton shortTextOption;
 	
+	protected JCheckBox backgroundUpdates;
+	
 	protected JRadioButton classicChitsOption;
 	protected JRadioButton colorChitsOption;
 	protected JRadioButton frenzelChitsOption;
@@ -138,6 +140,8 @@ public class RealmSpeakOptionPanel extends JDialog {
 				largeIconsOption.setSelected(true);
 				break;
 		}
+		
+		backgroundUpdates.setSelected(options.getOptions().getBoolean(RealmSpeakOptions.BACKGROUND_UPDATES));
 		
 		switch(options.getOptions().getInt(RealmSpeakOptions.CHIT_DISPLAY_STYLE)) {
 			case RealmComponent.DISPLAY_STYLE_CLASSIC:
@@ -295,6 +299,7 @@ public class RealmSpeakOptionPanel extends JDialog {
 		options.getOptions().set(RealmSpeakOptions.AUTO_POSITIONING_ATTACKERS,autoPositioningAttackersOption.isSelected());
 		options.getOptions().set(RealmSpeakOptions.SHOW_CONNECTION_INFO,showConnectionInfoOption.isSelected());
 		options.getOptions().set(RealmSpeakOptions.ENABLE_SOUND,enableSoundItem.isSelected());
+		options.getOptions().set(RealmSpeakOptions.BACKGROUND_UPDATES,backgroundUpdates.isSelected());
 		mainFrame.saveFramePreferences();
 	}
 	private boolean isResponsive() {
@@ -406,6 +411,8 @@ public class RealmSpeakOptionPanel extends JDialog {
 		left.add(getBackgroundColorChooser());
 		left.add(getSoundOptionPanel());
 		left.add(getActionIconOptions());
+		left.add(Box.createVerticalGlue());
+		left.add(getUpdaterOptions());
 		left.add(Box.createVerticalGlue());
 		center.add(left);
 		
@@ -540,6 +547,13 @@ public class RealmSpeakOptionPanel extends JDialog {
 		shortTextOption = new JRadioButton("Text Only (short)");
 		group.add(shortTextOption);
 		panel.add(shortTextOption);
+		return panel;
+	}
+	private JPanel getUpdaterOptions() {
+		JPanel panel = new JPanel(new GridLayout(1,1));
+		panel.setBorder(BorderFactory.createTitledBorder("Update Options"));
+		backgroundUpdates = new JCheckBox("Check for updates at every starup");
+		panel.add(backgroundUpdates);
 		return panel;
 	}
 	private JPanel getChitsOptionsPanel() {
