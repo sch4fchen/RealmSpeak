@@ -185,6 +185,7 @@ public class RealmSpeakOptions {
 			options.set(MAP_FOLLOW_CHARACTER,true);
 			options.set(MAP_CENTER_ON_CHARACTER,true);
 			options.set(COMBAT_CONTROLS_PLACEMENT_2,false);
+			options.set(BACKGROUND_UPDATES,true);
 		}
 	}
 	public void save() {
