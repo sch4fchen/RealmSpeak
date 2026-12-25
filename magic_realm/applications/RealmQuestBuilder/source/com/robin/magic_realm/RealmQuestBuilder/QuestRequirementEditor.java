@@ -173,7 +173,7 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRequirementDiscoveryPathsPassagesOfLocation.TILE_SIDES, "Tile sides", FieldType.StringSelector, QuestRequirementDiscoveryPathsPassagesOfLocation.TileSides.values()));
 				break;
 			case DwellingLocation:
-				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.DWELLING, "Dwelling", FieldType.Regex, null, new String[] { RealmComponent.DWELLING }));
+				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.DWELLING, "Dwelling", FieldType.Regex, null, new String[] { RealmComponent.DWELLING+",!virtual_dwelling" }));
 				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.TILE, "Check in whole tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.REQ_MARK, "Dwelling requires mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementDwellingLocation.REQ_NO_MARK, "Dwelling must have no mark", FieldType.Boolean));
