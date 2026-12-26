@@ -432,15 +432,13 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRequirementTreachery.KILL_IN_COMBAT, "Kill betrayed denizen in same combat?", FieldType.Boolean));
 				break;
 			case TreasureLocation:
-				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.TREASURE_LOCATION, "Treasure Location", FieldType.Regex, null, new String[] { RealmComponent.TREASURE_LOCATION }));
+				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.TREASURE_LOCATION, "Treasure Location", FieldType.Regex, null, new String[] { RealmComponent.TREASURE_LOCATION+",!"+RealmComponent.TREASURE_WITHIN_TREASURE+",!"+RealmComponent.TREASURE }));
 				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.TILE, "Check in whole tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.REQ_MARK, "Treasure Location requires mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.REQ_NO_MARK, "Treasure Location must have no mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.ADD_MARK, "Add mark to Treasure Location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.REMOVE_MARK, "Remove mark from Treasure Location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.DISCOVERY, "Needs discovery", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.TWT_ONLY, "TWT only", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRequirementTreasureLocation.NO_TWT, "No TWTs", FieldType.Boolean));
 				break;
 			case Teleport:
 				list.add(new QuestPropertyBlock(QuestRequirementTeleport.TELEPORT_TYPE, "Teleport type", FieldType.StringSelector, getTeleportTypes().toArray()));

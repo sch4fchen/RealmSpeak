@@ -339,15 +339,13 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardMarkTraveler.REMOVE, "Remove mark", FieldType.Boolean));
 				break;
 			case MarkTreasureLocation:
-				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.TREASURE_LOCATION_REGEX, "Treasure Locatino name filter (regex)", FieldType.Regex, null, new String[] { RealmComponent.TREASURE_LOCATION }));
+				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.TREASURE_LOCATION_REGEX, "Treasure Locatino name filter (regex)", FieldType.Regex, null, new String[] { RealmComponent.TREASURE_LOCATION+",!"+RealmComponent.TREASURE_WITHIN_TREASURE+",!"+RealmComponent.TREASURE }));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.CHOOSE_TREASURE_LOCATION, "Choose traveler", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.RANDOM_TREASURE_LOCATION, "Random traveler", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.CHARACTERS_CLEARING, "In characters clearing only", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.CHARACTERS_TILE, "In characters tile only", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.REMOVE, "Remove mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.DISCOVERY, "Needs discovery", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.TWT_ONLY, "TWT only", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRewardMarkTreasureLocation.NO_TWT, "No TWTs", FieldType.Boolean));
 				break;
 			case MarkVisitor:
 				list.add(new QuestPropertyBlock(QuestRewardMarkVisitor.VISITOR_REGEX, "Visitor name filter (regex)", FieldType.Regex, null, new String[] { Constants.VISITOR }));
