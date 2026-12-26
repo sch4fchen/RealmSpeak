@@ -30,7 +30,7 @@ public class QuestRequirementTreasureLocation extends QuestRequirement {
 		if (currentTile()) {
 			if (loc == null || loc.tile == null) return false;
 			for (ClearingDetail cl : loc.tile.getClearings()) {
-				for (RealmComponent rc : cl.getDeepClearingComponents()) {
+				for (RealmComponent rc : cl.getClearingComponents()) {
 					if (rc.isTreasureLocation()) {
 						locationsToCheck.add(rc.getGameObject());
 					}
@@ -39,7 +39,7 @@ public class QuestRequirementTreasureLocation extends QuestRequirement {
 		}
 		else {
 			if (loc == null || loc.clearing == null) return false;
-			for (RealmComponent rc : loc.clearing.getDeepClearingComponents()) {
+			for (RealmComponent rc : loc.clearing.getClearingComponents()) {
 				if (rc.isTreasureLocation()) {
 					locationsToCheck.add(rc.getGameObject());
 				}
