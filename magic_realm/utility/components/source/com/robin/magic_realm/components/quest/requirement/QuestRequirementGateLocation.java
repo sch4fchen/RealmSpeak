@@ -1,6 +1,7 @@
 package com.robin.magic_realm.components.quest.requirement;
 
 import java.util.ArrayList;
+import java.util.regex.Pattern;
 
 import javax.swing.JFrame;
 
@@ -47,10 +48,11 @@ public class QuestRequirementGateLocation extends QuestRequirement {
 		
 		boolean foundGate = false;
 		String questId = getParentQuest().getGameObject().getStringId();
+		Pattern pattern = getGateName().length()==0?null:Pattern.compile(getGateName());
 		for (GameObject gate : gatesToCheck) {
 			if (requiresMark() && !Quest.GameObjectHasQuestMark(gate, questId)) continue;;
 			if (requiresNoMark() && Quest.GameObjectHasQuestMark(gate, questId)) continue;
-			if (getGateName()==null || getGateName().trim().isEmpty() || gate.getName().trim().matches(getGateName())) {
+			if (pattern==null || pattern.matcher(gate.getName()).find()) {
 				updateGateMark(gate,questId);
 				foundGate = true;
 				continue;

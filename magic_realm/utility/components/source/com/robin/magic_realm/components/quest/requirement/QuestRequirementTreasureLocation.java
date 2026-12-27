@@ -1,6 +1,7 @@
 package com.robin.magic_realm.components.quest.requirement;
 
 import java.util.ArrayList;
+import java.util.regex.Pattern;
 
 import javax.swing.JFrame;
 
@@ -48,12 +49,13 @@ public class QuestRequirementTreasureLocation extends QuestRequirement {
 		
 		boolean foundTreasureLocation = false;
 		String questId = getParentQuest().getGameObject().getStringId();
+		Pattern pattern = getTreasureLocationName().length()==0?null:Pattern.compile(getTreasureLocationName());
 		for (GameObject treasureLocation : locationsToCheck) {
 			if (requiresMark() && !Quest.GameObjectHasQuestMark(treasureLocation, questId)) continue;;
 			if (requiresNoMark() && Quest.GameObjectHasQuestMark(treasureLocation, questId)) continue;
 			if (requiresDiscovery() && !character.hasTreasureLocationDiscovery(treasureLocation.getName())) continue;			
 			if (requiresDiscovery() && !character.hasTreasureLocationDiscovery(treasureLocation.getName())) continue;
-			if (getTreasureLocationName()==null || getTreasureLocationName().trim().isEmpty() || treasureLocation.getName().trim().matches(getTreasureLocationName())) {
+			if (pattern==null || pattern.matcher(treasureLocation.getName()).find()) {
 				updateTreasureLocationMark(treasureLocation,questId);
 				foundTreasureLocation = true;
 				continue;

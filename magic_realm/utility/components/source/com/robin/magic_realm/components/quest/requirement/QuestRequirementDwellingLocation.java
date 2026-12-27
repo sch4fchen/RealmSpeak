@@ -1,6 +1,7 @@
 package com.robin.magic_realm.components.quest.requirement;
 
 import java.util.ArrayList;
+import java.util.regex.Pattern;
 
 import javax.swing.JFrame;
 
@@ -53,10 +54,11 @@ public class QuestRequirementDwellingLocation extends QuestRequirement {
 		
 		boolean foundDwelling = false;
 		String questId = getParentQuest().getGameObject().getStringId();
+		Pattern pattern = getDwellingName().length()==0?null:Pattern.compile(getDwellingName());
 		for (GameObject dwelling : dwellingsToCheck) {
 			if (requiresMark() && !Quest.GameObjectHasQuestMark(dwelling, questId)) continue;;
 			if (requiresNoMark() && Quest.GameObjectHasQuestMark(dwelling, questId)) continue;
-			if (getDwellingName()==null || getDwellingName().trim().isEmpty() || dwelling.getName().trim().matches(getDwellingName())) {
+			if (pattern==null || pattern.matcher(dwelling.getName()).find()) {
 				updateDwellingMark(dwelling,questId);
 				foundDwelling = true;
 				continue;

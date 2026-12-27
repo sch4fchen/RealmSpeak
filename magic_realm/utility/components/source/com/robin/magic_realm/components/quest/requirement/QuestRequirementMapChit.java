@@ -1,6 +1,7 @@
 package com.robin.magic_realm.components.quest.requirement;
 
 import java.util.ArrayList;
+import java.util.regex.Pattern;
 
 import javax.swing.JFrame;
 
@@ -36,11 +37,12 @@ public class QuestRequirementMapChit extends QuestRequirement {
 		
 		boolean foundChit = false;
 		String questId = getParentQuest().getGameObject().getStringId();
-		for (GameObject gate : chitsToCheck) {
-			if (requiresMark() && !Quest.GameObjectHasQuestMark(gate, questId)) continue;;
-			if (requiresNoMark() && Quest.GameObjectHasQuestMark(gate, questId)) continue;
-			if (getChitName()==null || getChitName().trim().isEmpty() || gate.getName().trim().matches(getChitName())) {
-				updateChitMark(gate,questId);
+		Pattern pattern = getChitName().length()==0?null:Pattern.compile(getChitName());
+		for (GameObject chit : chitsToCheck) {
+			if (requiresMark() && !Quest.GameObjectHasQuestMark(chit, questId)) continue;;
+			if (requiresNoMark() && Quest.GameObjectHasQuestMark(chit, questId)) continue;
+			if (pattern==null || pattern.matcher(chit.getName()).find()) {
+				updateChitMark(chit,questId);
 				foundChit = true;
 				continue;
 			}
