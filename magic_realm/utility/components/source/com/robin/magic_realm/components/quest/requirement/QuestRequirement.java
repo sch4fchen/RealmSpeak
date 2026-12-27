@@ -61,6 +61,7 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 		MapChit,
 		MinorCharacter,
 		MissionCampaign,
+		MissionCampaignLocation,
 		Open,
 		OccupyLocation,
 		Path, // follows a specific path
@@ -173,6 +174,8 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 					return "Tests for the presence of a minor character in the character inventory.";
 				case MissionCampaign:
 					return "Tests for start/stop of Mission/Campaign chits.";
+				case MissionCampaignLocation:
+					return "Tests if the character is in the clearing or tile with a certain mission or campaign.";
 				case OccupyLocation:
 					return "Tests whether the character is in a specific location.";
 				case Open:
@@ -431,6 +434,9 @@ public abstract class QuestRequirement extends AbstractQuestObject {
 				break;
 			case MissionCampaign:
 				requirement = new QuestRequirementMissionCampaign(go);
+				break;
+			case MissionCampaignLocation:
+				requirement = new QuestRequirementMissionCampaignLocation(go);
 				break;
 			case OccupyLocation:
 				requirement = new QuestRequirementLocation(go);
