@@ -1,6 +1,12 @@
-QuestReward: MarkChitSoundWarning: regex, sound, warning, random/all/choose
+Test QuestReaMapChit
+QuestReward: MarkMapChit: regex, sound, warning, random/all/choose
 QuestRequirement: MissionCampaignTaskLocation: current tile, current clearing, regex, must own it, marked, add/remove mark, must not have mark
 QuestReward: MarkMissionCampaignTask: current tile, current clearing, regex, all owned, random/all/choose
+QuestREward: MissionCampaign: Give random/choose, with or without mark, add/remove mark to character
+Scenarios / tutorials: separate XML file with selected rules and setup; possibility for pre selecting a hero, loaded quests etc.
+Quests: Custom image for minor characters
+Quests: Display custom image (with optional text)
+Milder Realm Options (see BGG)
 
 Version 1.2.6.8
 NEW FEATURES:
