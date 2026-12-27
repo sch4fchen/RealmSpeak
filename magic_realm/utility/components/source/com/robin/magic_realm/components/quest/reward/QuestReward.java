@@ -68,6 +68,7 @@ public abstract class QuestReward extends AbstractQuestObject {
 		MarkGate,
 		MarkGuild,
 		MarkItem,
+		MarkMapChit,
 		MarkTile,
 		MarkTraveler,
 		MarkTreasureLocation,
@@ -176,6 +177,7 @@ public abstract class QuestReward extends AbstractQuestObject {
 				case MarkGate:					return "Marks a random or specific gate.";
 				case MarkGuild:					return "Marks a random or specific guild.";
 				case MarkItem:					return "Marks particular item(s) for later reference.  This is useful if you want to make sure a character owns (for example) a particular item.";
+				case MarkMapChit:				return "Marks a random or specific sound or warning chit.";
 				case MarkTile:					return "Marks a random or specific tile.";
 				case MarkTreasureLocation:		return "Marks a random or specific treasure location.";
 				case MarkTraveler:				return "Marks a random or specific traveler.  This is useful if you want to make sure a character hires a traveler or that a traveler is in a certain location.";
@@ -468,6 +470,9 @@ public abstract class QuestReward extends AbstractQuestObject {
 				break;
 			case MarkItem:
 				reward = new QuestRewardMarkItem(go);
+				break;
+			case MarkMapChit:
+				reward = new QuestRewardMarkMapChit(go);
 				break;
 			case MarkTile:
 				reward = new QuestRewardMarkTile(go);

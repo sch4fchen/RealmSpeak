@@ -323,6 +323,15 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardMarkItem.ITEM_ACTIVE, "Must be activated?", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkItem.ITEM_DEACTIVE, "Must be deactivated?", FieldType.Boolean));
 				break;
+			case MarkMapChit:
+				list.add(new QuestPropertyBlock(QuestRewardMarkMapChit.CHIT_REGEX, "Map chit name filter (regex)", FieldType.Regex, null, new String[] { "chit,sound|warning" }));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMapChit.SOUND, "Sound chits", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMapChit.WARNING, "Warning chits", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMapChit.CHOOSE_CHIT, "Choose tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMapChit.RANDOM_CHIT, "Random tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMapChit.CHARACTERS_TILE, "Characters tile only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMapChit.REMOVE, "Remove mark", FieldType.Boolean));
+				break;
 			case MarkTile:
 				list.add(new QuestPropertyBlock(QuestRewardMarkTile.TILE_REGEX, "Tile name filter (regex)", FieldType.Regex, null, new String[] { RealmComponent.TILE }));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTile.CHOOSE_TILE, "Choose tile", FieldType.Boolean));
