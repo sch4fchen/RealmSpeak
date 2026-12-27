@@ -10,6 +10,7 @@ import com.robin.magic_realm.components.GoldSpecialChitComponent;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.quest.CharacterActionType;
 import com.robin.magic_realm.components.quest.Quest;
+import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
 
 public class QuestRequirementMissionCampaign extends QuestRequirement {
@@ -23,6 +24,9 @@ public class QuestRequirementMissionCampaign extends QuestRequirement {
 	public static final String REQUIRES_NO_MARK = "_no_mark";
 	public static final String ADD_MARK = "_add_mark";
 	public static final String REMOVE_MARK = "_remove_mark";
+	public static final String NO_MISSIONS = "_no_missions";
+	public static final String NO_CAMPAIGNS = "_no_campaigns";
+	public static final String NO_TASKS = "_no_tasks";
 
 	public QuestRequirementMissionCampaign(GameObject go) {
 		super(go);
@@ -40,6 +44,9 @@ public class QuestRequirementMissionCampaign extends QuestRequirement {
 				logger.fine(character.getName()+" did not interact with correct mission/campaign matching "+regex+":"+reqParams.actionName);
 			}
 			
+			if (gsGo.hasThisAttribute(Constants.MISSION) && noMissions()) return false;
+			if (gsGo.hasThisAttribute(Constants.CAMPAIGN) && noCampaigns()) return false;
+			if (gsGo.hasThisAttribute(Constants.TASK) && noTasks()) return false;
 			if (requiresMark() && !Quest.GameObjectHasQuestMark(gsGo, questId)) return false;
 			if (requiresNoMark() && Quest.GameObjectHasQuestMark(gsGo, questId)) return false;
 			
@@ -108,5 +115,14 @@ public class QuestRequirementMissionCampaign extends QuestRequirement {
 	
 	public boolean isDisabledOnPickup() {
 		return getBoolean(DISABLE_ON_PICKUP);
+	}
+	public boolean noMissions() {
+		return getBoolean(NO_MISSIONS);
+	}
+	public boolean noCampaigns() {
+		return getBoolean(NO_CAMPAIGNS);
+	}
+	public boolean noTasks() {
+		return getBoolean(NO_TASKS);
 	}
 }

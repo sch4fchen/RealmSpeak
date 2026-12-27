@@ -336,14 +336,17 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 			case MissionCampaign:
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.ACTION_TYPE, "Mission/Campaign action", FieldType.StringSelector, CharacterActionType.mcValues()));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.DISABLE_ON_PICKUP, "Disable on Pickup", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.REGEX_FILTER, "Mission/Campaign filter (regex)", FieldType.Regex, null, new String[] { "mission","campaign" }));
+				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.REGEX_FILTER, "Mission/Campaign filter (regex)", FieldType.Regex, null, new String[] { "mission","campaign","task" }));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.REQUIRES_MARK, "Requires mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.REQUIRES_NO_MARK, "Must have no mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.ADD_MARK, "Add mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.REMOVE_MARK, "Remove mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.NO_MISSIONS, "Do not check for missions", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.NO_CAMPAIGNS, "Do not check for campaigns", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaign.NO_TASKS, "Do not check for tasks", FieldType.Boolean));
 				break;
 			case MissionCampaignLocation:
-				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.CHIT, "Chit", FieldType.Regex, null, new String[] { "mission","campaign" }));
+				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.CHIT, "Chit", FieldType.Regex, null, new String[] { "mission","campaign","task" }));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.TILE, "Check in whole tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.REQ_MARK, "Chit requires mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.REQ_NO_MARK, "Chit must have no mark", FieldType.Boolean));
@@ -351,6 +354,9 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.REMOVE_MARK, "Remove mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.INVENTORY, "Check chits in inventory too", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.INVENTORY_ONLY, "Check ONLY chits in inventory", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.NO_MISSIONS, "Do not check for missions", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.NO_CAMPAIGNS, "Do not check for campaigns", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementMissionCampaignLocation.NO_TASKS, "Do not check for tasks", FieldType.Boolean));
 				break;
 			case OccupyLocation:
 				list.add(new QuestPropertyBlock(QuestRequirementLocation.LOCATION, "Quest Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));

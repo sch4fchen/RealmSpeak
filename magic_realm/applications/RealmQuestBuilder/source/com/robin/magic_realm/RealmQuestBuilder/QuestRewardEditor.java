@@ -332,6 +332,19 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardMarkMapChit.CHARACTERS_TILE, "Characters tile only", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMarkMapChit.REMOVE, "Remove mark", FieldType.Boolean));
 				break;
+			case MarkMissionCampaign:
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.CHIT_REGEX, "Chit name filter (regex)", FieldType.Regex, null, new String[] { "chit,mission|campaign|task" }));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.CHOOSE_CHIT, "Choose tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.RANDOM_CHIT, "Random tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.CHARACTERS_CLEARING, "In characters clearing only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.CHARACTERS_TILE, "Characters tile only", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.REMOVE, "Remove mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.INVENTORY, "Check chits in inventory too", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.INVENTORY_ONLY, "Check ONLY chits in inventory", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.NO_MISSIONS, "Do not check for missions", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.NO_CAMPAIGNS, "Do not check for campaigns", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMarkMissionCampaign.NO_TASKS, "Do not check for tasks", FieldType.Boolean));
+				break;
 			case MarkTile:
 				list.add(new QuestPropertyBlock(QuestRewardMarkTile.TILE_REGEX, "Tile name filter (regex)", FieldType.Regex, null, new String[] { RealmComponent.TILE }));
 				list.add(new QuestPropertyBlock(QuestRewardMarkTile.CHOOSE_TILE, "Choose tile", FieldType.Boolean));

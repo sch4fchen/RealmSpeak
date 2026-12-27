@@ -1,5 +1,3 @@
-QuestReward: MissionCampaign: Give random/choose, with or without mark, add/remove mark, random/all chosse, (un)mark all owned, current tile, current clearing
-Scenarios / tutorials: separate XML file with selected rules and setup; possibility for pre selecting a hero, loaded quests etc.
 Quests: Custom image for minor characters
 Quests: Display custom image (with optional text)
 Milder Realm Options (see BGG)
@@ -16,6 +14,7 @@ QUEST UPDATE:
 # QuestRewardMarkDwelling
 # QuestRewardMarkTreasureLocation
 # QuestRewardMarkMapChit
+# QuestRewardMarkMissionCampaign
 # QuestRequirementGateLocation
 # QuestRequirementDwellingLocation
 # QuestRequirementTreasureLocation
