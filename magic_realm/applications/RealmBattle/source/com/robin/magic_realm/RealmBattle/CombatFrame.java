@@ -4094,6 +4094,16 @@ public class CombatFrame extends JFrame {
 		}
 		
 		ClearingUtility.moveToLocation(activeCharacter.getGameObject(),runToClearing,true);
+		// JIT cache: populate path geometry at runaway time (spec: move_paths.txt §JIT moments #2/#4)
+		// so icon midpoint and half-arc drawing are ready on the very next repaint.
+		if (fly == null && runToClearing != null && runToClearing.hasClearing()) {
+			TileLocation battleLoc = getBattleModel().getBattleLocation();
+			if (battleLoc != null && battleLoc.hasClearing()) {
+				TileComponent.getClearingPath(
+					battleLoc.clearing.correctSide(),
+					runToClearing.clearing.correctSide());
+			}
+		}
 		activeCharacter.addMoveHistory(activeCharacter.getCurrentLocation());
 		
 		if (moveChit instanceof CharacterActionChitComponent) {

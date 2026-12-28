@@ -54,6 +54,184 @@ public class TileComponent extends ChitComponent {
 	protected static final double radians_degrees60 = (Math.PI * 60.0) / 180.0;
 	public static final float[] dash_style = { 7.0f, 3.0f };
 
+	/** Cache: clearing-pair key → path geometry, computed lazily on first use. */
+	public static final java.util.Map<String, ClearingPath> clearingPathCache = new java.util.HashMap<>();
+
+	/** Clears the entire path cache. Call when tile positions change (e.g. map reset). */
+	public static void clearPathCache() {
+		clearingPathCache.clear();
+	}
+
+	/** Single-clearing key fragment: tileName_sideIndex_numString. */
+	public static String clearingKey(ClearingDetail c) {
+		return c.getParent().getTileName() + "_" + c.getSide() + "_" + c.getNumString();
+	}
+
+	/** Order-independent cache key for a clearing pair. */
+	public static String clearingPairKey(ClearingDetail c1, ClearingDetail c2) {
+		String k1 = clearingKey(c1);
+		String k2 = clearingKey(c2);
+		return k1.compareTo(k2) <= 0 ? k1 + "-" + k2 : k2 + "-" + k1;
+	}
+
+	/** Cached geometry for the arc between two clearings. */
+	public static class ClearingPath {
+		public final Point mid;         // arc midpoint in absolute map coordinates
+		public final Point posC1;       // absolute position of the "first" clearing (smaller key)
+		public final Point ctrlMidToC1; // QuadBezier control from mid toward c1; null = straight
+		public final Point posC2;       // absolute position of the "second" clearing (larger key)
+		public final Point ctrlMidToC2; // QuadBezier control from mid toward c2; null = straight
+
+		public ClearingPath(Point mid, Point posC1, Point ctrlMidToC1, Point posC2, Point ctrlMidToC2) {
+			this.mid = mid;
+			this.posC1 = posC1; this.ctrlMidToC1 = ctrlMidToC1;
+			this.posC2 = posC2; this.ctrlMidToC2 = ctrlMidToC2;
+		}
+	}
+
+	/**
+	 * Returns cached arc geometry for the given clearing pair, computing it on first use.
+	 * Returns null if tiles are not yet positioned (defer and retry on next repaint).
+	 */
+	public static ClearingPath getClearingPath(ClearingDetail c1, ClearingDetail c2) {
+		String key = clearingPairKey(c1, c2);
+		ClearingPath cp = clearingPathCache.get(key);
+		if (cp != null) return cp;
+		cp = c1.getParent() == c2.getParent() ? cpSameTile(c1, c2) : cpCrossTile(c1, c2);
+		if (cp != null) clearingPathCache.put(key, cp);
+		return cp;
+	}
+
+	private static ClearingPath cpSameTile(ClearingDetail c1, ClearingDetail c2) {
+		TileComponent tile = c1.getParent();
+		java.awt.Rectangle loc = tile.getLastPaintLocation();
+		if (loc == null) return null;
+		Point abs1 = cpAbsPos(c1, tile);
+		Point abs2 = cpAbsPos(c2, tile);
+		if (abs1 == null || abs2 == null) return null;
+		PathDetail path = c1.getConnectingPath(c2);
+		if (path == null) return null;
+		boolean c1First = clearingKey(c1).compareTo(clearingKey(c2)) <= 0;
+		Point mid, ctrl1, ctrl2;
+		if (path.getArcPoint() != null) {
+			Point rot = tile.convertPoint(path.getArcPoint());
+			Point arc = new Point(loc.x + rot.x, loc.y + rot.y);
+			mid   = new Point((abs1.x + 2*arc.x + abs2.x)/4, (abs1.y + 2*arc.y + abs2.y)/4);
+			ctrl1 = new Point((abs1.x + arc.x)/2, (abs1.y + arc.y)/2);
+			ctrl2 = new Point((arc.x + abs2.x)/2, (arc.y + abs2.y)/2);
+		} else {
+			mid = new Point((abs1.x + abs2.x)/2, (abs1.y + abs2.y)/2);
+			ctrl1 = null; ctrl2 = null;
+		}
+		return new ClearingPath(mid,
+			c1First ? abs1 : abs2, c1First ? ctrl1 : ctrl2,
+			c1First ? abs2 : abs1, c1First ? ctrl2 : ctrl1);
+	}
+
+	private static ClearingPath cpCrossTile(ClearingDetail c1, ClearingDetail c2) {
+		TileComponent tile1 = c1.getParent();
+		TileComponent tile2 = c2.getParent();
+		PathDetail pathOut = cpFindEdgePathToTile(c1, tile2);
+		PathDetail pathIn  = cpFindEdgePathToTile(c2, tile1);
+		if (pathOut == null || pathIn == null) return null;
+		ClearingDetail edgeOut = pathOut.getEdgeAsClearing();
+		ClearingDetail edgeIn  = pathIn.getEdgeAsClearing();
+		if (edgeOut == null || edgeIn == null) return null;
+		Point abs1       = cpAbsPos(c1,      tile1);
+		Point abs2       = cpAbsPos(c2,      tile2);
+		Point absEdgeOut = cpAbsPos(edgeOut, tile1);
+		Point absEdgeIn  = cpAbsPos(edgeIn,  tile2);
+		if (abs1 == null || abs2 == null || absEdgeOut == null || absEdgeIn == null) return null;
+		Point arcOut = cpArcAbs(pathOut, tile1);
+		Point arcIn  = cpArcAbs(pathIn,  tile2);
+		double len1  = cpBezierLen(abs1, arcOut, absEdgeOut);
+		double len2  = cpBezierLen(absEdgeIn, arcIn, abs2);
+		double total = len1 + len2;
+		boolean c1First = clearingKey(c1).compareTo(clearingKey(c2)) <= 0;
+		Point mid, ctrl1, ctrl2;
+		if (total > 0) {
+			double half = total / 2.0;
+			if (half <= len1) {
+				double t = half / len1;
+				mid   = cpBezierAt(abs1, arcOut, absEdgeOut, t);
+				ctrl1 = cpSubCtrlLeft(abs1, arcOut, t);
+				ctrl2 = arcIn;
+			} else {
+				double t = (half - len1) / len2;
+				mid   = cpBezierAt(absEdgeIn, arcIn, abs2, t);
+				ctrl2 = cpSubCtrlRight(arcIn, abs2, t);
+				// Use the left sub-control of pathIn at t (de Casteljau backward direction)
+				// rather than arcOut: when pathOut is a straight segment arcOut is null, and
+				// arcOut as ctrl1 misses the curvature of pathIn when exiting mid backward.
+				ctrl1 = cpSubCtrlLeft(absEdgeIn, arcIn, t);
+			}
+		} else {
+			mid = new Point((absEdgeOut.x + absEdgeIn.x)/2, (absEdgeOut.y + absEdgeIn.y)/2);
+			ctrl1 = arcOut; ctrl2 = arcIn;
+		}
+		return new ClearingPath(mid,
+			c1First ? abs1 : abs2, c1First ? ctrl1 : ctrl2,
+			c1First ? abs2 : abs1, c1First ? ctrl2 : ctrl1);
+	}
+
+	private static PathDetail cpFindEdgePathToTile(ClearingDetail clearing, TileComponent targetTile) {
+		java.util.ArrayList<PathDetail> paths = clearing.getConnectedPaths();
+		if (paths == null) return null;
+		for (PathDetail path : paths) {
+			if (!path.connectsToAnEdge()) continue;
+			// Use getAdjacentTile directly (per spec) instead of findConnection, which
+			// has a bug when the interior clearing is stored as c2: it uses c2.getType()
+			// (a clearing number, not an edge name) in the edge lookup and returns null.
+			String rawEdge = path.getEdge();
+			if (rawEdge == null) continue;
+			String rotEdge = com.robin.magic_realm.map.Tile.convertEdge(rawEdge, clearing.getParent().getRotation());
+			TileComponent adj = clearing.getParent().getAdjacentTile(rotEdge);
+			if (adj == targetTile) return path;
+		}
+		return null;
+	}
+
+	private static Point cpAbsPos(ClearingDetail clearing, TileComponent tile) {
+		Point abs = clearing.getAbsolutePosition();
+		if (abs != null) return abs;
+		java.awt.Rectangle loc = tile.getLastPaintLocation();
+		if (loc == null) return null;
+		Point pos = clearing.getPosition();
+		if (pos == null) return null;
+		Point rot = tile.convertPoint(pos);
+		return new Point(loc.x + rot.x, loc.y + rot.y);
+	}
+
+	private static Point cpArcAbs(PathDetail path, TileComponent tile) {
+		if (path.getArcPoint() == null) return null;
+		java.awt.Rectangle loc = tile.getLastPaintLocation();
+		if (loc == null) return null;
+		Point rot = tile.convertPoint(path.getArcPoint());
+		return new Point(loc.x + rot.x, loc.y + rot.y);
+	}
+
+	private static double cpBezierLen(Point p1, Point ctrl, Point p2) {
+		if (p1 == null || p2 == null) return 0;
+		if (ctrl == null) return p1.distance(p2);
+		return (p1.distance(ctrl) + ctrl.distance(p2) + p1.distance(p2)) / 2.0;
+	}
+
+	private static Point cpBezierAt(Point p1, Point ctrl, Point p2, double t) {
+		double u = 1 - t;
+		if (ctrl == null) return new Point((int)(p1.x + t*(p2.x-p1.x)), (int)(p1.y + t*(p2.y-p1.y)));
+		return new Point((int)(u*u*p1.x + 2*u*t*ctrl.x + t*t*p2.x), (int)(u*u*p1.y + 2*u*t*ctrl.y + t*t*p2.y));
+	}
+
+	private static Point cpSubCtrlLeft(Point p1, Point ctrl, double t) {
+		if (ctrl == null) return null;
+		return new Point((int)(p1.x + t*(ctrl.x-p1.x)), (int)(p1.y + t*(ctrl.y-p1.y)));
+	}
+
+	private static Point cpSubCtrlRight(Point ctrl, Point p2, double t) {
+		if (ctrl == null) return null;
+		return new Point((int)(ctrl.x + t*(p2.x-ctrl.x)), (int)(ctrl.y + t*(p2.y-ctrl.y)));
+	}
+
 	private static Color DEFAULT_MARK_COLOR = Color.green;
 
 	protected boolean marked = false;
@@ -543,16 +721,17 @@ public class TileComponent extends ChitComponent {
 	public void resetClearingPositions() {
 		int facingIndex = getFacingIndex();
 		ArrayList<ClearingDetail> allClearings = new ArrayList<>();
-		
+
 		// Regular clearings
 		allClearings.addAll(clearings[facingIndex]);
-		
+
 		// Edge of the map clearings
 		allClearings.addAll(getMapEdges()); // Might not be any
-		
+
 		for (ClearingDetail detail : allClearings) {
 			detail.setAbsolutePosition(null);
 		}
+		clearPathCache();
 	}
 
 	private void forceClearingPositionUpdate(boolean debug) {
@@ -915,7 +1094,10 @@ public class TileComponent extends ChitComponent {
 						}
 					}
 					if (loc.isBetweenClearings()) {
-						p = GraphicsUtil.midPoint(p, loc.getOther().clearing.getAbsolutePosition());
+						ClearingDetail self  = loc.clearing.correctSide();
+						ClearingDetail other = loc.getOther().clearing.correctSide();
+						ClearingPath cp = getClearingPath(self, other);
+						p = (cp != null) ? cp.mid : GraphicsUtil.midPoint(p, other.getAbsolutePosition());
 					}
 					if (p != null) {
 						// if (rc==null) throw new IllegalStateException("rc is null!?!");

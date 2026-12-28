@@ -509,7 +509,8 @@ public class CenteredMapView extends JComponent {
 					clearingPos = clearing.getAbsolutePosition();
 					if (tl.isBetweenClearings()) {
 						ClearingDetail otherClearing = tl.getOther().clearing.correctSide();
-						clearingPos = GraphicsUtil.midPoint(clearingPos,otherClearing.getAbsolutePosition());
+						TileComponent.ClearingPath cp = TileComponent.getClearingPath(clearing, otherClearing);
+						clearingPos = (cp != null) ? cp.mid : GraphicsUtil.midPoint(clearingPos, otherClearing.getAbsolutePosition());
 					}
 				}
 				else if (tl.isBetweenTiles()) {
@@ -2033,6 +2034,54 @@ public class CenteredMapView extends JComponent {
 				p1 = toScreenPoint(p1, scale, sx, sy);
 				p2 = toScreenPoint(p2, scale, sx, sy);
 				if (!p1.equals(p2)) drawGateSymbols(g, p1, p2);
+			}
+			return;
+		}
+		if (from.isBetweenClearings() && from.hasClearing() && from.getOther() != null && from.getOther().hasClearing() && to.hasClearing()) {
+			ClearingDetail fc     = from.clearing.correctSide();
+			ClearingDetail fOther = from.getOther().clearing.correctSide();
+			TileComponent.ClearingPath cp = TileComponent.getClearingPath(fc, fOther);
+			if (cp == null) {
+				javax.swing.JOptionPane.showMessageDialog(null,
+					"RealmSpeak encountered an unexpected condition while drawing a runaway move path.\n\n" +
+					"Details (please include in your screenshot):\n" +
+					"  from.clearing : " + TileComponent.clearingKey(fc) + "\n" +
+					"  from.other    : " + TileComponent.clearingKey(fOther) + "\n" +
+					"  to.clearing   : " + TileComponent.clearingKey(to.clearing.correctSide()) + "\n" +
+					"  tile1 painted : " + (fc.getParent().getLastPaintLocation() != null) + "\n" +
+					"  tile2 painted : " + (fOther.getParent().getLastPaintLocation() != null) + "\n\n" +
+					"Please take a screenshot of this dialog and post it at:\n" +
+					"https://boardgamegeek.com/thread/3346781",
+					"RealmSpeak Bug Report", javax.swing.JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+			// Pick the half-arc that points toward 'to': compare dest key against both endpoints
+			ClearingDetail dest = to.clearing.correctSide();
+			String destKey   = TileComponent.clearingKey(dest);
+			String fcKey     = TileComponent.clearingKey(fc);
+			String fOtherKey = TileComponent.clearingKey(fOther);
+			boolean fcIsC1   = fcKey.compareTo(fOtherKey) <= 0;
+			// C1 = smaller key, C2 = larger key
+			Point ctrl, destAbs;
+			if (destKey.equals(fcIsC1 ? fcKey : fOtherKey)) {
+				// dest matches C1
+				ctrl    = cp.ctrlMidToC1;
+				destAbs = cp.posC1;
+			} else {
+				// dest matches C2 (or unknown — use C2 as default toward fOther)
+				ctrl    = cp.ctrlMidToC2;
+				destAbs = cp.posC2;
+			}
+			Point p1 = toScreenPoint(cp.mid, scale, sx, sy);
+			Point p2 = toScreenPoint(destAbs, scale, sx, sy);
+			g.setStroke(PLOT_PATH_STROKE);
+			if (!p1.equals(p2)) {
+				if (ctrl != null) {
+					Point ctrlScreen = toScreenPoint(ctrl, scale, sx, sy);
+					g.draw(new QuadCurve2D.Float(p1.x, p1.y, ctrlScreen.x, ctrlScreen.y, p2.x, p2.y));
+				} else {
+					g.drawLine(p1.x, p1.y, p2.x, p2.y);
+				}
 			}
 			return;
 		}
