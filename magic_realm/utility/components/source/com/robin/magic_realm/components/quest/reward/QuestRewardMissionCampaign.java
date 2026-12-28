@@ -16,21 +16,25 @@ import com.robin.magic_realm.components.swing.RealmComponentOptionChooser;
 import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
 
-public class QuestRewardMarkMissionCampaign extends QuestReward {
+public class QuestRewardMissionCampaign extends QuestReward {
 	
 	public static final String CHIT_REGEX = "_regex";
 	public static final String CHARACTERS_CLEARING = "_ch_cl";
 	public static final String CHARACTERS_TILE = "_ch_tile";
 	public static final String CHOOSE_CHIT = "_choose_chit";
 	public static final String RANDOM_CHIT = "_rnd_chit";
-	public static final String REMOVE = "_rmv_mrk";
+	public static final String TO_CHARACTER = "_to_character";
+	public static final String REQUIRES_MARK = "_req_mrk";
+	public static final String REQUIRES_NO_MARK = "_req_no_mrk";
+	public static final String ADD_MARK = "_add_mrk";
+	public static final String REMOVE_MARK = "_rmv_mrk";
 	public static final String INVENTORY = "_inventory";
 	public static final String INVENTORY_ONLY = "_inventory_only";
 	public static final String NO_MISSIONS = "_no_missions";
 	public static final String NO_CAMPAIGNS = "_no_campaigns";
 	public static final String NO_TASKS = "_no_tasks";
 	
-	public QuestRewardMarkMissionCampaign(GameObject go) {
+	public QuestRewardMissionCampaign(GameObject go) {
 		super(go);
 	}
 
@@ -79,15 +83,19 @@ public class QuestRewardMarkMissionCampaign extends QuestReward {
 				if (go.hasThisAttribute(Constants.MISSION) && noMissions()) continue;
 				if (go.hasThisAttribute(Constants.CAMPAIGN) && noCampaigns()) continue;
 				if (go.hasThisAttribute(Constants.TASK) && noTasks()) continue;
+				if (requiresNoMark() && !Quest.GameObjectHasQuestMark(go,questId)) continue;
+				if (requiresMark () && Quest.GameObjectHasQuestMark(go,questId)) continue;
 				if (randomChit() || chooseChit()) {
-					if (removeMark() && !Quest.GameObjectHasQuestMark(go,questId)) continue;
-					if (!removeMark() && Quest.GameObjectHasQuestMark(go,questId)) continue;
 					allChits.add(go);
 				} else {
 					if (removeMark()) {
 						Quest.GameObjectRemoveQuestMark(go,questId);
-					} else {
+					}
+					if (addMark()){
 						Quest.GameObjectAddQuestMark(go,questId);
+					}
+					if (chitToCharacter()) {
+						character.getGameObject().add(go);
 					}
 				}
 			}
@@ -100,22 +108,31 @@ public class QuestRewardMarkMissionCampaign extends QuestReward {
 			RealmComponent selectedChit = chooser.getFirstSelectedComponent();
 			if (removeMark()) {
 				Quest.GameObjectRemoveQuestMark(selectedChit.getGameObject(),questId);
-			} else {
+			}
+			if (addMark()) {
 				Quest.GameObjectAddQuestMark(selectedChit.getGameObject(),questId);
+			}
+			if (chitToCharacter()) {
+				character.getGameObject().add(selectedChit.getGameObject());
 			}
 		}
 		if (randomChit()) {
+			GameObject selectedChit = allChits.get(RandomNumber.getRandom(allChits.size()));
 			if (removeMark()) {
-				Quest.GameObjectRemoveQuestMark(allChits.get(RandomNumber.getRandom(allChits.size())),questId);
-			} else {
-				Quest.GameObjectAddQuestMark(allChits.get(RandomNumber.getRandom(allChits.size())),questId);
+				Quest.GameObjectRemoveQuestMark(selectedChit,questId);
+			}
+			if (addMark()) {
+				Quest.GameObjectAddQuestMark(selectedChit,questId);
+			}
+			if (chitToCharacter()) {
+				character.getGameObject().add(selectedChit);
 			}
 		}
 	}
 
 	public String getDescription() {
+		StringBuffer sb = new StringBuffer();
 		if (randomChit() || chooseChit()) {
-			StringBuffer sb = new StringBuffer();
 			if (randomChit()) {
 				sb.append("Mark a random chit");
 			} else {
@@ -128,22 +145,25 @@ public class QuestRewardMarkMissionCampaign extends QuestReward {
 				sb.append(" in current tile");
 			}
 			sb.append(".");
-			return sb.toString();
 		}
-		StringBuffer sb = new StringBuffer();
-		sb.append("Mark all chits");
-		if (charactersClearingOnly()) {
-			sb.append(" in current clearing");
+		else {
+			sb.append("Mark all chits");
+			if (charactersClearingOnly()) {
+				sb.append(" in current clearing");
+			}
+			if (charactersTileOnly()) {
+				sb.append(" in current tile");
+			}
+			sb.append(" matching the name: "+getChitRegEx()+".");
 		}
-		if (charactersTileOnly()) {
-			sb.append(" in current tile");
+		if (chitToCharacter()) {
+			sb.append("Chit(s) is given to the character.");
 		}
-		sb.append(" matching the name: "+getChitRegEx());
 		return sb.toString();
 	}
 
 	public RewardType getRewardType() {
-		return RewardType.MarkMissionCampaign;
+		return RewardType.MissionCampaign;
 	}
 	
 	public String getChitRegEx() {
@@ -153,7 +173,6 @@ public class QuestRewardMarkMissionCampaign extends QuestReward {
 	private Boolean charactersClearingOnly() {
 		return getBoolean(CHARACTERS_CLEARING);
 	}
-	
 	private Boolean charactersTileOnly() {
 		return getBoolean(CHARACTERS_TILE);
 	}
@@ -168,13 +187,25 @@ public class QuestRewardMarkMissionCampaign extends QuestReward {
 	private Boolean chooseChit() {
 		return getBoolean(CHOOSE_CHIT);
 	}
-	
 	private Boolean randomChit() {
 		return getBoolean(RANDOM_CHIT);
 	}
 	
+	private Boolean chitToCharacter() {
+		return getBoolean(TO_CHARACTER);
+	}
+	
+	private Boolean requiresMark() {
+		return getBoolean(REQUIRES_MARK);
+	}
+	private Boolean requiresNoMark() {
+		return getBoolean(REQUIRES_NO_MARK);
+	}
+	private Boolean addMark() {
+		return getBoolean(ADD_MARK);
+	}
 	private Boolean removeMark() {
-		return getBoolean(REMOVE);
+		return getBoolean(REMOVE_MARK);
 	}
 	
 	public boolean noMissions() {

@@ -1,4 +1,4 @@
-QuestRewardMarkMissionCampaign: option to give chit(s) to character, Rename to QuestRewardMissionCampaign?
+MoveDenizen/ControlledDenizen: add requiresNoMark - and other rewards
 Quests: Custom image for minor characters
 Quest: Minor Characters: option for hide text on icon
 Quests: Display custom image (with optional text)
@@ -18,7 +18,7 @@ QUEST UPDATE:
 # QuestRewardMarkDwelling
 # QuestRewardMarkTreasureLocation
 # QuestRewardMarkMapChit
-# QuestRewardMarkMissionCampaign
+# QuestRewardMissionCampaign
 # QuestRequirementGateLocation
 # QuestRequirementDwellingLocation
 # QuestRequirementTreasureLocation

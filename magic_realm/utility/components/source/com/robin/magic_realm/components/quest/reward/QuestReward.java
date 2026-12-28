@@ -69,7 +69,6 @@ public abstract class QuestReward extends AbstractQuestObject {
 		MarkGuild,
 		MarkItem,
 		MarkMapChit,
-		MarkMissionCampaign,
 		MarkTile,
 		MarkTraveler,
 		MarkTreasureLocation,
@@ -77,6 +76,7 @@ public abstract class QuestReward extends AbstractQuestObject {
 		MarkedView,
 		Mesmerize,
 		MinorCharacter,
+		MissionCampaign,
 		MoveDenizen,
 		NoCombat,
 		NoProwling,
@@ -179,13 +179,13 @@ public abstract class QuestReward extends AbstractQuestObject {
 				case MarkGuild:					return "Marks a random or specific guild.";
 				case MarkItem:					return "Marks particular item(s) for later reference.  This is useful if you want to make sure a character owns (for example) a particular item.";
 				case MarkMapChit:				return "Marks a random or specific sound or warning chit.";
-				case MarkMissionCampaign:		return "Marks a random or specific mission, campaign or task.";
 				case MarkTile:					return "Marks a random or specific tile.";
 				case MarkTreasureLocation:		return "Marks a random or specific treasure location.";
 				case MarkTraveler:				return "Marks a random or specific traveler.  This is useful if you want to make sure a character hires a traveler or that a traveler is in a certain location.";
 				case MarkVisitor:				return "Marks a random or specific visitor.";
 				case MarkedView:				return "Enables or disables the Marked Things view in the quest view.";
 				case MinorCharacter:			return "Add or remove a Minor Character.  Must create Minor Characters BEFORE creating this reward.";
+				case MissionCampaign:			return "Marks a random or specific mission, campaign or task. Can give the chit to the character.";
 				case MoveDenizen:				return "Move one or several denizen (or travelers) to a location.";
 				case NoCombat:					return "Character does not participate in combat this round.";
 				case NoProwling:				return "Character does not make denizens prowling this round.";
@@ -476,8 +476,8 @@ public abstract class QuestReward extends AbstractQuestObject {
 			case MarkMapChit:
 				reward = new QuestRewardMarkMapChit(go);
 				break;
-			case MarkMissionCampaign:
-				reward = new QuestRewardMarkMissionCampaign(go);
+			case MissionCampaign:
+				reward = new QuestRewardMissionCampaign(go);
 				break;
 			case MarkTile:
 				reward = new QuestRewardMarkTile(go);
