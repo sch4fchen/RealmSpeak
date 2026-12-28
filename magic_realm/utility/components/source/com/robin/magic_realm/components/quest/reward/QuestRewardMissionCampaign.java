@@ -88,11 +88,11 @@ public class QuestRewardMissionCampaign extends QuestReward {
 				if (randomChit() || chooseChit()) {
 					allChits.add(go);
 				} else {
-					if (removeMark()) {
-						Quest.GameObjectRemoveQuestMark(go,questId);
-					}
 					if (addMark()){
 						Quest.GameObjectAddQuestMark(go,questId);
+					}
+					if (removeMark()) {
+						Quest.GameObjectRemoveQuestMark(go,questId);
 					}
 					if (chitToCharacter()) {
 						character.getGameObject().add(go);
@@ -106,11 +106,11 @@ public class QuestRewardMissionCampaign extends QuestReward {
 			chooser.addGameObjects(allChits,false);
 			chooser.setVisible(true);
 			RealmComponent selectedChit = chooser.getFirstSelectedComponent();
-			if (removeMark()) {
-				Quest.GameObjectRemoveQuestMark(selectedChit.getGameObject(),questId);
-			}
 			if (addMark()) {
 				Quest.GameObjectAddQuestMark(selectedChit.getGameObject(),questId);
+			}
+			if (removeMark()) {
+				Quest.GameObjectRemoveQuestMark(selectedChit.getGameObject(),questId);
 			}
 			if (chitToCharacter()) {
 				character.getGameObject().add(selectedChit.getGameObject());
@@ -118,11 +118,11 @@ public class QuestRewardMissionCampaign extends QuestReward {
 		}
 		if (randomChit()) {
 			GameObject selectedChit = allChits.get(RandomNumber.getRandom(allChits.size()));
-			if (removeMark()) {
-				Quest.GameObjectRemoveQuestMark(selectedChit,questId);
-			}
 			if (addMark()) {
 				Quest.GameObjectAddQuestMark(selectedChit,questId);
+			}
+			if (removeMark()) {
+				Quest.GameObjectRemoveQuestMark(selectedChit,questId);
 			}
 			if (chitToCharacter()) {
 				character.getGameObject().add(selectedChit);

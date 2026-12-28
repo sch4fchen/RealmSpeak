@@ -87,7 +87,9 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardCompanion.LOCATION_ONLY, "Appear in location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardCompanion.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
 				list.add(new QuestPropertyBlock(QuestRewardCompanion.MARK, "Mark companion", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardCompanion.REMOVE_MARK, "Remove mark of companion", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardCompanion.REQ_MARK, "Requires mark (when loosing)", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardCompanion.REQ_NO_MARK, "Requires NO mark (when loosing)", FieldType.Boolean));
 				break;
 			case Control:
 				list.add(new QuestPropertyBlock(QuestRewardControl.DENIZEN_REGEX, "Denizen name filter (regex)", FieldType.Regex, null, new String[] { Constants.DENIZEN }));
@@ -95,6 +97,10 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardControl.AMOUNT, "Number of denizens (0: unlimited)", FieldType.NumberAll));
 				list.add(new QuestPropertyBlock(QuestRewardControl.LOCATION_ONLY, "Control targets in location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardControl.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
+				list.add(new QuestPropertyBlock(QuestRewardControl.MARK, "Add mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardControl.REMOVE_MARK, "Remove mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardControl.REQ_MARK, "Require mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardControl.REQ_NO_MARK, "Requires NO mark", FieldType.Boolean));
 				break;
 			case ControlledDenizen:
 				list.add(new QuestPropertyBlock(QuestRewardControlledDenizen.DENIZEN_NAME, "Denizen", FieldType.CompanionSelector, getAllCompanionKeyValues()));
@@ -104,7 +110,9 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardControlledDenizen.LOCATION_ONLY, "Appear in location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardControlledDenizen.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
 				list.add(new QuestPropertyBlock(QuestRewardControlledDenizen.MARK, "Mark companion", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardControlledDenizen.REMOVE_MARK, "Remove mark of companion", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardControlledDenizen.REQ_MARK, "Requires mark (when loosing)", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardControlledDenizen.REQ_NO_MARK, "Requires NO mark (when loosing)", FieldType.Boolean));
 				break;
 			case Counter:
 				list.add(new QuestPropertyBlock(QuestRewardCounter.COUNTER, "Quest Counter", FieldType.GameObjectWrapperSelector, quest.getCounters().toArray()));
@@ -167,6 +175,10 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.CHARACTERS_TILE, "Affect characters tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.AFFECT_LOCATION, "Affect location", FieldType.StringSelector, new String[] {QuestRewardEnchantTile.NONE,QuestRewardEnchantTile.RANDOM_TILE,QuestRewardEnchantTile.ALL_TILES} ));
 				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
+				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.MARK, "Mark tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.REMOVE_MARK, "Remove mark of tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.REQ_MARK, "Tiles require a mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.REQ_NO_MARK, "Tiles require NO mark", FieldType.Boolean));
 				break;
 			case Exorcise:
 				list.add(new QuestPropertyBlock(QuestRewardExorcise.LOCATION_ONLY, "Cast exorcise in location", FieldType.Boolean));
@@ -192,6 +204,10 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardHireling.HIRELING_RENAME, "Rename companion", FieldType.TextLine));
 				list.add(new QuestPropertyBlock(QuestRewardHireling.LOCATION_ONLY, "Appear in location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardHireling.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
+				list.add(new QuestPropertyBlock(QuestRewardHireling.MARK, "Add mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardHireling.REMOVE_MARK, "Remove mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardHireling.REQ_MARK, "Requires mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardHireling.REQ_NO_MARK, "Requires NO mark", FieldType.Boolean));
 				break;
 			case Information:
 				list.add(new QuestPropertyBlock(QuestRewardInformation.INFORMATION_TEXT, "Information to provide", FieldType.TextArea));
@@ -206,7 +222,9 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardItem.RANDOM, "Select random item (no player choosing)", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardItem.FORCE_DEACTIVATION, "Force losing (e.g. cursed)", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardItem.MARK_ITEM, "Mark item", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardItem.REMOVE_MARK_ITEM, "Remove mark of item", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardItem.REQ_MARK, "Requires mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardItem.REQ_NO_MARK, "Requires NO mark", FieldType.Boolean));
 				break;
 			case Journal:
 				list.add(new QuestPropertyBlock(QuestRewardJournal.JOURNAL_KEY, "Journal Key (no spaces)", FieldType.NoSpacesTextLine));
@@ -218,6 +236,7 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.REWARD_CHARACTER, "Reward character", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.AMOUNT, "Number of denizens (0: unlimited)", FieldType.NumberAll));
 				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.KILL_MARKED, "Kill ONLY marked denizes", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.KILL_NOT_MARKED, "Kill ONLY NOT marked denizes", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.KILL_HIRELINGS, "Kill hirelings", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.KILL_COMPANIONS, "Kill companions", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.KILL_SUMMONED, "Kill summoned monsters", FieldType.Boolean));
@@ -227,6 +246,8 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.KILL_IN_CHAR_TILE, "Denizen must be in characters tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.KILL_IN_LOCATION, "Denizen must be in location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
+				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.ADD_MARK, "Add marks", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardKillDenizen.REMOVE_MARK, "Remove marks", FieldType.Boolean));
 				break;
 			case LostInventoryToDefault:
 				break;
@@ -405,6 +426,9 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardMoveDenizen.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
 				list.add(new QuestPropertyBlock(QuestRewardMoveDenizen.AMOUNT, "Number of denizens (0: unlimited)", FieldType.NumberAll));
 				list.add(new QuestPropertyBlock(QuestRewardMoveDenizen.MARK, "Requires mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMoveDenizen.NO_MARK, "Requires NO mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMoveDenizen.ADD_MARK, "Add mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardMoveDenizen.REMOVE_MARK, "Remove mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMoveDenizen.MOVE_HIRELINGS, "Move hirelings", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMoveDenizen.MOVE_COMPANIONS, "Move companions", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardMoveDenizen.MOVE_SUMMONED, "Move summoned monsters", FieldType.Boolean));
@@ -451,6 +475,8 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardRegenerateDenizen.CHECK_BOTH_SIDES, "Check ligth and dark chit sides", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardRegenerateDenizen.INCLUDE_WEAPONS, "Include monster weapons", FieldType.Boolean));				
 				list.add(new QuestPropertyBlock(QuestRewardRegenerateDenizen.REQ_MARK, "Requires mark?", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardRegenerateDenizen.REQ_NO_MARK, "Requires NO mark?", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardRegenerateDenizen.ADD_MARKS, "Add marks?", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardRegenerateDenizen.REMOVE_MARKS, "Remove marks?", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardRegenerateDenizen.NATIVES_ONLY, "Only natives", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardRegenerateDenizen.MONSTERS_ONLY, "Only monsters", FieldType.Boolean));
@@ -523,6 +549,7 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardSummonGeneratedMonster.CUSTOM_STATS, "Custom Stats", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonGeneratedMonster.NOTORIETY, "Notoriety", FieldType.NumberAll));
 				list.add(new QuestPropertyBlock(QuestRewardSummonGeneratedMonster.FAME, "Fame", FieldType.NumberAll));
+				list.add(new QuestPropertyBlock(QuestRewardSummonGeneratedMonster.ADD_MARK, "Add mark to monster", FieldType.NumberAll));
 				break;
 			case SummonGuardian:
 				list.add(new QuestPropertyBlock(QuestRewardSummonGuardian.LOCATION, "Summon Guardian for ", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
@@ -534,7 +561,10 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.SUMMON_TO_LOCATION, "Summon to location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.RANDOM_LOCATION, "Random clearing of location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
+				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.REQUIRE_MARK, "Summon only marked denizens", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.REQUIRE_NO_MARK, "Summon only NOT marked denizens", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.MARK, "Mark denizens", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.REMOVE_MARK, "Remove mark of denizens", FieldType.Boolean));
 				break;
 			case SummonFromAppearanceToChit:
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.CHIT, "Chit to summon to", FieldType.Regex, null, new String[] { "warning", "sound", "treasure_location", "dwelling" }));
@@ -544,7 +574,10 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.MAX_DENIZEN_HOLDERS, "Max.# of monster boxes", FieldType.Number));
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.SUMMON_TO, "Chit location", FieldType.StringSelector, QuestRewardSummonFromAppearanceToChit.SummonTo.values()));
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.LOCATION, "Quest Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
+				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.REQUIRE_MARK, "Summon only marked denizens", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.REQUIRE_NO_MARK, "Summon only NOT marked denizens", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.MARK, "Mark denizens", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.REMOVE_MARK, "Remove mark of denizens", FieldType.Boolean));
 				break;
 			case SummonRoll:
 				list.add(new QuestPropertyBlock(QuestRewardSummonRoll.DIE_ROLL, "Die roll", FieldType.StringSelector, DieRollType.values()));
@@ -555,7 +588,10 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.RANDOM_CLEARING, "Random clearing of characters tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.SUMMON_TO_LOCATION, "Summon to location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
+				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.REQUIRE_MARK, "Summon only marked travelers", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.REQUIRE_NO_MARK, "Summon only NOT marked travelers", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.MARK, "Mark travelers", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.REMOVE_MARK, "Remove mark of travelers", FieldType.Boolean));
 				break;
 			case TalkToWiseBird:
 				break;

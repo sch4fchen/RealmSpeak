@@ -24,6 +24,7 @@ QUEST UPDATE:
 # QuestRequirementTreasureLocation
 # QuestRequirementMapChit
 # QuestRequirementMissionCampaignLocation
+# More options for marking in rewards and requirements
 BUGS/ISSUES:
 # Update to quest Q2001 Little Lambs Eat Ivy
 # Fix DenizenCombatSheet assign hotspot gaps

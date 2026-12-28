@@ -90,7 +90,9 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRequirementCharacterTrade.MIN_GOLD, "Minimum gold (0 = no gold condition)", FieldType.NumberAll));
 				list.add(new QuestPropertyBlock(QuestRequirementCharacterTrade.PARTNER_REGEX, "Trade partner (empty = any character)", FieldType.Regex, null, new String[] { "character" }));
 				list.add(new QuestPropertyBlock(QuestRequirementCharacterTrade.PARTNER_REQ_MARK, "Partner requires mark?", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementCharacterTrade.PARTNER_REQ_NO_MARK, "Partner requires NO mark?", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementCharacterTrade.PARTNER_ADD_MARK, "Add mark to partner?", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementCharacterTrade.PARTNER_REMOVE_MARK, "Remove mark of partner?", FieldType.Boolean));
 				break;
 			case CharacterType:
 				list.add(new QuestPropertyBlock(QuestRequirementCharacterType.REQUIRES_TRANSMORPHED, "Must be transmorphed", FieldType.Boolean));
@@ -290,10 +292,14 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.CHIT, "Chit type", FieldType.StringSelector, getAllChitTypes()));
 				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.TILE_TYPE, "Tile type", FieldType.StringSelector, getAllTileTypes()));
 				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.SAME_CLEARING, "Must be in the clearing with the chit", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.REQUIRE_MARK, "Mark is required", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.REQUIRE_NO_MARK, "Must have no mark", FieldType.Boolean));
 				break;
 			case KillGuardian:
 				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.GUARDIAN_AND_SITE, "Guardian", FieldType.StringSelector, getGuardians().toArray()));
 				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.TARGET_VALUE_TYPE, "Only count points gained during the", FieldType.StringSelector, TargetValueType.values()));
+				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.REQUIRE_MARK, "Mark is required", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.REQUIRE_NO_MARK, "Must have no mark", FieldType.Boolean));
 				break;
 			case LearnAwaken:
 				list.add(new QuestPropertyBlock(QuestRequirementLearnAwaken.REGEX_FILTER, "Spell filter (regex)", FieldType.Regex, null, new String[] { "spell,learnable" }));
@@ -365,6 +371,8 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 			case Open:
 				list.add(new QuestPropertyBlock(QuestRequirementOpen.LOCATION_REGEX, "Location to open/search", FieldType.Regex, null, new String[] { "needs_open", "search" }));
 				list.add(new QuestPropertyBlock(QuestRequirementOpen.OPEN_BY_ANYONE, "Open by anyone (chest or vault)", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementOpen.ADD_MARK, "Add mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementOpen.REMOVE_MARK, "Remove mark", FieldType.Boolean));
 				break;
 			case Path:
 				list.add(new QuestPropertyBlock(QuestRequirementPath.PATH, "Specific Path (like \"CV1 CV3 CV6 CV4 CV5\")", FieldType.SmartTextArea, getAllClearingCodes()));
@@ -434,7 +442,9 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRequirementTrade.TRADE_SPELL, "Spell?", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTrade.TRADE_CONDITIONAL_FAME, "Trade item with conditional fame?", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTrade.REQ_MARK, "Traded item requires mark?", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementTrade.REQ_NO_MARK, "Traded item requires NO mark?", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRequirementTrade.ADD_MARK, "Add mark to traded item?", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementTrade.REMOVE_MARK, "Remove mark of traded item?", FieldType.Boolean));
 				break;
 			case Traveler:
 				list.add(new QuestPropertyBlock(QuestRequirementTraveler.TRAVELER_REGEX, "Name", FieldType.Regex, null, new String[] { Constants.TRAVELER_TEMPLATE }));

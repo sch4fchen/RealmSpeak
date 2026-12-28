@@ -122,7 +122,7 @@ public class QuestRequirementStealing extends QuestRequirement {
 			Quest.GameObjectAddQuestMark(stolenItem, questId);
 		}
 		if (itemRemoveMark() && stolenItem!=null) {
-			Quest.GameObjectAddQuestMark(stolenItem, questId);
+			Quest.GameObjectRemoveQuestMark(stolenItem, questId);
 		}
 		
 		if (victimAddMark()) {

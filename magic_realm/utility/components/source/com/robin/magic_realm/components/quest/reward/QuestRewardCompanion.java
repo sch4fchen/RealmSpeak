@@ -34,7 +34,9 @@ public class QuestRewardCompanion extends QuestReward {
 	public static final String LOCATION_ONLY = "_loc_only";
 	public static final String LOCATION = "_loc";
 	public static final String MARK = "_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
 	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 	
 	public QuestRewardCompanion(GameObject go) {
 		super(go);
@@ -49,6 +51,9 @@ public class QuestRewardCompanion extends QuestReward {
 			}
 			if (mark()) {
 				Quest.GameObjectAddQuestMark(companion, getParentQuest().getGameObject().getStringId());
+			}
+			if (removeMark()) {
+				Quest.GameObjectRemoveQuestMark(companion, getParentQuest().getGameObject().getStringId());
 			}
 			character.addHireling(companion,Constants.TEN_YEARS);
 			character.getGameObject().add(companion);
@@ -83,6 +88,7 @@ public class QuestRewardCompanion extends QuestReward {
 				RealmComponent companionRc = RealmComponent.getRealmComponent(companion);
 				if (companionRc != null && companionRc.getOwnerId() != null && companionRc.getOwnerId().matches(String.valueOf(character.getGameObject().getId()))) {
 					if (requiresMark() && !Quest.GameObjectHasQuestMark(companion, questId)) continue;
+					if (requiresNoMark() && Quest.GameObjectHasQuestMark(companion, questId)) continue;
 					character.removeHireling(companion);
 					// Companions must be removed from the map as well, since they are not rehired!
 					if (!leaveCompanionInGameWhenLost()) {
@@ -93,6 +99,9 @@ public class QuestRewardCompanion extends QuestReward {
 					}
 					if (mark()) {
 						Quest.GameObjectAddQuestMark(companion, getParentQuest().getGameObject().getStringId());
+					}
+					if (removeMark()) {
+						Quest.GameObjectRemoveQuestMark(companion, getParentQuest().getGameObject().getStringId());
 					}
 					return;
 				}
@@ -160,9 +169,15 @@ public class QuestRewardCompanion extends QuestReward {
 	private boolean mark() {
 		return getBoolean(MARK);
 	}
+	private boolean removeMark() {
+		return getBoolean(REMOVE_MARK);
+	}
 	
 	private boolean requiresMark() {
 		return getBoolean(REQ_MARK);
+	}
+	private boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
 	}
 
 	public boolean usesLocationTag(String tag) {
