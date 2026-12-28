@@ -21,6 +21,7 @@ import com.robin.magic_realm.RealmQuestBuilder.AbilityEditor.AbilityType;
 import com.robin.magic_realm.components.CharacterActionChitComponent;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.quest.Quest;
+import com.robin.magic_realm.components.quest.QuestConstants;
 import com.robin.magic_realm.components.quest.QuestMinorCharacter;
 import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
@@ -113,6 +114,7 @@ public class MinorCharacterEditor extends GenericEditor {
 	}
 	
 	private void saveMinorCharacter() {
+		updateIcon(refreshIcon());
 		minorCharacter.setName(name.getText());
 		minorCharacter.setVirtual(virtual.isSelected());
 		minorCharacter.setDescription(description.getText());
@@ -179,8 +181,8 @@ public class MinorCharacterEditor extends GenericEditor {
 		clearIconButton = new JButton("Clear Icon");
 		clearIconButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent ev) {
-				iconFolder = "traveler";
-				iconType = "t1";
+				iconFolder = QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER;
+				iconType = QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE;
 				minorCharacter.getGameObject().setThisAttribute(Constants.ICON_FOLDER, iconFolder);
 				minorCharacter.getGameObject().setThisAttribute(Constants.ICON_TYPE, iconType);
 				refreshIcon();
@@ -328,7 +330,7 @@ public class MinorCharacterEditor extends GenericEditor {
 	}
 		
 	private void updateIcon(ImageIcon icon) {
-		String iconFolder = RealmCharacterConstants.CUSTOM_ICON_BASE_PATH+"minorCharacters";
+		String iconFolder = QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS;
 		String iconName = name.getText().toLowerCase(); // this may change when the file is saved!
 		String iconPath = iconFolder+"/"+iconName;
 		ImageCache._placeImage(iconPath,icon); // Trick the cache to use this icon
@@ -338,8 +340,10 @@ public class MinorCharacterEditor extends GenericEditor {
 		setIconType(this.iconType);
 	}
 	
-	private void refreshIcon() {
+	private ImageIcon refreshIcon() {
 		RealmComponent rc = RealmComponent.getRealmComponent(minorCharacter.getGameObject());
-		iconLabel.setIcon(new ImageIcon(rc.getImage()));
+		ImageIcon imageIcon = new ImageIcon(rc.getImage());
+		iconLabel.setIcon(imageIcon);
+		return imageIcon;
 	}
 }

@@ -476,8 +476,8 @@ public class Quest extends GameObjectWrapper {
 			}
 		}
 		if (!mc.getGameObject().hasThisAttribute(Constants.ICON_FOLDER) || !mc.getGameObject().hasThisAttribute(Constants.ICON_TYPE)) {
-			mc.getGameObject().setThisAttribute(Constants.ICON_FOLDER, "traveler");
-			mc.getGameObject().setThisAttribute(Constants.ICON_TYPE, "t1");
+			mc.getGameObject().setThisAttribute(Constants.ICON_FOLDER, QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER);
+			mc.getGameObject().setThisAttribute(Constants.ICON_TYPE, QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE);
 		}
 		
 		getGameObject().add(mc.getGameObject());
