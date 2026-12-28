@@ -1,19 +1,25 @@
 package com.robin.magic_realm.RealmQuestBuilder;
 
 import java.awt.BorderLayout;
+import java.awt.GridLayout;
 import java.awt.event.*;
+import java.io.File;
 import java.util.ArrayList;
 
 import javax.swing.*;
 import javax.swing.event.*;
+import javax.swing.filechooser.FileFilter;
 import javax.swing.table.AbstractTableModel;
 
 import com.robin.game.objects.GameData;
 import com.robin.game.objects.GameObject;
 import com.robin.game.objects.GameObjectBlockManager;
+import com.robin.general.io.FileManager;
 import com.robin.general.swing.*;
+import com.robin.magic_realm.RealmCharacterBuilder.RealmCharacterConstants;
 import com.robin.magic_realm.RealmQuestBuilder.AbilityEditor.AbilityType;
 import com.robin.magic_realm.components.CharacterActionChitComponent;
+import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestMinorCharacter;
 import com.robin.magic_realm.components.utility.Constants;
@@ -30,14 +36,44 @@ public class MinorCharacterEditor extends GenericEditor {
 	private JTextArea description;
 	private JTable abilityTable;
 	private QuestTableEditorPanel abilityEditor;
+	private JLabel iconLabel;
+	private JButton loadIconButton;
+	private JButton clearIconButton;
 	
 	private ArrayList<String> abilityBlockNames;
+	private String iconFolder;
+	private String iconType;
+	
+	private FileManager graphicsManager;
+	
+	private String[] ACCEPT_EXT = {".png",".gif",".jpg"};
+	private FileFilter loadFileFilter = new FileFilter() {
+		public boolean accept(File f) {
+			if (f.isDirectory()) {
+				return true;
+			}
+			else if (f.isFile()) {
+				for (int i=0;i<ACCEPT_EXT.length;i++) {
+					if (f.getPath().toLowerCase().endsWith(ACCEPT_EXT[i])) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		public String getDescription() {
+			return "Graphics Files (*.png,*.gif,*.jpg)";
+		}
+	};
 	
 	public MinorCharacterEditor(JFrame parent, GameData realmSpeakData,Quest quest,QuestMinorCharacter minorCharacter) {
 		super(parent, realmSpeakData);
 		this.parent = parent;
 		this.quest = quest;
 		this.minorCharacter = minorCharacter;
+		graphicsManager = new FileManager(parent,"JPG Files (*.jpg)","jpg");
+		graphicsManager.setLoadFileFilter(loadFileFilter);
 		initComponents();
 		setLocationRelativeTo(parent);
 		readMinorCharacter();
@@ -49,7 +85,6 @@ public class MinorCharacterEditor extends GenericEditor {
 		setLayout(new BorderLayout());
 		add(buildForm(),BorderLayout.CENTER);
 		add(buildOkCancelLine(),BorderLayout.SOUTH);
-		
 		updateControls();
 	}
 	
@@ -81,6 +116,8 @@ public class MinorCharacterEditor extends GenericEditor {
 		minorCharacter.setName(name.getText());
 		minorCharacter.setVirtual(virtual.isSelected());
 		minorCharacter.setDescription(description.getText());
+		setIconFolder(iconFolder);
+		setIconType(iconType);
 	}
 
 	private void readMinorCharacter() {
@@ -88,6 +125,9 @@ public class MinorCharacterEditor extends GenericEditor {
 		virtual.setSelected(minorCharacter.isVirtual());
 		description.setText(minorCharacter.getDescription());
 		abilityBlockNames = minorCharacter.getAllAbilityBlockNames();
+		iconFolder = getIconFolder();
+		iconType = getIconType();
+		refreshIcon();
 	}
 	
 	private Box buildForm() {
@@ -112,12 +152,44 @@ public class MinorCharacterEditor extends GenericEditor {
 		line.add(Box.createHorizontalGlue());
 		form.add(line);
 		form.add(Box.createVerticalStrut(10));
-		
+				
 		line = group.createLabelLine("Description");
 		description = new JTextArea(15,40);
 		description.setLineWrap(true);
 		description.setWrapStyleWord(true);
-		line.add(new JScrollPane(description));
+		line.add(new JScrollPane(description),BorderLayout.WEST);
+		
+		line.add(Box.createHorizontalStrut(20));
+		
+		JPanel chitDisplay = new JPanel(new BorderLayout());
+		ComponentTools.lockComponentSize(chitDisplay,90,130);
+		iconLabel = new JLabel();
+		ComponentTools.lockComponentSize(iconLabel,90,80);
+		iconLabel.setBorder(BorderFactory.createEtchedBorder());
+		chitDisplay.add(iconLabel,BorderLayout.NORTH);
+		JPanel buttons = new JPanel(new GridLayout(2,1));
+		loadIconButton = new JButton("Load Icon");
+		loadIconButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent ev) {
+				loadIcon();
+				refreshIcon();
+			}
+		});
+		buttons.add(loadIconButton,BorderLayout.SOUTH);
+		clearIconButton = new JButton("Clear Icon");
+		clearIconButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent ev) {
+				iconFolder = "traveler";
+				iconType = "t1";
+				minorCharacter.getGameObject().setThisAttribute(Constants.ICON_FOLDER, iconFolder);
+				minorCharacter.getGameObject().setThisAttribute(Constants.ICON_TYPE, iconType);
+				refreshIcon();
+			}
+		});
+		buttons.add(clearIconButton,BorderLayout.SOUTH);
+		chitDisplay.add(buttons,BorderLayout.SOUTH);
+		
+		line.add(chitDisplay,BorderLayout.EAST);
 		line.add(Box.createHorizontalGlue());
 		form.add(line);
 		form.add(Box.createVerticalStrut(10));
@@ -197,7 +269,6 @@ public class MinorCharacterEditor extends GenericEditor {
 		};
 		line.add(abilityEditor);
 		form.add(line);
-		
 		form.add(Box.createVerticalGlue());
 		
 		return form;
@@ -230,5 +301,45 @@ public class MinorCharacterEditor extends GenericEditor {
 			}
 			return null;
 		}
+	}
+	
+	public void setIconFolder(String folder) {
+		minorCharacter.getGameObject().setThisAttribute(Constants.ICON_FOLDER,folder);
+	}
+	public void setIconType(String icon) {
+		minorCharacter.getGameObject().setThisAttribute(Constants.ICON_TYPE,icon);
+	}
+	public String getIconFolder() {
+		return minorCharacter.getGameObject().getThisAttribute(Constants.ICON_FOLDER);
+	}
+	public String getIconType() {
+		return minorCharacter.getGameObject().getThisAttribute(Constants.ICON_TYPE);
+	}
+	
+	private void loadIcon() {
+		File file = graphicsManager.getLoadPath();
+		if (file!=null) {
+			ImageIcon icon = IconFactory.findIcon(file.getAbsolutePath());
+			if (icon!=null) {
+				updateIcon(icon);
+				repaint();
+			}
+		}
+	}
+		
+	private void updateIcon(ImageIcon icon) {
+		String iconFolder = RealmCharacterConstants.CUSTOM_ICON_BASE_PATH+"minorCharacters";
+		String iconName = name.getText().toLowerCase(); // this may change when the file is saved!
+		String iconPath = iconFolder+"/"+iconName;
+		ImageCache._placeImage(iconPath,icon); // Trick the cache to use this icon
+		this.iconFolder = iconFolder;
+		this.iconType = iconName;
+		setIconFolder(this.iconFolder);
+		setIconType(this.iconType);
+	}
+	
+	private void refreshIcon() {
+		RealmComponent rc = RealmComponent.getRealmComponent(minorCharacter.getGameObject());
+		iconLabel.setIcon(new ImageIcon(rc.getImage()));
 	}
 }

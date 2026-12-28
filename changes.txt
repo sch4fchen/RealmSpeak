@@ -9,6 +9,7 @@ Version 1.2.6.8
 NEW FEATURES:
 # In-App Updater
 QUEST UPDATE:
+# Custom images for Minor Characters
 # QuestRewardMarkTile
 # QuestRewardMarkGate
 # QuestRewardMarkGuild
