@@ -33,7 +33,9 @@ public class QuestRewardItem extends QuestReward {
 	public static final String NATIVE_REGEX = "_nrx";
 	public static final String FORCE_DEACTIVATION = "_fd";
 	public static final String MARK_ITEM = "_mi";
+	public static final String REMOVE_MARK_ITEM = "_rmi";
 	public static final String REQ_MARK = "_rm";
+	public static final String REQ_NO_MARK = "_rnm";
 	public static final String RANDOM = "_random";
 	
 	public QuestRewardItem(GameObject go) {
@@ -74,6 +76,18 @@ public class QuestRewardItem extends QuestReward {
 			}
 		}
 		
+		if (requiresNoMark()) {
+			ArrayList<GameObject> objectsToCheck = new ArrayList<>();
+			objectsToCheck.addAll(objects);
+			objects.clear();
+			String questId = getParentQuest().getGameObject().getStringId();
+			for (GameObject item : objectsToCheck) {
+				if (!Quest.GameObjectHasQuestMark(item,questId)) {
+					objects.add(item);
+				}
+			}
+		}
+		
 		GameObject selected = null;
 		if (objects.size()==1) {
 			selected = objects.get(0);
@@ -99,6 +113,9 @@ public class QuestRewardItem extends QuestReward {
 		
 		if (markItem()) {
 			Quest.GameObjectAddQuestMark(selected,getParentQuest().getGameObject().getStringId());
+		}
+		if (removeMarkItem()) {
+			Quest.GameObjectRemoveQuestMark(selected,getParentQuest().getGameObject().getStringId());
 		}
 		
 		if (isGain()) {
@@ -175,9 +192,15 @@ public class QuestRewardItem extends QuestReward {
 	public boolean markItem() {
 		return getBoolean(MARK_ITEM);
 	}
+	public boolean removeMarkItem() {
+		return getBoolean(REMOVE_MARK_ITEM);
+	}
 	
 	public boolean requiresMark() {
 		return getBoolean(REQ_MARK);
+	}
+	public boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
 	}
 	
 	public String getItemDescription() {

@@ -8,6 +8,7 @@ import javax.swing.JFrame;
 
 import com.robin.game.objects.GameObject;
 import com.robin.magic_realm.components.quest.CharacterActionType;
+import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
 
@@ -16,7 +17,9 @@ public class QuestRequirementOpen extends QuestRequirement {
 
 	public static final String LOCATION_REGEX = "_regex";
 	public static final String OPEN_BY_ANYONE = "_opnanyone";
-
+	public static final String ADD_MARK = "_add_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
+	
 	public QuestRequirementOpen(GameObject go) {
 		super(go);
 	}
@@ -36,6 +39,7 @@ public class QuestRequirementOpen extends QuestRequirement {
 						logger.fine(reqParams.targetOfSearch.getName()+" does not match regex /"+regex+"/");
 					}
 					else {
+						updateMark(reqParams.targetOfSearch);
 						return true;
 					}
 				}
@@ -46,6 +50,7 @@ public class QuestRequirementOpen extends QuestRequirement {
 							logger.fine(itemName+" does not match regex /"+regex+"/");
 						}
 						else {
+							updateMark(reqParams.targetOfSearch);
 							return true;
 						}
 					}
@@ -56,6 +61,7 @@ public class QuestRequirementOpen extends QuestRequirement {
 			ArrayList<GameObject> needsToBeOpened = character.getGameData().getGameObjectsByNameRegex(getRegExFilter());
 			for (GameObject location : needsToBeOpened) {
 				if (!location.hasThisAttribute(Constants.NEEDS_OPEN) && !location.hasThisAttribute(Constants.SEARCH)) {
+					updateMark(reqParams.targetOfSearch);
 					return true;
 				}
 			}
@@ -64,6 +70,16 @@ public class QuestRequirementOpen extends QuestRequirement {
 		return false;
 	}
 
+	private void updateMark(GameObject targetOfSearch) {
+		String questId = getParentQuest().getGameObject().getStringId();
+		if (addMark()) {
+			Quest.GameObjectAddQuestMark(targetOfSearch, questId);
+		}
+		if (removeMark()) {
+			Quest.GameObjectRemoveQuestMark(targetOfSearch, questId);
+		}
+	}
+	
 	@Override
 	public RequirementType getRequirementType() {
 		return RequirementType.Open;
@@ -83,5 +99,11 @@ public class QuestRequirementOpen extends QuestRequirement {
 	}
 	private boolean characterHasToOpenIt() {
 		return !getBoolean(OPEN_BY_ANYONE);
+	}
+	private boolean addMark() {
+		return getBoolean(ADD_MARK);
+	}
+	private boolean removeMark() {
+		return getBoolean(REMOVE_MARK);
 	}
 }

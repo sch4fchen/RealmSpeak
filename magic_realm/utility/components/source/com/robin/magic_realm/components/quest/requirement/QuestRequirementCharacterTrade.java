@@ -25,7 +25,9 @@ public class QuestRequirementCharacterTrade extends QuestRequirement {
 	public static final String MIN_GOLD = "_ct_gold";
 	public static final String PARTNER_REGEX = "_ct_prx";
 	public static final String PARTNER_REQ_MARK = "_ct_preqm";
+	public static final String PARTNER_REQ_NO_MARK = "_ct_preqn";
 	public static final String PARTNER_ADD_MARK = "_ct_paddm";
+	public static final String PARTNER_REMOVE_MARK = "_ct_prexm";
 	public static final String ITEM_REQ_MARK = "_ct_ireqm";
 
 	public QuestRequirementCharacterTrade(GameObject go) {
@@ -40,7 +42,11 @@ public class QuestRequirementCharacterTrade extends QuestRequirement {
 		String partnerRegex = getPartnerRegEx();
 		if (!partnerRegex.isEmpty() && !Pattern.compile(partnerRegex).matcher(partner.getName()).find()) return false;
 		String questId = getParentQuest().getGameObject().getStringId();
-		if (partnerRequiresMark() && !Quest.GameObjectHasQuestMark(partner, questId)) return false;
+		
+		boolean partnerNeedsMarkCheck = !partnerNoMark();
+		if (partnerNeedsMarkCheck) {
+			if (partnerRequiresMark() && !Quest.GameObjectHasQuestMark(partner, questId)) return false;
+		}
 
 		boolean met;
 		switch(getDirection()) {
@@ -59,6 +65,8 @@ public class QuestRequirementCharacterTrade extends QuestRequirement {
 
 		if (partnerAddMark()) {
 			Quest.GameObjectAddQuestMark(partner, questId);
+		} else if (partnerRemoveMark()) {
+			Quest.GameObjectRemoveQuestMark(partner, questId);
 		}
 		return true;
 	}
@@ -108,9 +116,11 @@ public class QuestRequirementCharacterTrade extends QuestRequirement {
 			case Receive:	sb.append(" from"); break;
 			default:		sb.append(" with"); break;
 		}
-		sb.append(getPartnerRegEx().isEmpty()?" another character":" /"+getPartnerRegEx()+"/");
+		sb.append(getPartnerRegEx().isEmpty()?" another character":"/"+getPartnerRegEx()+"/");
 		if (partnerRequiresMark()) {
 			sb.append(" (marked)");
+		} else if (partnerRemoveMark()) {
+			sb.append(" (removed)");
 		}
 		sb.append(" in a finished trade.");
 		return sb.toString();
@@ -141,8 +151,14 @@ public class QuestRequirementCharacterTrade extends QuestRequirement {
 	private boolean partnerRequiresMark() {
 		return getBoolean(PARTNER_REQ_MARK);
 	}
+	private boolean partnerNoMark() {
+		return getBoolean(PARTNER_REQ_NO_MARK);
+	}
 	private boolean partnerAddMark() {
 		return getBoolean(PARTNER_ADD_MARK);
+	}
+	private boolean partnerRemoveMark() {
+		return getBoolean(PARTNER_REMOVE_MARK);
 	}
 	private boolean itemRequiresMark() {
 		return getBoolean(ITEM_REQ_MARK);

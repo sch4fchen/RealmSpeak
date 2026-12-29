@@ -26,6 +26,7 @@ public class QuestRewardKillDenizen extends QuestReward {
 	public static final String REWARD_CHARACTER = "_rc";
 	public static final String AMOUNT = "_amnt";
 	public static final String KILL_MARKED = "_km";
+	public static final String KILL_NOT_MARKED = "_knm";
 	public static final String KILL_HIRELINGS = "_kh";
 	public static final String KILL_COMPANIONS = "_kc";
 	public static final String KILL_SUMMONED = "_ks";
@@ -63,6 +64,9 @@ public class QuestRewardKillDenizen extends QuestReward {
 			GameObject denizenHolder = SetupCardUtility.getDenizenHolder(denizen);
 			if (denizenHolder != null && denizen.getHeldBy() == denizenHolder) continue;
 			if (requiresMark() && !Quest.GameObjectHasQuestMark(denizen,questId)) {
+				continue;
+			}
+			if (requiresNoMark() && Quest.GameObjectHasQuestMark(denizen,questId)) {
 				continue;
 			}
 			if (!killHirelings() && denizen.hasThisAttribute(Constants.HIRELING)) {
@@ -149,6 +153,9 @@ public class QuestRewardKillDenizen extends QuestReward {
 		if (requiresMark()) {
 			sb.append(" which have a quest mark");
 		}
+		if (requiresNoMark()) {
+			sb.append(" which have NO quest mark");
+		}
 		if (locationOnly() && getQuestLocation() != null) {
 			sb.append(" in "+getQuestLocation().getName());
 		}
@@ -166,6 +173,9 @@ public class QuestRewardKillDenizen extends QuestReward {
 	}
 	private Boolean requiresMark() {
 		return getBoolean(KILL_MARKED);
+	}
+	private Boolean requiresNoMark() {
+		return getBoolean(KILL_NOT_MARKED);
 	}
 	private Boolean killHirelings() {
 		return getBoolean(KILL_HIRELINGS);

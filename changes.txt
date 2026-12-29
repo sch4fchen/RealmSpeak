@@ -1,4 +1,3 @@
-MoveDenizen/ControlledDenizen: add requiresNoMark - and other rewards
 Quests: Custom image for minor characters
 Quest: Minor Characters: option for hide text on icon
 Quests: Display custom image (with optional text)
