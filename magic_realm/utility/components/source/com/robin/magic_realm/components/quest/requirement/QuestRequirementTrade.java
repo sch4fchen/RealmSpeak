@@ -23,7 +23,9 @@ public class QuestRequirementTrade extends QuestRequirement {
 	public static final String TRADE_SPELL = "_trade_spell";
 	public static final String TRADE_CONDITIONAL_FAME = "_trade_conditional_fame";
 	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 	public static final String ADD_MARK = "_add_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
 
 	public QuestRequirementTrade(GameObject go) {
 		super(go);
@@ -65,9 +67,15 @@ public class QuestRequirementTrade extends QuestRequirement {
 							if (itemRequiresMark() && !Quest.GameObjectHasQuestMark(go, questId)) {
 								continue;
 							}
+							if (itemRequiresNoMark() && Quest.GameObjectHasQuestMark(go, questId)) {
+								continue;
+							}
 							
 							if (markItem()) {
 								Quest.GameObjectAddQuestMark(go, questId);
+							}
+							if (removeMarkFromItem()) {
+								Quest.GameObjectRemoveQuestMark(go, questId);
 							}
 							return true;
 						}
@@ -163,7 +171,13 @@ public class QuestRequirementTrade extends QuestRequirement {
 	public boolean itemRequiresMark() {
 		return getBoolean(REQ_MARK);
 	}
+	public boolean itemRequiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
+	}
 	public boolean markItem() {
 		return getBoolean(ADD_MARK);
+	}
+	public boolean removeMarkFromItem() {
+		return getBoolean(REMOVE_MARK);
 	}
 }

@@ -7,6 +7,7 @@ import java.util.logging.Logger;
 import javax.swing.JFrame;
 
 import com.robin.game.objects.GameObject;
+import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestStep;
 import com.robin.magic_realm.components.quest.TargetValueType;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
@@ -18,6 +19,8 @@ public class QuestRequirementKillGuardian extends QuestRequirement {
 
 	public static final String GUARDIAN_AND_SITE = "_guardian_site";
 	public static final String TARGET_VALUE_TYPE = "_tvt";
+	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 	
 	public QuestRequirementKillGuardian(GameObject go) {
 		super(go);
@@ -47,11 +50,14 @@ public class QuestRequirementKillGuardian extends QuestRequirement {
 			logger.fine("Character hasn't had a turn yet.");
 			return false;
 		}
+		String questId = getParentQuest().getGameObject().getStringId();
 		for(String dayKeyString:allDayKeys) {
 			DayKey dayKey = new DayKey(dayKeyString);
 			if (dayKey.before(earliestTime)) continue; // ignore kills on days before the earliest allowable date
 			ArrayList<GameObject> kills = character.getKills(dayKeyString);
 			for(GameObject kill:kills) {
+				if (requiresMark() && !Quest.GameObjectHasQuestMark(kill, questId)) continue;
+				if (requiresNoMark() && Quest.GameObjectHasQuestMark(kill, questId)) continue;
 				if (kill.getName().toLowerCase().matches(getGuardian().trim().toLowerCase())
 						&& kill.getThisAttribute("setup_start").toLowerCase().matches(getSite().toLowerCase())) {
 					return true;
@@ -88,6 +94,13 @@ public class QuestRequirementKillGuardian extends QuestRequirement {
 	
 	public TargetValueType getTargetValueType() {
 		return TargetValueType.valueOf(getString(TARGET_VALUE_TYPE));
+	}
+	
+	public boolean requiresMark() {
+		return getBoolean(REQ_MARK);
+	}
+	public boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
 	}
 
 }

@@ -8,6 +8,7 @@ import javax.swing.JFrame;
 import com.robin.game.objects.GameObject;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.attribute.TileLocation;
+import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestConstants;
 import com.robin.magic_realm.components.utility.SetupCardUtility;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
@@ -17,6 +18,8 @@ public class QuestRequirementKillDenizenSummonedByChit extends QuestRequirement 
 	public static final String CHIT = "_chit";
 	public static final String TILE_TYPE = "_tile_type";
 	public static final String SAME_CLEARING = "_same_clearing";
+	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 	
 	public QuestRequirementKillDenizenSummonedByChit(GameObject go) {
 		super(go);
@@ -71,7 +74,10 @@ public class QuestRequirementKillDenizenSummonedByChit extends QuestRequirement 
 		else {
 			chitNames.add(chitName);
 		}
+		String questId = getParentQuest().getGameObject().getStringId();
 		for(GameObject kill:kills) {
+			if (requiresMark() && !Quest.GameObjectHasQuestMark(kill, questId)) continue;
+			if (requiresNoMark() && Quest.GameObjectHasQuestMark(kill, questId)) continue;
 			GameObject holder = SetupCardUtility.getDenizenHolder(kill);
 			if (holder!=null) {
 				String summonList = holder.getThisAttribute("summon");
@@ -130,5 +136,11 @@ public class QuestRequirementKillDenizenSummonedByChit extends QuestRequirement 
 	public String getTileType() {
 		return getString(TILE_TYPE);
 	}
-
+	
+	public boolean requiresMark() {
+		return getBoolean(REQ_MARK);
+	}
+	public boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
+	}
 }

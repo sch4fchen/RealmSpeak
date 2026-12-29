@@ -292,14 +292,14 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.CHIT, "Chit type", FieldType.StringSelector, getAllChitTypes()));
 				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.TILE_TYPE, "Tile type", FieldType.StringSelector, getAllTileTypes()));
 				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.SAME_CLEARING, "Must be in the clearing with the chit", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.REQUIRE_MARK, "Mark is required", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.REQUIRE_NO_MARK, "Must have no mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.REQ_MARK, "Mark is required", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementKillDenizenSummonedByChit.REQ_NO_MARK, "Must have no mark", FieldType.Boolean));
 				break;
 			case KillGuardian:
 				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.GUARDIAN_AND_SITE, "Guardian", FieldType.StringSelector, getGuardians().toArray()));
 				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.TARGET_VALUE_TYPE, "Only count points gained during the", FieldType.StringSelector, TargetValueType.values()));
-				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.REQUIRE_MARK, "Mark is required", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.REQUIRE_NO_MARK, "Must have no mark", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.REQ_MARK, "Mark is required", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRequirementKillGuardian.REQ_NO_MARK, "Must have no mark", FieldType.Boolean));
 				break;
 			case LearnAwaken:
 				list.add(new QuestPropertyBlock(QuestRequirementLearnAwaken.REGEX_FILTER, "Spell filter (regex)", FieldType.Regex, null, new String[] { "spell,learnable" }));
