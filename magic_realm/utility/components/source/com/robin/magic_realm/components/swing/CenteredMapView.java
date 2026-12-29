@@ -509,8 +509,15 @@ public class CenteredMapView extends JComponent {
 					clearingPos = clearing.getAbsolutePosition();
 					if (tl.isBetweenClearings()) {
 						ClearingDetail otherClearing = tl.getOther().clearing.correctSide();
+						if (TileComponent.PATH_DEBUG) System.err.println("[PATH-DBG] findLocationPoint isBetweenClearings: clearing=" + TileComponent.clearingKey(clearing) + " other=" + TileComponent.clearingKey(otherClearing));
 						TileComponent.ClearingPath cp = TileComponent.getClearingPath(clearing, otherClearing);
-						clearingPos = (cp != null) ? cp.mid : GraphicsUtil.midPoint(clearingPos, otherClearing.getAbsolutePosition());
+						if (cp != null) {
+							if (TileComponent.PATH_DEBUG) System.err.println("[PATH-DBG] findLocationPoint: using arc mid=" + cp.mid);
+							clearingPos = cp.mid;
+						} else {
+							clearingPos = GraphicsUtil.midPoint(clearingPos, otherClearing.getAbsolutePosition());
+							if (TileComponent.PATH_DEBUG) System.err.println("[PATH-DBG] findLocationPoint FALLBACK straight-line midpoint=" + clearingPos + " — getClearingPath returned null");
+						}
 					}
 				}
 				else if (tl.isBetweenTiles()) {
@@ -2040,8 +2047,10 @@ public class CenteredMapView extends JComponent {
 		if (from.isBetweenClearings() && from.hasClearing() && from.getOther() != null && from.getOther().hasClearing() && to.hasClearing()) {
 			ClearingDetail fc     = from.clearing.correctSide();
 			ClearingDetail fOther = from.getOther().clearing.correctSide();
+			if (TileComponent.PATH_DEBUG) System.err.println("[PATH-DBG] drawMoveLeg isBetweenClearings: fc=" + TileComponent.clearingKey(fc) + " fOther=" + TileComponent.clearingKey(fOther) + " to=" + TileComponent.clearingKey(to.clearing.correctSide()));
 			TileComponent.ClearingPath cp = TileComponent.getClearingPath(fc, fOther);
 			if (cp == null) {
+				if (TileComponent.PATH_DEBUG) System.err.println("[PATH-DBG] drawMoveLeg: getClearingPath NULL — showing error dialog");
 				javax.swing.JOptionPane.showMessageDialog(null,
 					"RealmSpeak encountered an unexpected condition while drawing a runaway move path.\n\n" +
 					"Details (please include in your screenshot):\n" +
@@ -2062,21 +2071,42 @@ public class CenteredMapView extends JComponent {
 			String fOtherKey = TileComponent.clearingKey(fOther);
 			boolean fcIsC1   = fcKey.compareTo(fOtherKey) <= 0;
 			// C1 = smaller key, C2 = larger key
+			boolean destMatchesC1 = destKey.equals(fcIsC1 ? fcKey : fOtherKey);
 			Point ctrl, destAbs;
-			if (destKey.equals(fcIsC1 ? fcKey : fOtherKey)) {
+			if (destMatchesC1) {
 				// dest matches C1
 				ctrl    = cp.ctrlMidToC1;
 				destAbs = cp.posC1;
+				if (TileComponent.PATH_DEBUG) System.err.println("[PATH-DBG] drawMoveLeg: dest=" + destKey + " matched C1, ctrl=" + ctrl + " destAbs=" + destAbs);
 			} else {
 				// dest matches C2 (or unknown — use C2 as default toward fOther)
 				ctrl    = cp.ctrlMidToC2;
 				destAbs = cp.posC2;
+				if (TileComponent.PATH_DEBUG) System.err.println("[PATH-DBG] drawMoveLeg: dest=" + destKey + " matched C2 (or default), ctrl=" + ctrl + " destAbs=" + destAbs);
 			}
+			// Two-segment case: when destination is the "far" clearing across the tile boundary,
+			// draw mid→edge + edge→dest instead of a single approximation that misses the bend.
+			boolean goingToFar = cp.edgePoint != null && (destMatchesC1 ? !cp.farIsC2 : cp.farIsC2);
 			Point p1 = toScreenPoint(cp.mid, scale, sx, sy);
 			Point p2 = toScreenPoint(destAbs, scale, sx, sy);
+			if (TileComponent.PATH_DEBUG) System.err.println("[PATH-DBG] drawMoveLeg: goingToFar=" + goingToFar + " edgePt=" + cp.edgePoint + " drawing leg from p1=" + p1 + " to p2=" + p2);
 			g.setStroke(PLOT_PATH_STROKE);
 			if (!p1.equals(p2)) {
-				if (ctrl != null) {
+				if (goingToFar) {
+					Point edgeSc = toScreenPoint(cp.edgePoint, scale, sx, sy);
+					if (cp.ctrlMidToEdge != null) {
+						Point cMESc = toScreenPoint(cp.ctrlMidToEdge, scale, sx, sy);
+						g.draw(new QuadCurve2D.Float(p1.x, p1.y, cMESc.x, cMESc.y, edgeSc.x, edgeSc.y));
+					} else {
+						g.drawLine(p1.x, p1.y, edgeSc.x, edgeSc.y);
+					}
+					if (cp.ctrlEdgeToFar != null) {
+						Point cEFSc = toScreenPoint(cp.ctrlEdgeToFar, scale, sx, sy);
+						g.draw(new QuadCurve2D.Float(edgeSc.x, edgeSc.y, cEFSc.x, cEFSc.y, p2.x, p2.y));
+					} else {
+						g.drawLine(edgeSc.x, edgeSc.y, p2.x, p2.y);
+					}
+				} else if (ctrl != null) {
 					Point ctrlScreen = toScreenPoint(ctrl, scale, sx, sy);
 					g.draw(new QuadCurve2D.Float(p1.x, p1.y, ctrlScreen.x, ctrlScreen.y, p2.x, p2.y));
 				} else {
