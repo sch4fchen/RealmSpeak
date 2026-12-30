@@ -50,11 +50,14 @@ public class QuestRewardMoveDenizen extends QuestReward {
 	public static final String LOCATION = "_loc";
 	public static final String AMOUNT = "_amnt";
 	public static final String MARK = "_mk";
+	public static final String NO_MARK = "_no_mk";
 	public static final String MOVE_HIRELINGS = "_mh";
 	public static final String MOVE_COMPANIONS = "_mc";
 	public static final String MOVE_SUMMONED = "_ms";
 	public static final String MOVE_TRAVELERS = "_mt";
 	public static final String MOVE_LIMITED = "_ml";
+	public static final String ADD_MARK = "_add_mk";
+	public static final String REMOVE_MARK = "_remove_mk";
 	
 	public QuestRewardMoveDenizen(GameObject go) {
 		super(go);
@@ -95,6 +98,9 @@ public class QuestRewardMoveDenizen extends QuestReward {
 			if (needsMark() && !Quest.GameObjectHasQuestMark(denizen, questId)) {
 				continue;
 			}
+			if (needsNoMark() && Quest.GameObjectHasQuestMark(denizen, questId)) {
+				continue;
+			}
 			denizensToMove.add(denizen);
 		}
 		
@@ -106,21 +112,21 @@ public class QuestRewardMoveDenizen extends QuestReward {
 			case CharactersClearing:
 				if(character.getCurrentLocation() == null || character.getCurrentLocation().clearing == null) return;
 				TileLocation charactersClearing = character.getCurrentLocation();
-				moveDenizens(charactersClearing, denizensToMove, numberOfDenizens());
+				moveDenizens(charactersClearing, denizensToMove, numberOfDenizens(), questId);
 				return;
 			case CharactersTile:
 				if(character.getCurrentLocation() == null) return;
 				TileLocation charactersTile = character.getCurrentLocation();
-				moveDenizensToTile(charactersTile, denizensToMove, numberOfDenizens());
+				moveDenizensToTile(charactersTile, denizensToMove, numberOfDenizens(), questId);
 				return;
 			case Location:
 				ArrayList<TileLocation> locations = loc.fetchAllLocations(frame, character, character.getGameData());
-				moveDenizensToLocation(locations, denizensToMove);
+				moveDenizensToLocation(locations, denizensToMove, questId);
 				break;
 		}
 	}
 	
-	private static void moveDenizens(TileLocation locationToMove, ArrayList<GameObject> denizensToMove, int numberOfDenizensToMove) {
+	private void moveDenizens(TileLocation locationToMove, ArrayList<GameObject> denizensToMove, int numberOfDenizensToMove, String questId) {
 		int movedDenizens = 0;
 		for (GameObject denizen : denizensToMove) {
 			if(!locationToMove.clearing.isEdge()) {
@@ -130,42 +136,49 @@ public class QuestRewardMoveDenizen extends QuestReward {
 				ClearingDetail connectedClearing = path.get(0).findConnection(locationToMove.clearing);
 				connectedClearing.add(denizen,null);
 			}
+			if (addMark()) {
+				Quest.GameObjectAddQuestMark(denizen, questId);
+			}
+			if (removeMark()) {
+				Quest.GameObjectRemoveQuestMark(denizen, questId);
+			}
+			
 			movedDenizens++;
 			if (numberOfDenizensToMove!=0 && movedDenizens>=numberOfDenizensToMove) {
 				return;
 			}
 		}
 	}
-	private static void moveDenizensToClearing(TileLocation locationToMove, int clearingNumber, ArrayList<GameObject> denizensToMove, int numberOfDenizensToMove) {
+	private void moveDenizensToClearing(TileLocation locationToMove, int clearingNumber, ArrayList<GameObject> denizensToMove, int numberOfDenizensToMove, String questId) {
 		locationToMove.clearing = locationToMove.tile.getClearing(clearingNumber);
 		if (locationToMove.clearing != null) {
-			moveDenizens(locationToMove, denizensToMove, numberOfDenizensToMove);
+			moveDenizens(locationToMove, denizensToMove, numberOfDenizensToMove, questId);
 		}
 	}
-	private void moveDenizensToTile(TileLocation tileToMove, ArrayList<GameObject> denizensToMove, int numberOfDenizensToMove) {
+	private void moveDenizensToTile(TileLocation tileToMove, ArrayList<GameObject> denizensToMove, int numberOfDenizensToMove, String questId) {
 		switch (getClearing()) {
 			case Random:
 				int random = RandomNumber.getRandom(tileToMove.tile.getClearingCount());
 				tileToMove.clearing = tileToMove.tile.getClearings().get(random);
-				moveDenizens(tileToMove, denizensToMove, numberOfDenizensToMove);
+				moveDenizens(tileToMove, denizensToMove, numberOfDenizensToMove, questId);
 				return;
 			case One:
-				moveDenizensToClearing(tileToMove, 1, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToClearing(tileToMove, 1, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Two:
-				moveDenizensToClearing(tileToMove, 2, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToClearing(tileToMove, 2, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Three:
-				moveDenizensToClearing(tileToMove, 3, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToClearing(tileToMove, 3, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Four:
-				moveDenizensToClearing(tileToMove, 4, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToClearing(tileToMove, 4, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Five:
-				moveDenizensToClearing(tileToMove, 5, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToClearing(tileToMove, 5, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Six:
-				moveDenizensToClearing(tileToMove, 6, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToClearing(tileToMove, 6, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case RandomForEachDenizen:
 				int movedDenizens = 0;
@@ -173,6 +186,13 @@ public class QuestRewardMoveDenizen extends QuestReward {
 					int randomForDenizen = RandomNumber.getRandom(tileToMove.tile.getClearingCount());
 					tileToMove.clearing = tileToMove.tile.getClearings().get(randomForDenizen);
 					tileToMove.clearing.add(denizen, null);
+					if (addMark()) {
+						Quest.GameObjectAddQuestMark(denizen, questId);
+					}
+					if(removeMark()) {
+						Quest.GameObjectRemoveQuestMark(denizen, questId);
+					}
+					
 					movedDenizens++;
 					if (numberOfDenizens() != 0 && movedDenizens>=numberOfDenizens()) {
 						break;
@@ -180,7 +200,7 @@ public class QuestRewardMoveDenizen extends QuestReward {
 				}
 			}
 	}
-	private void moveDenizensToLocation(ArrayList<TileLocation> locations, ArrayList<GameObject> denizensToMove) {
+	private void moveDenizensToLocation(ArrayList<TileLocation> locations, ArrayList<GameObject> denizensToMove, String questId) {
 		int movedDenizens = 0;
 		int numberOfDenizensToMove = numberOfDenizens();
 		switch (getClearing()) {
@@ -189,6 +209,13 @@ public class QuestRewardMoveDenizen extends QuestReward {
 				TileLocation locationToMove = locations.get(random);
 				for (GameObject denizen : denizensToMove) {
 					locationToMove.clearing.add(denizen, null);
+					if (addMark()) {
+						Quest.GameObjectAddQuestMark(denizen, questId);
+					}
+					if(removeMark()) {
+						Quest.GameObjectRemoveQuestMark(denizen, questId);
+					}
+					
 					movedDenizens++;
 					if (numberOfDenizensToMove != 0 && movedDenizens>=numberOfDenizensToMove) {
 						break;
@@ -196,22 +223,22 @@ public class QuestRewardMoveDenizen extends QuestReward {
 				}
 				break;
 			case One:
-				moveDenizensToLocationToClearing(locations, 1, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToLocationToClearing(locations, 1, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Two:
-				moveDenizensToLocationToClearing(locations, 2, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToLocationToClearing(locations, 2, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Three:
-				moveDenizensToLocationToClearing(locations, 3, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToLocationToClearing(locations, 3, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Four:
-				moveDenizensToLocationToClearing(locations, 4, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToLocationToClearing(locations, 4, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Five:
-				moveDenizensToLocationToClearing(locations, 5, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToLocationToClearing(locations, 5, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case Six:
-				moveDenizensToLocationToClearing(locations, 6, denizensToMove, numberOfDenizensToMove);
+				moveDenizensToLocationToClearing(locations, 6, denizensToMove, numberOfDenizensToMove, questId);
 				break;
 			case RandomForEachDenizen:
 				for (GameObject denizen : denizensToMove) {
@@ -226,7 +253,7 @@ public class QuestRewardMoveDenizen extends QuestReward {
 				break;
 			}
 	}
-	private static void moveDenizensToLocationToClearing(ArrayList<TileLocation> locations, int clearingNumber, ArrayList<GameObject> denizensToMove, int numberOfDenizensToMove) {
+	private void moveDenizensToLocationToClearing(ArrayList<TileLocation> locations, int clearingNumber, ArrayList<GameObject> denizensToMove, int numberOfDenizensToMove, String questId) {
 		ArrayList<TileLocation> validLocations = new ArrayList<>();
 		for (TileLocation loc : locations) {
 			if (loc.clearing.getNum() == clearingNumber) {
@@ -236,7 +263,7 @@ public class QuestRewardMoveDenizen extends QuestReward {
 		if (!validLocations.isEmpty()) {
 			int random = RandomNumber.getRandom(validLocations.size());
 			TileLocation selectedLocation = validLocations.get(random);
-			moveDenizens(selectedLocation, denizensToMove, numberOfDenizensToMove);
+			moveDenizens(selectedLocation, denizensToMove, numberOfDenizensToMove, questId);
 		}
 	}
 	
@@ -277,6 +304,9 @@ public class QuestRewardMoveDenizen extends QuestReward {
 	private boolean needsMark() {
 		return getBoolean(MARK);
 	}
+	private boolean needsNoMark() {
+		return getBoolean(NO_MARK);
+	}
 	private Boolean moveHirelings() {
 		return getBoolean(MOVE_HIRELINGS);
 	}
@@ -291,6 +321,12 @@ public class QuestRewardMoveDenizen extends QuestReward {
 	}
 	private Boolean moveOnlySpecificOnes() {
 		return getBoolean(MOVE_LIMITED);
+	}
+	private Boolean addMark() {
+		return getBoolean(ADD_MARK);
+	}
+	private Boolean removeMark() {
+		return getBoolean(REMOVE_MARK);
 	}
 	public RewardType getRewardType() {
 		return RewardType.MoveDenizen;

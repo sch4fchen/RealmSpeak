@@ -12,7 +12,6 @@ import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.attribute.Spoils;
 import com.robin.magic_realm.components.attribute.TileLocation;
 import com.robin.magic_realm.components.quest.Quest;
-import com.robin.magic_realm.components.quest.QuestConstants;
 import com.robin.magic_realm.components.quest.QuestLocation;
 import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.utility.RealmUtility;
@@ -36,6 +35,8 @@ public class QuestRewardKillDenizen extends QuestReward {
 	public static final String KILL_IN_CHAR_TILE = "_k_i_ctile";
 	public static final String KILL_IN_LOCATION = "_k_i_loc";
 	public static final String LOCATION = "_loc";
+	public static final String ADD_MARK = "_loc";
+	public static final String REMOVE_MARK = "_loc";
 	
 	public QuestRewardKillDenizen(GameObject go) {
 		super(go);
@@ -114,6 +115,14 @@ public class QuestRewardKillDenizen extends QuestReward {
 				}
 				CombatWrapper.clearRoundCombatInfo(denizen);
 			}
+			
+			if (addMark()) {
+				Quest.GameObjectAddQuestMark(denizen,questId);
+			}
+			if (removeMark()) {
+				Quest.GameObjectRemoveQuestMark(denizen,questId);
+			}
+			
 			killedDenizens++;
 			if (numberOfDenizens() != 0 && killedDenizens>=numberOfDenizens()) return;
 		}
@@ -226,4 +235,10 @@ public class QuestRewardKillDenizen extends QuestReward {
 		updateIdsForKey(lookup,LOCATION);
 	}
 	
+	private boolean addMark() {
+		return getBoolean(ADD_MARK);
+	}
+	private boolean removeMark() {
+		return getBoolean(REMOVE_MARK);
+	}
 }
