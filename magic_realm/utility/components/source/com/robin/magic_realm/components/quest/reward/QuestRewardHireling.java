@@ -15,6 +15,7 @@ import com.robin.magic_realm.components.PathDetail;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.attribute.TileLocation;
 import com.robin.magic_realm.components.quest.ChitAcquisitionType;
+import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestLocation;
 import com.robin.magic_realm.components.quest.QuestStep;
 import com.robin.magic_realm.components.quest.TermOfHireType;
@@ -32,6 +33,10 @@ public class QuestRewardHireling extends QuestReward {
 	public static final String HIRELING_RENAME = "_hname";
 	public static final String LOCATION_ONLY = "_loc_only";
 	public static final String LOCATION = "_loc";
+	public static final String MARK = "_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
+	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 
 	public QuestRewardHireling(GameObject go) {
 		super(go);
@@ -41,6 +46,7 @@ public class QuestRewardHireling extends QuestReward {
 		String actionDescription;
 		ChitAcquisitionType at = getAcquisitionType();
 		ArrayList<GameObject> objects;
+		String questId = getParentQuest().getGameObject().getStringId();
 		if (at == ChitAcquisitionType.Lose) {
 			actionDescription = ": Select ONE hireling to lose.";
 			objects = new ArrayList<>();
@@ -65,11 +71,18 @@ public class QuestRewardHireling extends QuestReward {
 			selected = chooser.getFirstSelectedComponent().getGameObject();
 		}
 
+		if (renameHirelingTo() != null && !renameHirelingTo().isEmpty()) {
+			selected.setName(renameHirelingTo());
+		}
+		if (mark()) {
+			Quest.GameObjectAddQuestMark(selected, questId);
+		}
+		if (removeMark()) {
+			Quest.GameObjectRemoveQuestMark(selected, questId);
+		}
+		
 		if (at == ChitAcquisitionType.Lose) {
 			character.removeHireling(selected);
-			if (renameHirelingTo() != null && !renameHirelingTo().isEmpty()) {
-				selected.setName(renameHirelingTo());
-			}
 		}
 		else {
 			RealmComponent rc = RealmComponent.getRealmComponent(selected);
@@ -117,10 +130,6 @@ public class QuestRewardHireling extends QuestReward {
 				}
 			}
 			
-			if (renameHirelingTo() != null && !renameHirelingTo().isEmpty()) {
-				selected.setName(renameHirelingTo());
-			}
-			
 			if (locationOnly()) {
 				QuestLocation loc = getQuestLocation();
 				if (loc == null) return;
@@ -137,20 +146,21 @@ public class QuestRewardHireling extends QuestReward {
 		}
 	}
 
-	private static ArrayList<GameObject> getObjectList(ArrayList<GameObject> sourceObjects, ChitAcquisitionType at, String regEx, boolean excludeCloned) {
+	private ArrayList<GameObject> getObjectList(ArrayList<GameObject> sourceObjects, ChitAcquisitionType at, String regEx, boolean excludeCloned) {
 		Pattern pattern = (regEx == null || regEx.length() == 0) ? null : Pattern.compile(regEx);
 		GamePool pool = new GamePool(sourceObjects);
 		ArrayList<GameObject> objects = new ArrayList<>();
+		String questId = getParentQuest().getGameObject().getStringId();
 		for (GameObject go : pool.find("native,rank")) {
 			if (pattern == null || pattern.matcher(go.getName()).find()) {
+				if (requiresMark() && !Quest.GameObjectHasQuestMark(go, questId)) continue;
+				if (requiresNoMark() && Quest.GameObjectHasQuestMark(go, questId)) continue;
 				RealmComponent rc = RealmComponent.getRealmComponent(go);
 				if (at == ChitAcquisitionType.Available) {
 					// Make sure these are not already hired
-					if (rc.getOwnerId() != null)
-						continue;
+					if (rc.getOwnerId() != null) continue;
 				}
-				if (excludeCloned && rc.isCloned())
-					continue;
+				if (excludeCloned && rc.isCloned())	continue;
 				objects.add(go);
 			}
 		}
@@ -209,6 +219,20 @@ public class QuestRewardHireling extends QuestReward {
 	
 	private String renameHirelingTo() {
 		return getString(HIRELING_RENAME);
+	}
+	
+	private boolean mark() {
+		return getBoolean(MARK);
+	}
+	private boolean removeMark() {
+		return getBoolean(REMOVE_MARK);
+	}
+	
+	private boolean requiresMark() {
+		return getBoolean(REQ_MARK);
+	}
+	private boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
 	}
 	
 	public boolean usesLocationTag(String tag) {
