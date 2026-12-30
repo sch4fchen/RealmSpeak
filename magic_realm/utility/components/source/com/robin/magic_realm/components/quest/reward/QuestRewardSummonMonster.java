@@ -46,18 +46,37 @@ public class QuestRewardSummonMonster extends QuestReward {
 
 	public void processReward(JFrame frame,CharacterWrapper character) {
 		GameObject monster = null;
+		String questId = getParentQuest().getGameObject().getStringId();
 		if (getSummonType() == SummonType.NewMonster) {
 			GameObject template = TemplateLibrary.getSingleton().getCompanionTemplate(getMonsterKeyName(),getMonsterQuery());
 			monster = TemplateLibrary.getSingleton().createCompanionFromTemplate(getGameData(),template);
 			monster.removeThisAttribute(Constants.COMPANION);
 			monster.setThisAttribute(Constants.SUMMONED);
+			if (!locationOnly()) {
+				if (markDenizens()) {
+					Quest.GameObjectAddQuestMark(monster, questId);
+				}
+				if (removeMarkFromDenizens()) {
+					Quest.GameObjectRemoveQuestMark(monster, questId);
+				}
+			}
 		}
 		else {
 			ArrayList<GameObject> monsters = getGameData().getGameObjectsByName(getMonsterKeyName());
 			for (GameObject validMonster : monsters) {
 				if (getSummonType() == SummonType.SummonFromSetupCard && validMonster.getHeldBy() != SetupCardUtility.getDenizenHolder(validMonster)) continue;
+				if (requiresMark() && !Quest.GameObjectHasQuestMark(validMonster, questId)) continue;
+				if (requiresNoMark() && Quest.GameObjectHasQuestMark(validMonster, questId)) continue;
 				monster = validMonster;
 				SetupCardUtility.resetDenizen(monster);
+				if (!locationOnly()) {
+					if (markDenizens()) {
+						Quest.GameObjectAddQuestMark(monster, questId);
+					}
+					if (removeMarkFromDenizens()) {
+						Quest.GameObjectRemoveQuestMark(monster, questId);
+					}
+				}
 				break;
 			}
 			if (monster == null) return;
@@ -72,30 +91,42 @@ public class QuestRewardSummonMonster extends QuestReward {
 				logger.fine("QuestLocation "+loc.getName()+" doesn't have any valid locations!");
 				return;
 			}
-			if (markDenizens()) {
-				Quest.GameObjectAddQuestMark(monster, getParentQuest().getGameObject().getStringId());
-			}
 			if (randomLocation()) {
 				int random = RandomNumber.getRandom(validLocations.size());
 				TileLocation tileLocation = validLocations.get(random);
 				tileLocation.clearing.add(monster,null);
+				if (markDenizens()) {
+					Quest.GameObjectAddQuestMark(monster, questId);
+				}
+				if (removeMarkFromDenizens()) {
+					Quest.GameObjectRemoveQuestMark(monster, questId);
+				}
 			}
 			else {
 				for (TileLocation location : validLocations) {
 					GameObject summonMonster = monster.copy();
 					location.clearing.add(summonMonster, null);
+					if (markDenizens()) {
+						Quest.GameObjectAddQuestMark(summonMonster, questId);
+					}
+					if (removeMarkFromDenizens()) {
+						Quest.GameObjectRemoveQuestMark(summonMonster, questId);
+					}
 				}
 			}
 			return;
 		}
 		
 		if (randomClearing()) {
-			if (markDenizens()) {
-				Quest.GameObjectAddQuestMark(monster, getParentQuest().getGameObject().getStringId());
-			}
 			ArrayList<ClearingDetail> clearings = character.getCurrentLocation().tile.getClearings();
 			int random = RandomNumber.getRandom(clearings.size());
 			clearings.get(random).add(monster,null);
+			if (markDenizens()) {
+				Quest.GameObjectAddQuestMark(monster, questId);
+			}
+			if (removeMarkFromDenizens()) {
+				Quest.GameObjectRemoveQuestMark(monster, questId);
+			}
 			return;
 		}
 		character.getCurrentLocation().clearing.add(monster,null);
@@ -157,6 +188,16 @@ public class QuestRewardSummonMonster extends QuestReward {
 	
 	private boolean markDenizens() {
 		return getBoolean(MARK);
+	}
+	private boolean removeMarkFromDenizens() {
+		return getBoolean(REMOVE_MARK);
+	}
+	
+	private boolean requiresMark() {
+		return getBoolean(REQ_MARK);
+	}
+	private boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
 	}
 	
 	public boolean usesLocationTag(String tag) {

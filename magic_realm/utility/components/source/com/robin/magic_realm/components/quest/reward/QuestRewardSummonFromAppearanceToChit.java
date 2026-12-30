@@ -153,12 +153,18 @@ public class QuestRewardSummonFromAppearanceToChit extends QuestReward {
 			validDenizens.addAll(pool.find(query));
 		}
 		
+		String questId = getParentQuest().getGameObject().getStringId();
 		for (GameObject chit : validChits) {
 			RealmComponent rcChit = RealmComponent.getRealmComponent(chit);	
 			for (GameObject denizen : validDenizens) {
+				if (requiresMark() && !Quest.GameObjectHasQuestMark(denizen, questId)) continue;
+				if (requiresNoMark() && Quest.GameObjectHasQuestMark(denizen, questId)) continue;
 				if (markDenizens()) {
-					Quest.GameObjectAddQuestMark(denizen, getParentQuest().getGameObject().getStringId());
-				}				
+					Quest.GameObjectAddQuestMark(denizen, questId);
+				}
+				if (removeMarkFromDenizens()) {
+					Quest.GameObjectRemoveQuestMark(denizen, questId);
+				}	
 				GameObject denizenHolder = SetupCardUtility.getDenizenHolder(denizen);
 				RealmComponent rcDenizenHolder = RealmComponent.getRealmComponent(denizenHolder);
 				String bn = denizenHolder.getThisAttribute(Constants.BOARD_NUMBER);
@@ -292,5 +298,15 @@ public class QuestRewardSummonFromAppearanceToChit extends QuestReward {
 	
 	private boolean markDenizens() {
 		return getBoolean(MARK);
+	}
+	private boolean removeMarkFromDenizens() {
+		return getBoolean(REMOVE_MARK);
+	}
+	
+	private boolean requiresMark() {
+		return getBoolean(REQ_MARK);
+	}
+	private boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
 	}
 }
