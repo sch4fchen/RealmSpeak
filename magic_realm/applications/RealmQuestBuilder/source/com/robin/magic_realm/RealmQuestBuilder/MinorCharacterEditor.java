@@ -113,7 +113,6 @@ public class MinorCharacterEditor extends GenericEditor {
 	}
 	
 	private void saveMinorCharacter() {
-		updateIcon(refreshIcon());
 		minorCharacter.setName(name.getText());
 		minorCharacter.setVirtual(virtual.isSelected());
 		minorCharacter.setDescription(description.getText());

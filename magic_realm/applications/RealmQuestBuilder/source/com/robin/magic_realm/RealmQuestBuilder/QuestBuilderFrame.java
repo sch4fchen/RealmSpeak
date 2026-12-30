@@ -2,11 +2,15 @@ package com.robin.magic_realm.RealmQuestBuilder;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.*;
 import java.util.logging.*;
 import java.util.logging.Formatter;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.event.*;
 import javax.swing.filechooser.FileFilter;
@@ -25,6 +29,8 @@ import com.robin.magic_realm.components.utility.RealmUtility;
 
 public class QuestBuilderFrame extends JFrame {
 	public static final String LAST_DIR = "last_dir";
+	
+	public static final String IMAGE_EXTENSION = ".png";
 
 	public static Font HeaderFont = new Font("Arial", Font.BOLD, 18);
 	public static Font LabelFont = new Font("Arial", Font.BOLD, 12);
@@ -352,8 +358,29 @@ public class QuestBuilderFrame extends JFrame {
 				return;
 		}
 		quest.autoRepair();
-		if (quest.getGameData().zipToFile(selectedFile)) {
-			setFile(selectedFile);
+		
+		String dir = FileUtilities.getFilePathString(selectedFile,false,false);
+		ArrayList<File> fileList = new ArrayList<>();
+		File xmlFile = new File(dir+"GameData.xml");
+		xmlFile.deleteOnExit();
+		quest.getGameData().saveToFile(xmlFile);
+		fileList.add(xmlFile);
+		
+		for (QuestMinorCharacter minorCharacter : quest.getMinorCharacters()) {
+				if (!minorCharacter.getGameObject().getThisAttribute(Constants.ICON_FOLDER).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER)
+					&& !minorCharacter.getGameObject().getThisAttribute(Constants.ICON_TYPE).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE)) {
+				RealmComponent rc = RealmComponent.getRealmComponent(minorCharacter.getGameObject());
+				File symbolFile = new File(dir+rc.getName()+IMAGE_EXTENSION);
+				exportImage(symbolFile,new ImageIcon(rc.getImage()));
+				symbolFile.deleteOnExit();
+				fileList.add(symbolFile);
+			}
+		}
+		
+		ZipUtilities.zip(selectedFile,fileList.toArray(new File[fileList.size()]));
+		setFile(selectedFile);
+		for (File del:fileList) {
+			del.delete();
 		}
 	}
 
@@ -380,6 +407,27 @@ public class QuestBuilderFrame extends JFrame {
 			}
 		}
 		return true;
+	}
+	
+	private static boolean exportImage(File file, ImageIcon imageIcon) {
+		return exportImage(file,imageIcon,"PNG");
+	}
+	private static boolean exportImage(File file, ImageIcon imageIcon,String format) {
+		try {	
+			// Why this is necessary, I have no idea, but it solves my problem with blank images being written
+			BufferedImage bi = new BufferedImage(imageIcon.getIconWidth(),imageIcon.getIconHeight(),BufferedImage.TYPE_4BYTE_ABGR);
+			bi.getGraphics().drawImage(imageIcon.getImage(),0,0,null);
+			
+			FileOutputStream fileoutputstream = new FileOutputStream(file);
+			ImageIO.write(bi,"PNG",fileoutputstream);
+			
+			fileoutputstream.close();
+			return true;
+		}
+		catch (IOException ex) {
+			ex.printStackTrace();
+			return false;
+		}
 	}
 
 	private void updateControls() {
