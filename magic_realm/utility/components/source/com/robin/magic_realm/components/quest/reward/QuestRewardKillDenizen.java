@@ -35,8 +35,8 @@ public class QuestRewardKillDenizen extends QuestReward {
 	public static final String KILL_IN_CHAR_TILE = "_k_i_ctile";
 	public static final String KILL_IN_LOCATION = "_k_i_loc";
 	public static final String LOCATION = "_loc";
-	public static final String ADD_MARK = "_loc";
-	public static final String REMOVE_MARK = "_loc";
+	public static final String ADD_MARK = "_add_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
 	
 	public QuestRewardKillDenizen(GameObject go) {
 		super(go);

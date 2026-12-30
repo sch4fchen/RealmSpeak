@@ -9,6 +9,7 @@ import com.robin.game.objects.GameObject;
 import com.robin.general.util.RandomNumber;
 import com.robin.magic_realm.components.TileComponent;
 import com.robin.magic_realm.components.attribute.TileLocation;
+import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestLocation;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
 
@@ -23,15 +24,20 @@ public class QuestRewardEnchantTile extends QuestReward {
 	public static final String RANDOM_TILE = "Random tile";
 	public static final String ALL_TILES = "All tiles";
 	
+	public static final String ADD_MARK = "_add_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
+	
 	public QuestRewardEnchantTile(GameObject go) {
 		super(go);
 	}
 
 	@Override
 	public void processReward(JFrame frame, CharacterWrapper character) {
+		String questId = getParentQuest().getGameObject().getStringId();
 		if (enchantCharactersTile()) {
 			TileComponent tile = character.getCurrentLocation().tile;
-			SetTileSide(tile);
+			setTileSide(tile);
+			setMark(tile,questId);
 		}
 		
 		QuestLocation loc = getQuestLocation();
@@ -49,22 +55,33 @@ public class QuestRewardEnchantTile extends QuestReward {
 		}
 		if (affectLocation().matches(ALL_TILES)) {
 			for (TileComponent tile : validTiles) {
-				SetTileSide(tile);
+				setTileSide(tile);
+				setMark(tile,questId);
 			}
 		}
 		else {
 			int random = RandomNumber.getRandom(validTiles.size());
 			TileComponent tile = validTiles.get(random);
-			SetTileSide(tile);
+			setTileSide(tile);
+			setMark(tile,questId);
 		}
 	}
 	
-	private void SetTileSide(TileComponent tile) {
+	private void setTileSide(TileComponent tile) {
 		if (unenchant()) {
 			tile.setLightSideUp();
 		}
 		else {
 			tile.setDarkSideUp();
+		}
+	}
+	
+	private void setMark(TileComponent tile, String questId) {
+		if (addMark()) {
+			Quest.GameObjectAddQuestMark(tile.getGameObject(),questId);
+		}
+		if (removeMark()) {
+			Quest.GameObjectRemoveQuestMark(tile.getGameObject(),questId);
 		}
 	}
 	
@@ -114,6 +131,12 @@ public class QuestRewardEnchantTile extends QuestReward {
 	}
 	private String affectLocation() {
 		return getString(AFFECT_LOCATION);
+	}
+	private boolean addMark() {
+		return getBoolean(ADD_MARK);
+	}
+	private boolean removeMark() {
+		return getBoolean(REMOVE_MARK);
 	}
 	
 	public void setQuestLocation(QuestLocation location) {

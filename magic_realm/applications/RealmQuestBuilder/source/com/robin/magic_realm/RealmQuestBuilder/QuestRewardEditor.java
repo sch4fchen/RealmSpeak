@@ -175,7 +175,7 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.CHARACTERS_TILE, "Affect characters tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.AFFECT_LOCATION, "Affect location", FieldType.StringSelector, new String[] {QuestRewardEnchantTile.NONE,QuestRewardEnchantTile.RANDOM_TILE,QuestRewardEnchantTile.ALL_TILES} ));
 				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
-				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.MARK, "Mark tile", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.ADD_MARK, "Mark tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.REMOVE_MARK, "Remove mark of tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.REQ_MARK, "Tiles require a mark", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardEnchantTile.REQ_NO_MARK, "Tiles require NO mark", FieldType.Boolean));

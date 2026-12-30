@@ -10,6 +10,7 @@ import com.robin.game.objects.GameObject;
 import com.robin.general.util.RandomNumber;
 import com.robin.magic_realm.components.ClearingDetail;
 import com.robin.magic_realm.components.attribute.TileLocation;
+import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestLocation;
 import com.robin.magic_realm.components.quest.QuestStep;
 import com.robin.magic_realm.components.table.RaiseDead;
@@ -30,6 +31,7 @@ public class QuestRewardSummonGeneratedMonster extends QuestReward {
 	public static final String CUSTOM_STATS = "__custom_stats";
 	public static final String FAME = "_fame";
 	public static final String NOTORIETY = "_not";
+	public static final String ADD_MARK = "_add_mark";
 		
 	public static enum MonsterType {
 		Basilisk,
@@ -138,6 +140,13 @@ public class QuestRewardSummonGeneratedMonster extends QuestReward {
 			for (GameObject monster:monsters) {
 				monster.setThisAttribute("notoriety",getNotoriety());
 				monster.setThisAttribute("fame",getFame());
+			}
+		}
+		
+		if (addMark()) {
+			String questId = getParentQuest().getGameObject().getStringId();
+			for (GameObject monster:monsters) {
+				Quest.GameObjectAddQuestMark(monster, questId);
 			}
 		}
 		
@@ -264,5 +273,8 @@ public class QuestRewardSummonGeneratedMonster extends QuestReward {
 	}
 	private int getNotoriety() {
 		return getInt(FAME);
+	}
+	private boolean addMark() {
+		return getBoolean(ADD_MARK);
 	}
 }
