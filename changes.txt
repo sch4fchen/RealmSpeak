@@ -1,9 +1,6 @@
 Quests: Custom image for minor characters
 Quests: Display custom image (with optional text)
 Scenarios (Tutorials): separate XML file with rules configuration (default, community, super realm, +customizing), setup, and custom settings: preselecting character, starting position, preselecting tiles, preselecting quests
-Milder Realm Options (see BGG)
-	Born under a star: when search finds nothing, dice are rolled again until you find something (as long as there is something to find)
-	Honor of denizens: Enemies do not overwhel a hero: Clearing holds only 1xT denizen, 2xH, 4xM, 8xL. Natives are limited only when they attack.
 
 Version 1.2.6.8
 NEW FEATURES:

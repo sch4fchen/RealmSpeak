@@ -361,7 +361,7 @@ public class QuestBuilderFrame extends JFrame {
 		
 		String dir = FileUtilities.getFilePathString(selectedFile,false,false);
 		ArrayList<File> fileList = new ArrayList<>();
-		File xmlFile = new File(dir+"GameData.xml");
+		File xmlFile = new File(dir+"GameData_CHEATER_.xml");
 		xmlFile.deleteOnExit();
 		quest.getGameData().saveToFile(xmlFile);
 		fileList.add(xmlFile);
@@ -370,7 +370,7 @@ public class QuestBuilderFrame extends JFrame {
 				if (!minorCharacter.getGameObject().getThisAttribute(Constants.ICON_FOLDER).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER)
 					&& !minorCharacter.getGameObject().getThisAttribute(Constants.ICON_TYPE).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE)) {
 				RealmComponent rc = RealmComponent.getRealmComponent(minorCharacter.getGameObject());
-				File symbolFile = new File(dir+rc.getName()+IMAGE_EXTENSION);
+				File symbolFile = new File(dir+QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS+rc.getName()+IMAGE_EXTENSION);
 				exportImage(symbolFile,new ImageIcon(rc.getImage()));
 				symbolFile.deleteOnExit();
 				fileList.add(symbolFile);

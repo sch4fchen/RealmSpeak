@@ -72,8 +72,7 @@ public class QuestConstants {
 	public static String [] wolfs = new String [] {"Wolf 1","Wolf 2"};
 	public static String [] transforms = new String [] {"Tremendous Dragon","Lion","Eagle","Bird","Squirrel","Frog"};
 	
-	public static String CUSTOM_ICON_BASE_PATH = "custom/";
-	public static String CUSTOM_ICON_PATH_MINOR_CHARACTERS = CUSTOM_ICON_BASE_PATH+"minorCharacters";
+	public static String CUSTOM_ICON_PATH_MINOR_CHARACTERS = "quest_minorCharacter_";
 	public static String DEFAULT_MINOR_CHARACTER_ICON_FOLDER = "traveler";
 	public static String DEFAULT_MINOR_CHARACTER_ICON_TYPE = "t1";
 }
