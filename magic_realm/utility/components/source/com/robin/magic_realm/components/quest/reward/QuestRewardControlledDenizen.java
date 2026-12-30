@@ -32,7 +32,9 @@ public class QuestRewardControlledDenizen extends QuestReward {
 	public static final String LOCATION_ONLY = "_loc_only";
 	public static final String LOCATION = "_loc";
 	public static final String MARK = "_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
 	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 
 	public QuestRewardControlledDenizen(GameObject go) {
 		super(go);
@@ -54,6 +56,9 @@ public class QuestRewardControlledDenizen extends QuestReward {
 			}
 			if (mark()) {
 				Quest.GameObjectAddQuestMark(companion, getParentQuest().getGameObject().getStringId());
+			}
+			if (removeMark()) {
+				Quest.GameObjectRemoveQuestMark(companion, getParentQuest().getGameObject().getStringId());
 			}
 			if (!character.getCurrentLocation().clearing.isEdge()) {
 				character.getCurrentLocation().clearing.add(companion, null);
@@ -86,6 +91,7 @@ public class QuestRewardControlledDenizen extends QuestReward {
 			String questId = getParentQuest().getGameObject().getStringId();
 			for (GameObject companion : character.getGameData().getGameObjects()) {
 				if (requiresMark() && !Quest.GameObjectHasQuestMark(companion, questId)) continue;
+				if (requiresNoMark() && Quest.GameObjectHasQuestMark(companion, questId)) continue;
 				RealmComponent rc = RealmComponent.getRealmComponent(companion);
 				if (rc == null || rc.getOwnerId() == null) continue;
 				if (!rc.getOwnerId().equals(charId)) continue;
@@ -156,9 +162,15 @@ public class QuestRewardControlledDenizen extends QuestReward {
 	private boolean mark() {
 		return getBoolean(MARK);
 	}
+	private boolean removeMark() {
+		return getBoolean(REMOVE_MARK);
+	}
 	
 	private boolean requiresMark() {
 		return getBoolean(REQ_MARK);
+	}
+	private boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
 	}
 	
 	public boolean usesLocationTag(String tag) {

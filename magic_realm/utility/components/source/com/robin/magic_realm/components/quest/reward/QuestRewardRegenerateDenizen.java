@@ -43,6 +43,8 @@ public class QuestRewardRegenerateDenizen extends QuestReward {
 	public static final String MONSTERS_ONLY = "_monsters_only";
 	public static final String GUARDIANS_ONLY = "_guardians_only";
 	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
+	public static final String ADD_MARKS = "_add_marks";
 	public static final String REMOVE_MARKS = "_remove_marks";
 	
 	public QuestRewardRegenerateDenizen(GameObject go) {
@@ -63,6 +65,9 @@ public class QuestRewardRegenerateDenizen extends QuestReward {
 				if (monstersOnly() && !denizenRc.isMonster()) continue;
 				if (guardiansOnly() && !RealmUtility.denizenIsGuardian(denizenRc,character.getGameData())) continue;
 				if (requiresMark() && !Quest.GameObjectHasQuestMark(denizen, questId)) {
+					continue;
+				}
+				if (requiresNoMark() && Quest.GameObjectHasQuestMark(denizen, questId)) {
 					continue;
 				}
 				if (denizenRc.getOwner()!=null && !regenerateHirelings()) continue;
@@ -164,6 +169,9 @@ public class QuestRewardRegenerateDenizen extends QuestReward {
 				}
 				
 				SetupCardUtility.resetDenizen(denizen);
+				if (addMarks() ) {
+					Quest.GameObjectAddQuestMark(denizen, questId);
+				}
 				if (removeMarks() ) {
 					Quest.GameObjectRemoveQuestMark(denizen, questId);
 				}
@@ -258,6 +266,12 @@ public class QuestRewardRegenerateDenizen extends QuestReward {
 	}
 	public boolean requiresMark() {
 		return getBoolean(REQ_MARK);
+	}
+	public boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
+	}
+	public boolean addMarks() {
+		return getBoolean(ADD_MARKS);
 	}
 	public boolean removeMarks() {
 		return getBoolean(REMOVE_MARKS);
