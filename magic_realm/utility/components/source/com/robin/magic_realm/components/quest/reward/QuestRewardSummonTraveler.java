@@ -11,7 +11,6 @@ import com.robin.general.util.RandomNumber;
 import com.robin.magic_realm.components.ClearingDetail;
 import com.robin.magic_realm.components.attribute.TileLocation;
 import com.robin.magic_realm.components.quest.Quest;
-import com.robin.magic_realm.components.quest.QuestConstants;
 import com.robin.magic_realm.components.quest.QuestLocation;
 import com.robin.magic_realm.components.quest.QuestStep;
 import com.robin.magic_realm.components.utility.Constants;
@@ -26,6 +25,7 @@ public class QuestRewardSummonTraveler extends QuestReward {
 	public static final String SUMMON_TO_LOCATION = "_summon_loc";
 	public static final String LOCATION = "_loc";
 	public static final String MARK = "_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
 	
 	public QuestRewardSummonTraveler(GameObject go) {
 		super(go);
@@ -65,9 +65,13 @@ public class QuestRewardSummonTraveler extends QuestReward {
 			travelersToSummone.add(template);
 		}
 
+		String questId = getParentQuest().getGameObject().getStringId();
 		for (GameObject traveler : travelersToSummone) {
 			if (markTravelers()) {
-				Quest.GameObjectAddQuestMark(traveler, getParentQuest().getGameObject().getStringId());
+				Quest.GameObjectAddQuestMark(traveler, questId);
+			}
+			if (removeMarkOfTravelers()) {
+				Quest.GameObjectRemoveQuestMark(traveler, questId);
 			}
 			if (locationOnly()) {
 				QuestLocation loc = getQuestLocation();
@@ -136,6 +140,9 @@ public class QuestRewardSummonTraveler extends QuestReward {
 	
 	private boolean markTravelers() {
 		return getBoolean(MARK);
+	}
+	private boolean removeMarkOfTravelers() {
+		return getBoolean(REMOVE_MARK);
 	}
 	
 	public boolean usesLocationTag(String tag) {

@@ -9,7 +9,6 @@ import javax.swing.JOptionPane;
 import com.robin.general.swing.ButtonOptionDialog;
 import com.robin.general.swing.DieRoller;
 import com.robin.general.swing.IconFactory;
-import com.robin.general.util.OrderedHashtable;
 import com.robin.general.util.RandomNumber;
 import com.robin.magic_realm.components.ClearingDetail;
 import com.robin.magic_realm.components.PathDetail;
@@ -136,7 +135,6 @@ public class OffroadTravel extends Search {
 	}
 	
 	private ArrayList<String> getClearingsOfSameSide() {
-		int side = 0;
 		int currentClearingNum = current.clearing.getNum();
 		String sideString = current.tile.getStatSide();
 		boolean sideExists = false;

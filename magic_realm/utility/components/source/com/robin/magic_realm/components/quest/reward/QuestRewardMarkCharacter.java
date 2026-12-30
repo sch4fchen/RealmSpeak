@@ -6,7 +6,6 @@ import java.util.regex.Pattern;
 import javax.swing.JFrame;
 
 import com.robin.game.objects.GameObject;
-import com.robin.game.objects.GamePool;
 import com.robin.general.util.RandomNumber;
 import com.robin.magic_realm.components.ClearingDetail;
 import com.robin.magic_realm.components.RealmComponent;
@@ -14,7 +13,6 @@ import com.robin.magic_realm.components.attribute.TileLocation;
 import com.robin.magic_realm.components.quest.GenderType;
 import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestConstants;
-import com.robin.magic_realm.components.quest.requirement.QuestRequirement;
 import com.robin.magic_realm.components.swing.RealmComponentOptionChooser;
 import com.robin.magic_realm.components.utility.RealmUtility;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;

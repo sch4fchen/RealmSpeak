@@ -11,10 +11,8 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import com.robin.game.objects.GameObject;
-import com.robin.general.swing.ButtonOptionDialog;
 import com.robin.general.swing.LegendLabel;
 import com.robin.magic_realm.components.*;
-import com.robin.magic_realm.components.attribute.ColorMagic;
 import com.robin.magic_realm.components.attribute.TileLocation;
 import com.robin.magic_realm.components.quest.CharacterActionType;
 import com.robin.magic_realm.components.quest.requirement.QuestRequirementParams;

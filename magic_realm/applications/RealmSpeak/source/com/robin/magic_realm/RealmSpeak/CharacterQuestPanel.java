@@ -3,7 +3,6 @@ package com.robin.magic_realm.RealmSpeak;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
 
 import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;

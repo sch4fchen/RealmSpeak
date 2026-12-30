@@ -14,7 +14,6 @@ import com.robin.magic_realm.components.ClearingDetail;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.attribute.TileLocation;
 import com.robin.magic_realm.components.quest.Quest;
-import com.robin.magic_realm.components.quest.QuestConstants;
 import com.robin.magic_realm.components.quest.QuestLocation;
 import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.utility.SetupCardUtility;
@@ -29,6 +28,9 @@ public class QuestRewardSummonFromAppearanceToChit extends QuestReward {
 	public static final String SUMMON_TO = "_summon_to";
 	public static final String LOCATION = "_loc";
 	public static final String MARK = "_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
+	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 	
 	public enum SummonTo {
 		Anywhere,

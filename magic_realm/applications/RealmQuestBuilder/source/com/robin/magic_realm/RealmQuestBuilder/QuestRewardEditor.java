@@ -561,8 +561,8 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.SUMMON_TO_LOCATION, "Summon to location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.RANDOM_LOCATION, "Random clearing of location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
-				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.REQUIRE_MARK, "Summon only marked denizens", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.REQUIRE_NO_MARK, "Summon only NOT marked denizens", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.REQ_MARK, "Summon only marked monsters", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.REQ_NO_MARK, "Summon only NOT marked monsters", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.MARK, "Mark denizens", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonMonster.REMOVE_MARK, "Remove mark of denizens", FieldType.Boolean));
 				break;
@@ -574,8 +574,8 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.MAX_DENIZEN_HOLDERS, "Max.# of monster boxes", FieldType.Number));
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.SUMMON_TO, "Chit location", FieldType.StringSelector, QuestRewardSummonFromAppearanceToChit.SummonTo.values()));
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.LOCATION, "Quest Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
-				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.REQUIRE_MARK, "Summon only marked denizens", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.REQUIRE_NO_MARK, "Summon only NOT marked denizens", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.REQ_MARK, "Summon only marked denizens", FieldType.Boolean));
+				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.REQ_NO_MARK, "Summon only NOT marked denizens", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.MARK, "Mark denizens", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonFromAppearanceToChit.REMOVE_MARK, "Remove mark of denizens", FieldType.Boolean));
 				break;
@@ -588,8 +588,6 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.RANDOM_CLEARING, "Random clearing of characters tile", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.SUMMON_TO_LOCATION, "Summon to location", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.LOCATION, "Location", FieldType.GameObjectWrapperSelector, quest.getLocations().toArray()));
-				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.REQUIRE_MARK, "Summon only marked travelers", FieldType.Boolean));
-				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.REQUIRE_NO_MARK, "Summon only NOT marked travelers", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.MARK, "Mark travelers", FieldType.Boolean));
 				list.add(new QuestPropertyBlock(QuestRewardSummonTraveler.REMOVE_MARK, "Remove mark of travelers", FieldType.Boolean));
 				break;

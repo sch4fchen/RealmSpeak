@@ -1,13 +1,8 @@
 package com.robin.magic_realm.components.quest.reward;
 
-import java.util.ArrayList;
-import java.util.Hashtable;
-
 import javax.swing.JFrame;
 import com.robin.game.objects.GameObject;
 import com.robin.magic_realm.components.RealmComponent;
-import com.robin.magic_realm.components.quest.Quest;
-import com.robin.magic_realm.components.quest.QuestConstants;
 import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
 

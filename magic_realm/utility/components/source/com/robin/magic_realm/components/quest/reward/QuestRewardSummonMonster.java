@@ -30,6 +30,9 @@ public class QuestRewardSummonMonster extends QuestReward {
 	public static final String RANDOM_LOCATION = "_rnd_loc";
 	public static final String LOCATION = "_loc";
 	public static final String MARK = "_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
+	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 	
 	public static enum SummonType {
 		NewMonster,
