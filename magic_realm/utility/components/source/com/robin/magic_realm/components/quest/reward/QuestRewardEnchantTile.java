@@ -26,6 +26,8 @@ public class QuestRewardEnchantTile extends QuestReward {
 	
 	public static final String ADD_MARK = "_add_mark";
 	public static final String REMOVE_MARK = "_remove_mark";
+	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 	
 	public QuestRewardEnchantTile(GameObject go) {
 		super(go);
@@ -36,8 +38,17 @@ public class QuestRewardEnchantTile extends QuestReward {
 		String questId = getParentQuest().getGameObject().getStringId();
 		if (enchantCharactersTile()) {
 			TileComponent tile = character.getCurrentLocation().tile;
-			setTileSide(tile);
-			setMark(tile,questId);
+			boolean validTarget = true;
+			if (requiresMark() && !Quest.GameObjectHasQuestMark(tile.getGameObject(), questId)) {
+				validTarget = false;
+			}
+			if (requiresNoMark() && Quest.GameObjectHasQuestMark(tile.getGameObject(), questId)) {
+				validTarget = false;
+			}
+			if (validTarget) {
+				setTileSide(tile);
+				setMark(tile,questId);
+			}
 		}
 		
 		QuestLocation loc = getQuestLocation();
@@ -50,6 +61,8 @@ public class QuestRewardEnchantTile extends QuestReward {
 		validLocations = loc.fetchAllLocations(frame, character, getGameData());
 		for (TileLocation location : validLocations) {
 			if (!validTiles.contains(location.tile)) {
+				if (requiresMark() && !Quest.GameObjectHasQuestMark(location.tile.getGameObject(), questId)) continue;
+				if (requiresNoMark() && Quest.GameObjectHasQuestMark(location.tile.getGameObject(), questId)) continue;
 				validTiles.add(location.tile);
 			}
 		}
@@ -131,6 +144,12 @@ public class QuestRewardEnchantTile extends QuestReward {
 	}
 	private String affectLocation() {
 		return getString(AFFECT_LOCATION);
+	}
+	private boolean requiresMark() {
+		return getBoolean(REQ_MARK);
+	}
+	private boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
 	}
 	private boolean addMark() {
 		return getBoolean(ADD_MARK);

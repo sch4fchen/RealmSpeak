@@ -98,10 +98,10 @@ public class QuestRewardCompanion extends QuestReward {
 						companion.setName(renameCompanionTo());
 					}
 					if (mark()) {
-						Quest.GameObjectAddQuestMark(companion, getParentQuest().getGameObject().getStringId());
+						Quest.GameObjectAddQuestMark(companion, questId);
 					}
 					if (removeMark()) {
-						Quest.GameObjectRemoveQuestMark(companion, getParentQuest().getGameObject().getStringId());
+						Quest.GameObjectRemoveQuestMark(companion, questId);
 					}
 					return;
 				}

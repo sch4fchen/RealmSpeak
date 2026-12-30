@@ -9,6 +9,7 @@ Milder Realm Options (see BGG)
 Version 1.2.6.8
 NEW FEATURES:
 # In-App Updater
+# Alternative drawing for move path
 QUEST UPDATE:
 # Custom images for Minor Characters
 # QuestRewardMarkTile

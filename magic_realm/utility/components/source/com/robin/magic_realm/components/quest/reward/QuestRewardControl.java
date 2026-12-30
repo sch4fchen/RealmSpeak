@@ -12,6 +12,7 @@ import com.robin.magic_realm.components.ChitComponent;
 import com.robin.magic_realm.components.ClearingDetail;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.attribute.TileLocation;
+import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestLocation;
 import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
@@ -23,6 +24,10 @@ public class QuestRewardControl extends QuestReward {
 	public static final String AMOUNT = "_amount";
 	public static final String LOCATION_ONLY = "_location_only";
 	public static final String LOCATION = "_location";
+	public static final String MARK = "_mark";
+	public static final String REMOVE_MARK = "_remove_mark";
+	public static final String REQ_MARK = "_req_mark";
+	public static final String REQ_NO_MARK = "_req_no_mark";
 	
 	public QuestRewardControl(GameObject go) {
 		super(go);
@@ -62,14 +67,23 @@ public class QuestRewardControl extends QuestReward {
 		if (numberOfDenizens()!=0) {
 			Collections.shuffle(targets);
 		}
+		String questId = getParentQuest().getGameObject().getStringId();
 		for (RealmComponent target : targets) {
 			if (!pattern.matcher(target.toString()).find()) continue;
+			if (requiresMark() && !Quest.GameObjectHasQuestMark(target.getGameObject(), questId)) continue;
+			if (requiresNoMark() && Quest.GameObjectHasQuestMark(target.getGameObject(), questId)) continue;
 			
 			if (target.isMonster() || target.isNative()) {
 				ChitComponent chit = (ChitComponent)target;
 				if (chit.isDarkSideUp()) { // Always flip to light side on control!
 					chit.setLightSideUp();
 				}
+			}
+			if (mark()) {
+				Quest.GameObjectAddQuestMark(target.getGameObject(), questId);
+			}
+			if (removeMark()) {
+				Quest.GameObjectRemoveQuestMark(target.getGameObject(), questId);
 			}
 			character.addHireling(target.getGameObject(),Constants.TEN_YEARS);
 			affectedDenizens++;
@@ -103,6 +117,20 @@ public class QuestRewardControl extends QuestReward {
 	}
 	private boolean location() {
 		return getBoolean(LOCATION_ONLY);
+	}
+	
+	private boolean mark() {
+		return getBoolean(MARK);
+	}
+	private boolean removeMark() {
+		return getBoolean(REMOVE_MARK);
+	}
+	
+	private boolean requiresMark() {
+		return getBoolean(REQ_MARK);
+	}
+	private boolean requiresNoMark() {
+		return getBoolean(REQ_NO_MARK);
 	}
 
 	public boolean usesLocationTag(String tag) {
