@@ -303,11 +303,16 @@ public class QuestBuilderFrame extends JFrame {
 			if (file != null) {
 				GameData data = new GameData();
 				data.ignoreRandomSeed = true;
-				if (data.zipFromFile(file)) {
+				if (data.zipGameDataFromFile(file)) {
 					quest = new Quest(data.getGameObjects().iterator().next());
 					quest.autoRepair(); // Just in case
 					readQuest();
 					setFile(file);
+					try {
+						QuestLoader.unzipAndSaveImagesToCache(file);
+					} catch (Exception e) {
+						e.printStackTrace();
+					}
 				}
 			}
 		}
@@ -370,7 +375,7 @@ public class QuestBuilderFrame extends JFrame {
 				if (!minorCharacter.getGameObject().getThisAttribute(Constants.ICON_FOLDER).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER)
 					&& !minorCharacter.getGameObject().getThisAttribute(Constants.ICON_TYPE).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE)) {
 				RealmComponent rc = RealmComponent.getRealmComponent(minorCharacter.getGameObject());
-				File symbolFile = new File(dir+quest.getName()+QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS+rc.getName()+IMAGE_EXTENSION);
+				File symbolFile = new File(dir+quest.getName().replace(" ","_")+QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS+rc.getName().replace(" ","_")+IMAGE_EXTENSION);
 				exportImage(symbolFile,new ImageIcon(rc.getImage()));
 				symbolFile.deleteOnExit();
 				fileList.add(symbolFile);

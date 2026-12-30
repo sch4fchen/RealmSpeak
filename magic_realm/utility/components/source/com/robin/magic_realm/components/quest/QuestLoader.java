@@ -1,9 +1,17 @@
 package com.robin.magic_realm.components.quest;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 
+import javax.swing.ImageIcon;
+
 import com.robin.game.objects.*;
+import com.robin.general.io.FileUtilities;
+import com.robin.general.io.ZipUtilities;
+import com.robin.general.swing.IconFactory;
+import com.robin.general.swing.ImageCache;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
 import com.robin.magic_realm.components.wrapper.HostPrefWrapper;
@@ -81,9 +89,41 @@ public class QuestLoader {
 			Quest quest = new Quest(data.getGameObjects().iterator().next());
 			if (quest.isValid()) {
 				quest.filepath = filePath; // This is just here so that the builder can save a quest it just loaded for viewDeck() - not guaranteed!
+				try {
+					unzipAndSaveImagesToCache(file);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
 				return quest;
 			}
 		}
 		return null;
+	}
+	
+	public static void unzipAndSaveImagesToCache(File file) throws Exception {
+		File tempDir;
+		try {
+			tempDir = Files.createTempDirectory("rsqst_").toFile();
+		} catch (IOException ex) {
+			throw new Exception("Unable to create temp dir for "+file.getAbsolutePath()+": "+ex);
+		}
+		File[] files = ZipUtilities.unzip(file, tempDir);
+		if (files==null) {
+			throw new Exception("Unable to open "+file.getAbsolutePath()+":  "+ZipUtilities.lastError);
+		}
+		// Make sure all the files will be deleted no matter what happens
+		for (int i=0;i<files.length;i++) {
+			files[i].deleteOnExit();
+		}
+		tempDir.deleteOnExit();
+		
+		for (File imageFile : files) {
+			String filename = FileUtilities.getFilename(imageFile,true);
+			if (filename.indexOf(QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS)>0) {
+				ImageIcon icon = IconFactory.findIcon(imageFile.getAbsolutePath());
+				ImageCache._placeImage(filename,icon); // Trick the cache to use this icon
+				imageFile.delete();
+			}
+		}
 	}
 }

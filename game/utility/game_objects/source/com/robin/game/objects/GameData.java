@@ -413,6 +413,25 @@ public class GameData extends ModifyableObject implements Serializable {
 		}
 		return false;
 	}
+	public boolean zipGameDataFromFile(File zipFile) {
+		File[] files = ZipUtilities.unzip(zipFile);
+		String path = FileUtilities.getFilePathString(zipFile,false,false);
+		File tempFile = new File(path+ZIP_INTERNAL_FILENAME);
+		ArrayList<File> filesToDelete = new ArrayList<>();
+		for (File file : files) {
+			if (!file.getName().matches(tempFile.getName())) {
+				filesToDelete.add(file);
+			}
+		}
+		for (File file : filesToDelete) {
+			file.delete();
+		}
+		if (loadFromFile(tempFile)) {
+			tempFile.delete();
+			return true;
+		}
+		return false;
+	}
 	/**
 	 * This allows you to load from a file compressed in a jar archive
 	 */
