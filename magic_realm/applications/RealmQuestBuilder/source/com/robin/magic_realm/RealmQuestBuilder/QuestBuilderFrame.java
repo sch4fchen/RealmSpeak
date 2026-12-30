@@ -375,7 +375,8 @@ public class QuestBuilderFrame extends JFrame {
 				if (!minorCharacter.getGameObject().getThisAttribute(Constants.ICON_FOLDER).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER)
 					&& !minorCharacter.getGameObject().getThisAttribute(Constants.ICON_TYPE).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE)) {
 				RealmComponent rc = RealmComponent.getRealmComponent(minorCharacter.getGameObject());
-				File symbolFile = new File(dir+quest.getName().replace(" ","_")+QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS+rc.getName().replace(" ","_")+IMAGE_EXTENSION);
+				String name = quest.getName().replace(" ","_")+QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS+rc.getName().replace(" ","_")+IMAGE_EXTENSION;
+				File symbolFile = new File(name);
 				exportImage(symbolFile,new ImageIcon(rc.getImage()));
 				symbolFile.deleteOnExit();
 				fileList.add(symbolFile);
