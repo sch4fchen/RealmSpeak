@@ -128,6 +128,7 @@ public class Constants {
 	public static final String ICON_Y_OFFSET = "icon_y_offset";
 	public static final String ICON_TYPE_RIDER = "icon_type_rider";
 	public static final String ICON_FOLDER = "icon_folder";
+	public static final String ICON_HIDE_LABEL = "icon_hide_label";
 	public static final String SUMMONED_TODAY = "stdy_";// a flag to indicate a chit has summoned for today
 	public static final String ALWAYS_VISIBLE = "alwaysVisible";
 	public static final String USED_SPELL = "usedSpell";

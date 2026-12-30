@@ -39,6 +39,7 @@ public class MinorCharacterEditor extends GenericEditor {
 	private JLabel iconLabel;
 	private JButton loadIconButton;
 	private JButton clearIconButton;
+	private JCheckBox hideLabelButton;
 	
 	private ArrayList<String> abilityBlockNames;
 	private String iconFolder;
@@ -162,12 +163,12 @@ public class MinorCharacterEditor extends GenericEditor {
 		line.add(Box.createHorizontalStrut(20));
 		
 		JPanel chitDisplay = new JPanel(new BorderLayout());
-		ComponentTools.lockComponentSize(chitDisplay,90,130);
+		ComponentTools.lockComponentSize(chitDisplay,90,150);
 		iconLabel = new JLabel();
 		ComponentTools.lockComponentSize(iconLabel,90,80);
 		iconLabel.setBorder(BorderFactory.createEtchedBorder());
 		chitDisplay.add(iconLabel,BorderLayout.NORTH);
-		JPanel buttons = new JPanel(new GridLayout(2,1));
+		JPanel buttons = new JPanel(new GridLayout(3,1));
 		loadIconButton = new JButton("Load Icon");
 		loadIconButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent ev) {
@@ -187,6 +188,18 @@ public class MinorCharacterEditor extends GenericEditor {
 			}
 		});
 		buttons.add(clearIconButton,BorderLayout.SOUTH);
+		hideLabelButton = new JCheckBox("Hide Label");
+		hideLabelButton.addItemListener(new ItemListener() {
+			public void itemStateChanged(ItemEvent ev) {
+				if (hideLabelButton.isSelected()) {
+					minorCharacter.getGameObject().setThisAttribute(Constants.ICON_HIDE_LABEL);
+				} else {
+					minorCharacter.getGameObject().removeThisAttribute(Constants.ICON_HIDE_LABEL);
+				}
+				refreshIcon();
+			}
+		});
+		buttons.add(hideLabelButton,BorderLayout.SOUTH);
 		chitDisplay.add(buttons,BorderLayout.SOUTH);
 		
 		line.add(chitDisplay,BorderLayout.EAST);
