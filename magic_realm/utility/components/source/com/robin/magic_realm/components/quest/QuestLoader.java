@@ -123,8 +123,14 @@ public class QuestLoader {
 				ImageIcon icon = IconFactory.findIcon(imageFile.getAbsolutePath());
 				String iconFolder = QuestConstants.CUSTOM_ASSETS_PATH;
 				String iconName = filename;
+			    int dotIndex = filename.lastIndexOf('.');
+			    if (dotIndex > 0) {
+			    	iconName = filename.substring(0, dotIndex);
+			    }
 				String iconPath = iconFolder+"/"+iconName;
-				ImageCache._placeImage(iconPath,icon); // Trick the cache to use this icon
+				if (!ImageCache.iconExists(iconPath)) {
+					ImageCache._placeImage(iconPath,icon);
+				}
 				imageFile.delete();
 			}
 		}
