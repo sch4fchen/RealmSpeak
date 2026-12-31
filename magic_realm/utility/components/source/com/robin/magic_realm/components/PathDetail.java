@@ -14,6 +14,8 @@ public class PathDetail implements Comparable {
 	protected ClearingDetail c1;
 	protected ClearingDetail c2;
 	protected Point arc;
+	protected Point arc2; // optional second control (near c2), making a cubic that can be S shaped
+	protected Double mid; // optional icon position, as a fraction of the way from c1 to c2
 	protected String type;
 	
 	protected String tileSideName;
@@ -156,29 +158,32 @@ public class PathDetail implements Comparable {
 	public void setType(String type) {
 		this.type = type;
 	}
+	/** The route in unrotated tile coordinates, from "from" to "to". */
+	public PathCurve getCurve() {
+		PathCurve curve = PathCurve.segment(c1.getPosition(),arc,arc2,c2.getPosition());
+		// An edge path is only one tile's piece of a route, so it can't place the icon
+		return mid==null || connectsToAnEdge() ? curve : curve.withIconAt(mid);
+	}
 	public Shape getShape() {
-		Point p1 = c1.getPosition();
-		Point p2 = c2.getPosition();
-		if (arc!=null) {
-			return new QuadCurve2D.Float(
-					p1.x,
-					p1.y,
-					arc.x,
-					arc.y,
-					p2.x,
-					p2.y);
-		}
-		return new Line2D.Float(
-				p1.x,
-				p1.y,
-				p2.x,
-				p2.y);
+		return getCurve().toShape();
 	}
 	public void setArcPoint(Point p) {
 		this.arc = p;
 	}
 	public Point getArcPoint() {
 		return arc;
+	}
+	public void setArc2Point(Point p) {
+		this.arc2 = p;
+	}
+	public void setMid(Double fraction) {
+		this.mid = fraction;
+	}
+	public Double getMid() {
+		return mid;
+	}
+	public Point getArc2Point() {
+		return arc2;
 	}
 	public boolean requiresDiscovery() {
 		return isSecret() || isHidden();

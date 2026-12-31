@@ -2,9 +2,9 @@ package com.robin.magic_realm.components.swing;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
 import java.awt.geom.Path2D;
-import java.awt.geom.QuadCurve2D;
 import java.awt.image.BufferedImage;
 import java.util.*;
 
@@ -509,7 +509,12 @@ public class CenteredMapView extends JComponent {
 					clearingPos = clearing.getAbsolutePosition();
 					if (tl.isBetweenClearings()) {
 						ClearingDetail otherClearing = tl.getOther().clearing.correctSide();
-						clearingPos = GraphicsUtil.midPoint(clearingPos,otherClearing.getAbsolutePosition());
+						PathCurve curve = TileComponent.getClearingPath(clearing, otherClearing);
+						if (curve != null) {
+							clearingPos = curve.getIconPoint();
+						} else {
+							clearingPos = GraphicsUtil.midPoint(clearingPos, otherClearing.getAbsolutePosition());
+						}
 					}
 				}
 				else if (tl.isBetweenTiles()) {
@@ -1973,6 +1978,15 @@ public class CenteredMapView extends JComponent {
 		}
 		return tileChooser("Select a tile to remove", tileList,hash);
 	}
+	/** Draws a curve given in absolute map coordinates, using the current stroke. */
+	private static void drawCurve(Graphics2D g, PathCurve curve, double scale, int sx, int sy) {
+		AffineTransform toScreen = AffineTransform.getTranslateInstance(sx, sy);
+		toScreen.scale(scale, scale);
+		g.draw(toScreen.createTransformedShape(curve.toShape()));
+	}
+
+	// -------------------------------------------------------------------------
+
 	/** Draws the full planned move path by iterating consecutive location pairs and delegating each leg to drawMoveLeg. */
 	private void drawMovePath(Graphics2D g, ArrayList<TileLocation> plot, double scale, int sx, int sy) {
 		g.setStroke(PLOT_PATH_STROKE);
@@ -2024,7 +2038,7 @@ public class CenteredMapView extends JComponent {
 
 	/** Draws one leg of the planned move path between two TileLocations, choosing the marker style based on move type */
 	private void drawMoveLeg(Graphics2D g, TileLocation from, TileLocation to, double scale, int sx, int sy) {
-		if (from.hasClearing() && to.hasClearing()
+		if (!from.isBetweenClearings() && from.hasClearing() && to.hasClearing()
 				&& clearingHasGate(from.clearing.correctSide())
 				&& clearingHasGate(to.clearing.correctSide())) {
 			Point p1 = findLocationPoint(from);
@@ -2034,6 +2048,19 @@ public class CenteredMapView extends JComponent {
 				p2 = toScreenPoint(p2, scale, sx, sy);
 				if (!p1.equals(p2)) drawGateSymbols(g, p1, p2);
 			}
+			return;
+		}
+		if (from.isBetweenClearings() && from.hasClearing() && from.getOther() != null && from.getOther().hasClearing() && to.hasClearing()) {
+			ClearingDetail fc     = from.clearing.correctSide();
+			ClearingDetail fOther = from.getOther().clearing.correctSide();
+			PathCurve curve = TileComponent.getClearingPath(fc, fOther);
+			if (curve == null) {
+				return;
+			}
+			// Draw from the icon to whichever end 'to' is
+			boolean backToStart = TileComponent.clearingKey(to.clearing.correctSide()).equals(TileComponent.clearingKey(fc));
+			g.setStroke(PLOT_PATH_STROKE);
+			drawCurve(g, backToStart ? curve.toIcon().reversed() : curve.fromIcon(), scale, sx, sy);
 			return;
 		}
 		if (!from.hasClearing() || !to.hasClearing() || from.isBetweenClearings() || from.isBetweenTiles()) {
@@ -2063,84 +2090,14 @@ public class CenteredMapView extends JComponent {
 		Point absTo   = tc.getAbsolutePosition();
 		if (absFrom == null || absTo == null) return;
 
-		if (from.tile == to.tile) {
-			PathDetail path = fc.getConnectingPath(tc);
-			if (path != null && path.getArcPoint() != null) {
-				Point arcAbs = tileAbsolutePoint(path.getArcPoint(), from.tile);
-				if (arcAbs != null) {
-					Point p1   = toScreenPoint(absFrom, scale, sx, sy);
-					Point ctrl = toScreenPoint(arcAbs,  scale, sx, sy);
-					Point p2   = toScreenPoint(absTo,   scale, sx, sy);
-					g.draw(new QuadCurve2D.Float(p1.x, p1.y, ctrl.x, ctrl.y, p2.x, p2.y));
-					return;
-				}
-			}
-		} else {
-			PathDetail pathOut = findEdgePath(fc, to.tile);
-			PathDetail pathIn  = findEdgePath(tc, from.tile);
-			if (pathOut != null && pathIn != null) {
-				ClearingDetail edgeOut = pathOut.getEdgeAsClearing();
-				ClearingDetail edgeIn  = pathIn.getEdgeAsClearing();
-				if (edgeOut != null && edgeIn != null) {
-					Point edgeOutAbs = tileAbsolutePosition(edgeOut, from.tile);
-					Point edgeInAbs  = tileAbsolutePosition(edgeIn,  to.tile);
-					if (edgeOutAbs != null && edgeInAbs != null) {
-						Point fromP    = toScreenPoint(absFrom,     scale, sx, sy);
-						Point edgeOutP = toScreenPoint(edgeOutAbs,  scale, sx, sy);
-						Point edgeInP  = toScreenPoint(edgeInAbs,   scale, sx, sy);
-						Point toP      = toScreenPoint(absTo,       scale, sx, sy);
-						// Single path so the dot pattern is continuous across the tile boundary
-						Path2D.Float legPath = new Path2D.Float();
-						legPath.moveTo(fromP.x, fromP.y);
-						if (pathOut.getArcPoint() != null) {
-							Point ctrl = toScreenPoint(tileAbsolutePoint(pathOut.getArcPoint(), from.tile), scale, sx, sy);
-							if (ctrl != null) legPath.quadTo(ctrl.x, ctrl.y, edgeOutP.x, edgeOutP.y);
-							else legPath.lineTo(edgeOutP.x, edgeOutP.y);
-						} else {
-							legPath.lineTo(edgeOutP.x, edgeOutP.y);
-						}
-						if (!edgeOutP.equals(edgeInP)) legPath.lineTo(edgeInP.x, edgeInP.y);
-						if (pathIn.getArcPoint() != null) {
-							Point ctrl = toScreenPoint(tileAbsolutePoint(pathIn.getArcPoint(), to.tile), scale, sx, sy);
-							if (ctrl != null) legPath.quadTo(ctrl.x, ctrl.y, toP.x, toP.y);
-							else legPath.lineTo(toP.x, toP.y);
-						} else {
-							legPath.lineTo(toP.x, toP.y);
-						}
-						g.draw(legPath);
-						return;
-					}
-				}
-			}
+		PathCurve curve = TileComponent.getClearingPath(fc, tc);
+		if (curve != null) {
+			drawCurve(g, curve, scale, sx, sy);
+			return;
 		}
 		Point p1 = toScreenPoint(absFrom, scale, sx, sy);
 		Point p2 = toScreenPoint(absTo,   scale, sx, sy);
 		if (!p1.equals(p2)) g.drawLine(p1.x, p1.y, p2.x, p2.y);
-	}
-
-	private static PathDetail findEdgePath(ClearingDetail clearing, TileComponent targetTile) {
-		ArrayList<PathDetail> paths = clearing.getConnectedPaths();
-		if (paths == null) return null;
-		for (PathDetail path : paths) {
-			if (path.connectsToAnEdge()) {
-				ClearingDetail next = path.findConnection(clearing);
-				if (next != null && next.getParent() == targetTile) return path;
-			}
-		}
-		return null;
-	}
-
-	private static Point tileAbsolutePoint(Point tileLocal, TileComponent tile) {
-		Rectangle loc = tile.getLastPaintLocation();
-		if (loc == null) return null;
-		Point rotated = tile.convertPoint(tileLocal);
-		return new Point(loc.x + rotated.x, loc.y + rotated.y);
-	}
-
-	private static Point tileAbsolutePosition(ClearingDetail clearing, TileComponent tile) {
-		Point abs = clearing.getAbsolutePosition();
-		if (abs != null) return abs;
-		return tileAbsolutePoint(clearing.getPosition(), tile);
 	}
 
 	private static Point toScreenPoint(Point mapAbs, double scale, int sx, int sy) {
