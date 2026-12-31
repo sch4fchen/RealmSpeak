@@ -9675,10 +9675,12 @@
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_mid="0.70" />
         <attribute path_2_arc="42.9,44.7" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.65" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="SW" />
         <attribute path_4_type="normal" />
@@ -9713,10 +9715,12 @@
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_mid="0.26" />
         <attribute path_2_arc="44.5,47.7" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.67" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="SW" />
         <attribute path_4_type="normal" />
@@ -9759,6 +9763,7 @@
         <attribute path_1_from="clearing_1" />
         <attribute path_1_to="clearing_4" />
         <attribute path_1_type="normal" />
+        <attribute path_1_mid="0.73" />
         <attribute path_1_arc="47.1,47.0" />
         <attribute path_2_from="clearing_1" />
         <attribute path_2_to="SE" />
@@ -9766,6 +9771,7 @@
         <attribute path_3_from="clearing_2" />
         <attribute path_3_to="clearing_5" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.32" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="SW" />
         <attribute path_4_type="normal" />
@@ -9802,9 +9808,11 @@
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_mid="0.27" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.71" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="SW" />
         <attribute path_4_type="normal" />
@@ -9851,10 +9859,12 @@
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_mid="0.28" />
         <attribute path_2_arc="48.3,44.9" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.70" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="NW" />
         <attribute path_4_type="normal" />
@@ -9890,7 +9900,8 @@
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
-        <attribute path_2_arc="48.7,40.7" />
+        <attribute path_2_arc="41.0,42.5" />
+        <attribute path_2_arc2="61.5,42.3" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
@@ -9940,10 +9951,12 @@
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_mid="0.67" />
         <attribute path_2_arc="51.2,47.5" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.70" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="N" />
         <attribute path_4_type="normal" />
@@ -9978,10 +9991,12 @@
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_mid="0.74" />
         <attribute path_2_arc="52.8,47.7" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.69" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="N" />
         <attribute path_4_type="normal" />
@@ -10027,9 +10042,11 @@
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_mid="0.66" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.70" />
         <attribute path_3_arc="50.0,50.8" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="NW" />
@@ -10067,9 +10084,11 @@
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_mid="0.69" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.28" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="NW" />
         <attribute path_4_type="normal" />
@@ -10591,6 +10610,8 @@
         <attribute path_2_from="clearing_1" />
         <attribute path_2_to="clearing_4" />
         <attribute path_2_type="normal" />
+        <attribute path_2_arc="40.8,58.8" />
+        <attribute path_2_arc2="36.7,53.2" />
         <attribute path_3_from="clearing_2" />
         <attribute path_3_to="clearing_5" />
         <attribute path_3_type="normal" />
@@ -10600,6 +10621,7 @@
         <attribute path_5_from="clearing_3" />
         <attribute path_5_to="clearing_4" />
         <attribute path_5_type="hidden" />
+        <attribute path_5_mid="0.37" />
         <attribute path_5_arc="35.8,99.3" />
         <attribute path_6_from="clearing_3" />
         <attribute path_6_to="clearing_5" />
@@ -10610,6 +10632,7 @@
         <attribute path_8_from="clearing_4" />
         <attribute path_8_to="clearing_6" />
         <attribute path_8_type="hidden" />
+        <attribute path_8_mid="0.34" />
         <attribute path_8_arc="34.4,17.4" />
         <attribute path_9_from="clearing_4" />
         <attribute path_9_to="SW" />
@@ -10630,7 +10653,9 @@
         <attribute path_13_from="clearing_3" />
         <attribute path_13_to="clearing_6" />
         <attribute path_13_type="hidden" />
-        <attribute path_13_arc="96.3,52.2" />
+        <attribute path_13_mid="0.64" />
+        <attribute path_13_arc="100.0,38.9" />
+        <attribute path_13_arc2="68.1,40.6" />
       </AttributeBlock>
     </GameObject>
     <GameObject id="402" name="Ledges">
@@ -10690,6 +10715,7 @@
         <attribute path_9_from="clearing_2" />
         <attribute path_9_to="clearing_5" />
         <attribute path_9_type="normal" />
+        <attribute path_9_mid="0.37" />
         <attribute path_10_from="clearing_5" />
         <attribute path_10_to="NW" />
         <attribute path_10_type="normal" />
@@ -10718,12 +10744,14 @@
         <attribute path_1_from="clearing_1" />
         <attribute path_1_to="clearing_3" />
         <attribute path_1_type="hidden" />
+        <attribute path_1_arc="65.8,60.3" />
         <attribute path_2_from="clearing_1" />
         <attribute path_2_to="clearing_4" />
         <attribute path_2_type="normal" />
         <attribute path_3_from="clearing_2" />
         <attribute path_3_to="clearing_5" />
         <attribute path_3_type="normal" />
+        <attribute path_3_mid="0.34" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="NE" />
         <attribute path_4_type="normal" />
@@ -10927,9 +10955,12 @@
         <attribute path_1_from="clearing_1" />
         <attribute path_1_to="clearing_3" />
         <attribute path_1_type="normal" />
+        <attribute path_1_arc="43.0,50.4" />
+        <attribute path_1_arc2="50.3,59.2" />
         <attribute path_2_from="clearing_1" />
         <attribute path_2_to="clearing_4" />
         <attribute path_2_type="secret" />
+        <attribute path_2_arc="42.8,29.0" />
         <attribute path_3_from="clearing_2" />
         <attribute path_3_to="clearing_4" />
         <attribute path_3_type="normal" />
@@ -10944,15 +10975,21 @@
         <attribute path_6_from="clearing_3" />
         <attribute path_6_to="clearing_6" />
         <attribute path_6_type="hidden" />
+        <attribute path_6_arc="54.6,57.0" />
+        <attribute path_6_arc2="59.2,51.0" />
         <attribute path_7_from="clearing_4" />
         <attribute path_7_to="clearing_6" />
         <attribute path_7_type="normal" />
+        <attribute path_7_arc="66.0,34.9" />
+        <attribute path_7_arc2="64.7,36.3" />
         <attribute path_8_from="clearing_4" />
         <attribute path_8_to="N" />
         <attribute path_8_type="normal" />
         <attribute path_9_from="clearing_5" />
         <attribute path_9_to="clearing_6" />
         <attribute path_9_type="hidden" />
+        <attribute path_9_arc="70.6,50.3" />
+        <attribute path_9_arc2="66.6,52.6" />
         <attribute path_10_from="clearing_5" />
         <attribute path_10_to="SE" />
         <attribute path_10_type="normal" />
@@ -11117,7 +11154,8 @@
         <attribute path_5_from="clearing_4" />
         <attribute path_5_to="SE" />
         <attribute path_5_type="normal" />
-        <attribute path_5_arc="87.5,72.7" />
+        <attribute path_5_arc="53.0,99.1" />
+        <attribute path_5_arc2="57.3,68.1" />
         <attribute path_6_from="clearing_2" />
         <attribute path_6_to="S" />
         <attribute path_6_type="normal" />
@@ -11132,10 +11170,12 @@
         <attribute path_9_from="clearing_4" />
         <attribute path_9_to="clearing_6" />
         <attribute path_9_type="caves" />
+        <attribute path_9_mid="0.41" />
         <attribute path_9_arc="66.1,65.9" />
         <attribute path_10_from="clearing_3" />
         <attribute path_10_to="clearing_5" />
         <attribute path_10_type="normal" />
+        <attribute path_10_mid="0.42" />
         <attribute path_10_arc="65.1,57.1" />
         <attribute path_11_from="clearing_5" />
         <attribute path_11_to="NW" />
@@ -11144,7 +11184,8 @@
         <attribute path_12_from="clearing_1" />
         <attribute path_12_to="SW" />
         <attribute path_12_type="normal" />
-        <attribute path_12_arc="20.7,69.9" />
+        <attribute path_12_arc="22.1,24.4" />
+        <attribute path_12_arc2="26.6,72.9" />
       </AttributeBlock>
       <AttributeBlock blockName="enchanted">
         <attribute offroad_xy="29.8,87.6" />
@@ -11176,7 +11217,8 @@
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="SW" />
         <attribute path_3_type="normal" />
-        <attribute path_3_arc="20.3,27.2" />
+        <attribute path_3_arc="14.2,29.3" />
+        <attribute path_3_arc2="21.9,65.5" />
         <attribute path_4_from="clearing_1" />
         <attribute path_4_to="N" />
         <attribute path_4_type="normal" />
@@ -11195,19 +11237,25 @@
         <attribute path_8_from="clearing_2" />
         <attribute path_8_to="S" />
         <attribute path_8_type="normal" />
+        <attribute path_8_arc="82.9,68.8" />
+        <attribute path_8_arc2="49.1,84.1" />
         <attribute path_9_from="clearing_3" />
         <attribute path_9_to="clearing_6" />
         <attribute path_9_type="normal" />
         <attribute path_10_from="clearing_4" />
         <attribute path_10_to="clearing_5" />
         <attribute path_10_type="secret" />
+        <attribute path_10_arc="36.6,76.0" />
+        <attribute path_10_arc2="27.0,64.4" />
         <attribute path_11_from="clearing_4" />
         <attribute path_11_to="clearing_6" />
         <attribute path_11_type="caves" />
+        <attribute path_11_mid="0.58" />
         <attribute path_11_arc="47.3,65.9" />
         <attribute path_12_from="clearing_3" />
         <attribute path_12_to="clearing_5" />
         <attribute path_12_type="normal" />
+        <attribute path_12_mid="0.36" />
         <attribute path_12_arc="46.3,64.5" />
       </AttributeBlock>
     </GameObject>
@@ -11248,10 +11296,12 @@
         <attribute path_3_from="clearing_3" />
         <attribute path_3_to="clearing_6" />
         <attribute path_3_type="caves" />
+        <attribute path_3_mid="0.36" />
         <attribute path_3_arc="51.7,38.1" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="clearing_4" />
         <attribute path_4_type="normal" />
+        <attribute path_4_mid="0.70" />
         <attribute path_5_from="clearing_2" />
         <attribute path_5_to="N" />
         <attribute path_5_type="normal" />
@@ -11268,7 +11318,7 @@
       <AttributeBlock blockName="enchanted">
         <attribute offroad_xy="13.5,50.3" />
         <attribute clearing_1_type="mountain" />
-        <attribute clearing_1_xy="67.6,56.6" />
+        <attribute clearing_1_xy="67.6,60.8" />
         <attribute clearing_1_magic="P" />
         <attribute clearing_2_type="mountain" />
         <attribute clearing_2_xy="49.5,17.4" />
@@ -11277,7 +11327,7 @@
         <attribute clearing_3_xy="72.2,32.2" />
         <attribute clearing_3_magic="P" />
         <attribute clearing_4_type="mountain" />
-        <attribute clearing_4_xy="43.3,52.2" />
+        <attribute clearing_4_xy="38.5,56.8" />
         <attribute clearing_4_magic="P" />
         <attribute clearing_5_type="mountain" />
         <attribute clearing_5_xy="50.5,78.9" />
@@ -11288,16 +11338,24 @@
         <attribute path_1_from="clearing_1" />
         <attribute path_1_to="clearing_4" />
         <attribute path_1_type="normal" />
+        <attribute path_1_arc="58.9,60.4" />
+        <attribute path_1_arc2="60.1,57.0" />
         <attribute path_2_from="clearing_1" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_arc="63.1,66.8" />
+        <attribute path_2_arc2="58.6,72.9" />
         <attribute path_3_from="clearing_3" />
         <attribute path_3_to="clearing_6" />
         <attribute path_3_type="caves" />
+        <attribute path_3_mid="0.35" />
         <attribute path_3_arc="51.7,38.1" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="clearing_4" />
         <attribute path_4_type="normal" />
+        <attribute path_4_mid="0.66" />
+        <attribute path_4_arc="45.8,31.5" />
+        <attribute path_4_arc2="42.2,43.2" />
         <attribute path_5_from="clearing_2" />
         <attribute path_5_to="N" />
         <attribute path_5_type="normal" />
@@ -11440,6 +11498,8 @@
         <attribute path_12_from="clearing_6" />
         <attribute path_12_to="NE" />
         <attribute path_12_type="normal" />
+        <attribute path_12_arc="74.6,34.7" />
+        <attribute path_12_arc2="74.4,32.3" />
       </AttributeBlock>
     </GameObject>
     <GameObject id="409" name="Caves">
@@ -11629,7 +11689,8 @@
         <attribute path_2_from="clearing_1" />
         <attribute path_2_to="clearing_4" />
         <attribute path_2_type="caves" />
-        <attribute path_2_arc="100.2,84.8" />
+        <attribute path_2_arc="88.3,45.2" />
+        <attribute path_2_arc2="95.9,87.7" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="NE" />
         <attribute path_3_type="normal" />
@@ -11648,7 +11709,8 @@
         <attribute path_8_from="clearing_4" />
         <attribute path_8_to="clearing_5" />
         <attribute path_8_type="secret" />
-        <attribute path_8_arc="22.5,63.4" />
+        <attribute path_8_arc="36.6,67.8" />
+        <attribute path_8_arc2="26.7,55.6" />
         <attribute path_9_from="clearing_4" />
         <attribute path_9_to="clearing_6" />
         <attribute path_9_type="caves" />
@@ -22923,6 +22985,7 @@
         <attribute path_5_from="clearing_4" />
         <attribute path_5_to="clearing_5" />
         <attribute path_5_type="normal" />
+        <attribute path_5_mid="0.52" />
         <attribute path_5_arc="70.7,52.6" />
         <attribute path_6_from="clearing_5" />
         <attribute path_6_to="SE" />
@@ -23266,10 +23329,12 @@
         <attribute path_1_from="clearing_2" />
         <attribute path_1_to="clearing_4" />
         <attribute path_1_type="normal" />
-        <attribute path_1_arc="48.9,23.5" />
+        <attribute path_1_arc="54.1,34.2" />
+        <attribute path_1_arc2="49.7,12.7" />
         <attribute path_2_from="clearing_3" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_arc="73.6,72.1" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_5" />
         <attribute path_3_type="normal" />
@@ -23313,10 +23378,13 @@
         <attribute path_1_from="clearing_2" />
         <attribute path_1_to="clearing_4" />
         <attribute path_1_type="normal" />
-        <attribute path_1_arc="51.0,21.2" />
+        <attribute path_1_arc="57.4,29.5" />
+        <attribute path_1_arc2="51.9,13.9" />
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_6" />
         <attribute path_2_type="secret" />
+        <attribute path_2_arc="22.8,51.3" />
+        <attribute path_2_arc2="27.3,53.6" />
         <attribute path_3_from="clearing_1" />
         <attribute path_3_to="clearing_5" />
         <attribute path_3_type="normal" />
@@ -23487,11 +23555,13 @@
         <attribute path_5_from="clearing_5" />
         <attribute path_5_to="clearing_6" />
         <attribute path_5_type="caves" />
+        <attribute path_5_mid="0.30" />
         <attribute path_5_arc="22.3,31.2" />
         <attribute path_6_from="clearing_2" />
         <attribute path_6_to="N" />
         <attribute path_6_type="normal" />
-        <attribute path_6_arc="58.6,26.3" />
+        <attribute path_6_arc="58.0,4.2" />
+        <attribute path_6_arc2="47.4,24.6" />
         <attribute path_7_from="clearing_1" />
         <attribute path_7_to="NW" />
         <attribute path_7_type="normal" />
@@ -23537,11 +23607,13 @@
         <attribute path_4_from="clearing_4" />
         <attribute path_4_to="clearing_6" />
         <attribute path_4_type="secret" />
+        <attribute path_4_mid="0.28" />
         <attribute path_4_arc="27.2,24.9" />
         <attribute path_5_from="clearing_2" />
         <attribute path_5_to="N" />
         <attribute path_5_type="normal" />
-        <attribute path_5_arc="58.0,25.8" />
+        <attribute path_5_arc="60.4,17.7" />
+        <attribute path_5_arc2="45.8,12.9" />
         <attribute path_6_from="clearing_1" />
         <attribute path_6_to="NW" />
         <attribute path_6_type="normal" />
@@ -23641,6 +23713,8 @@
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="clearing_3" />
         <attribute path_4_type="normal" />
+        <attribute path_4_arc="35.1,57.2" />
+        <attribute path_4_arc2="40.4,47.0" />
         <attribute path_5_from="clearing_1" />
         <attribute path_5_to="clearing_2" />
         <attribute path_5_type="normal" />
@@ -23658,10 +23732,13 @@
         <attribute path_9_from="clearing_6" />
         <attribute path_9_to="SW" />
         <attribute path_9_type="normal" />
-        <attribute path_9_arc="26.4,47.0" />
+        <attribute path_9_arc="43.0,39.6" />
+        <attribute path_9_arc2="24.0,33.2" />
         <attribute path_10_from="clearing_6" />
         <attribute path_10_to="SE" />
         <attribute path_10_type="normal" />
+        <attribute path_10_arc="56.4,40.2" />
+        <attribute path_10_arc2="62.9,29.1" />
       </AttributeBlock>
     </GameObject>
     <GameObject id="895" name="Grove">
@@ -23747,21 +23824,33 @@
         <attribute path_1_from="clearing_1" />
         <attribute path_1_to="clearing_3" />
         <attribute path_1_type="normal" />
+        <attribute path_1_arc="40.4,34.0" />
+        <attribute path_1_arc2="44.2,23.5" />
         <attribute path_2_from="clearing_3" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
+        <attribute path_2_arc="51.0,31.0" />
+        <attribute path_2_arc2="56.6,27.6" />
         <attribute path_3_from="clearing_4" />
         <attribute path_3_to="clearing_5" />
         <attribute path_3_type="normal" />
+        <attribute path_3_arc="58.9,44.1" />
+        <attribute path_3_arc2="62.5,39.3" />
         <attribute path_4_from="clearing_4" />
         <attribute path_4_to="clearing_6" />
         <attribute path_4_type="normal" />
+        <attribute path_4_arc="51.0,66.1" />
+        <attribute path_4_arc2="55.0,63.3" />
         <attribute path_5_from="clearing_2" />
         <attribute path_5_to="clearing_6" />
         <attribute path_5_type="normal" />
+        <attribute path_5_arc="43.4,64.9" />
+        <attribute path_5_arc2="46.5,64.3" />
         <attribute path_6_from="clearing_1" />
         <attribute path_6_to="clearing_2" />
         <attribute path_6_type="normal" />
+        <attribute path_6_arc="26.5,65.2" />
+        <attribute path_6_arc2="24.4,61.4" />
         <attribute path_7_from="clearing_3" />
         <attribute path_7_to="N" />
         <attribute path_7_type="normal" />
@@ -23861,7 +23950,8 @@
         <attribute path_3_from="clearing_4" />
         <attribute path_3_to="clearing_2" />
         <attribute path_3_type="normal" />
-        <attribute path_3_arc="71.3,92.7" />
+        <attribute path_3_arc="79.2,90.2" />
+        <attribute path_3_arc2="60.4,90.3" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="clearing_5" />
         <attribute path_4_type="hidden" />
@@ -23923,12 +24013,15 @@
         <attribute path_4_from="clearing_1" />
         <attribute path_4_to="clearing_2" />
         <attribute path_4_type="normal" />
+        <attribute path_4_mid="0.27" />
         <attribute path_5_from="clearing_2" />
         <attribute path_5_to="clearing_3" />
         <attribute path_5_type="normal" />
+        <attribute path_5_mid="0.28" />
         <attribute path_6_from="clearing_1" />
         <attribute path_6_to="clearing_3" />
         <attribute path_6_type="normal" />
+        <attribute path_6_mid="0.29" />
         <attribute path_7_from="clearing_4" />
         <attribute path_7_to="SE" />
         <attribute path_7_type="normal" />
@@ -23970,12 +24063,17 @@
         <attribute path_4_from="clearing_1" />
         <attribute path_4_to="clearing_2" />
         <attribute path_4_type="normal" />
+        <attribute path_4_mid="0.32" />
+        <attribute path_4_arc="59.0,35.4" />
+        <attribute path_4_arc2="42.0,35.2" />
         <attribute path_5_from="clearing_2" />
         <attribute path_5_to="clearing_3" />
         <attribute path_5_type="normal" />
+        <attribute path_5_mid="0.31" />
         <attribute path_6_from="clearing_1" />
         <attribute path_6_to="clearing_3" />
         <attribute path_6_type="normal" />
+        <attribute path_6_mid="0.35" />
         <attribute path_7_from="clearing_1" />
         <attribute path_7_to="NE" />
         <attribute path_7_type="normal" />
@@ -24153,6 +24251,8 @@
         <attribute path_1_from="clearing_1" />
         <attribute path_1_to="clearing_2" />
         <attribute path_1_type="normal" />
+        <attribute path_1_arc="55.7,31.3" />
+        <attribute path_1_arc2="66.8,27.5" />
         <attribute path_2_from="clearing_4" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
@@ -24197,7 +24297,8 @@
         <attribute path_1_from="clearing_2" />
         <attribute path_1_to="clearing_5" />
         <attribute path_1_type="normal" />
-        <attribute path_1_arc="71.9,38.4" />
+        <attribute path_1_arc="59.9,38.2" />
+        <attribute path_1_arc2="79.8,36.5" />
         <attribute path_2_from="clearing_1" />
         <attribute path_2_to="clearing_4" />
         <attribute path_2_type="normal" />
@@ -24232,7 +24333,8 @@
         <attribute path_1_from="clearing_4" />
         <attribute path_1_to="clearing_5" />
         <attribute path_1_type="normal" />
-        <attribute path_1_arc="60.4,54.0" />
+        <attribute path_1_arc="54.9,65.8" />
+        <attribute path_1_arc2="57.4,53.1" />
         <attribute path_2_from="clearing_1" />
         <attribute path_2_to="clearing_2" />
         <attribute path_2_type="normal" />
@@ -24354,7 +24456,8 @@
         <attribute path_1_from="clearing_1" />
         <attribute path_1_to="clearing_4" />
         <attribute path_1_type="normal" />
-        <attribute path_1_arc="28.0,36.5" />
+        <attribute path_1_arc="36.8,37.5" />
+        <attribute path_1_arc2="18.9,30.2" />
         <attribute path_2_from="clearing_2" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
