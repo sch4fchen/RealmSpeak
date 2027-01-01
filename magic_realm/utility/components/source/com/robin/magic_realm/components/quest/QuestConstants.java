@@ -73,8 +73,8 @@ public class QuestConstants {
 	public static String [] transforms = new String [] {"Tremendous Dragon","Lion","Eagle","Bird","Squirrel","Frog"};
 	
 	public static String CUSTOM_ASSETS_PATH = "rsqst_assets";
-	public static String CUSTOM_ICON_PATH = "_rsqst_";
-	public static String CUSTOM_ICON_PATH_MINOR_CHARACTERS = CUSTOM_ICON_PATH+"minorCharacter_";
+	public static String CUSTOM_QUEST_PATH = "_rsqst_";
+	public static String CUSTOM_ICON_PATH_MINOR_CHARACTERS = CUSTOM_QUEST_PATH+"minorCharacter_";
 	public static String DEFAULT_MINOR_CHARACTER_ICON_FOLDER = "traveler";
 	public static String DEFAULT_MINOR_CHARACTER_ICON_TYPE = "t1";
 }
