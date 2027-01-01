@@ -742,22 +742,26 @@ public class TileComponent extends ChitComponent {
 				for (PathDetail detail : paths[facingIndex]) {
 					if (fullDetail) {
 						g.setColor(Color.black);
-						drawPath(g, detail, CLEARING_RADIUS, false);
+						drawPath(g, detail, CLEARING_RADIUS, false, true);
 					}
 					if (detail.isDotted()) {
 						if (fullDetail) {
 							// Draw dotted lines INSTEAD of color paths for CAVES
 							g.setColor(Color.white);
-							drawPath(g, detail, CLEARING_RADIUS, true);
+							drawPath(g, detail, CLEARING_RADIUS, true, true);
 						}
 						else {
 							g.setColor(Color.black);
-							drawPath(g, detail, CLEARING_RADIUS - (DRAW_BORDER << 1), false);
+							drawPath(g, detail, CLEARING_RADIUS - (DRAW_BORDER << 1), false, false);
 						}
 					}
 					else {
 						g.setColor(detail.getColor());
-						drawPath(g, detail, CLEARING_RADIUS - (DRAW_BORDER << 1), false);
+						if (fullDetail) {
+							drawPath(g, detail, CLEARING_RADIUS - (DRAW_BORDER << 1), false, true);
+						} else {
+							drawPath(g, detail, CLEARING_RADIUS - (DRAW_BORDER << 1), false, false);
+						}
 					}
 				}
 
@@ -1125,7 +1129,7 @@ public class TileComponent extends ChitComponent {
 		}
 	}
 
-	private static void drawPath(Graphics2D g, PathDetail detail, int size, boolean dottedBorder) {
+	private static void drawPath(Graphics2D g, PathDetail detail, int size, boolean dottedBorder, boolean drawMid) {
 		Shape shape = detail.getShape();
 		Stroke stroke = new BasicStroke(detail.isNarrow() ? (size >> 1) : size);
 		if (dottedBorder) {
@@ -1136,6 +1140,14 @@ public class TileComponent extends ChitComponent {
 		else {
 			g.setStroke(stroke);
 			g.draw(shape);
+		}
+		if (drawMid && detail.getMid()!=null) {
+			PathCurve curve = detail.getCurve();
+			Point2D iconPoint = curve.toIcon().getEnd();
+			int x = (int) Math.round(iconPoint.getX());
+			int y = (int) Math.round(iconPoint.getY());
+			g.setColor(Color.BLUE);
+			g.fillOval(x - 3, y - 3, 12, 12);
 		}
 	}
 
