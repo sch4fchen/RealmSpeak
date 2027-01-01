@@ -64630,15 +64630,6 @@
         </attributeList>
       </AttributeBlock>
     </GameObject>
-    <GameObject id="2491" name="GameObject">
-      <AttributeBlock blockName="_host_preferences_">
-        <attribute h_name__="default" />
-        <attribute g_setup="standard_game" />
-        <attribute g_keyvals="original_game" />
-        <attribute n_brd_use="1" />
-        <attribute start_season="No Seasons" />
-      </AttributeBlock>
-    </GameObject>
   </objects>
   <setups>
     <GameSetup name="standard_game">
