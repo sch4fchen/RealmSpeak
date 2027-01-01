@@ -40,10 +40,9 @@ public class MinorCharacterEditor extends GenericEditor {
 	private JButton loadIconButton;
 	private JButton clearIconButton;
 	private JCheckBox hideLabelButton;
+	private JTextField iconSizeInput;
 	
 	private ArrayList<String> abilityBlockNames;
-	private String iconFolder;
-	private String iconType;
 	
 	private FileManager graphicsManager;
 	
@@ -117,8 +116,6 @@ public class MinorCharacterEditor extends GenericEditor {
 		minorCharacter.setName(name.getText());
 		minorCharacter.setVirtual(virtual.isSelected());
 		minorCharacter.setDescription(description.getText());
-		setIconFolder(iconFolder);
-		setIconType(iconType);
 	}
 
 	private void readMinorCharacter() {
@@ -126,8 +123,7 @@ public class MinorCharacterEditor extends GenericEditor {
 		virtual.setSelected(minorCharacter.isVirtual());
 		description.setText(minorCharacter.getDescription());
 		abilityBlockNames = minorCharacter.getAllAbilityBlockNames();
-		iconFolder = getIconFolder();
-		iconType = getIconType();
+		iconSizeInput.setText(minorCharacter.getGameObject().getThisAttribute(Constants.ICON_SIZE));
 		refreshIcon();
 	}
 	
@@ -163,12 +159,12 @@ public class MinorCharacterEditor extends GenericEditor {
 		line.add(Box.createHorizontalStrut(20));
 		
 		JPanel chitDisplay = new JPanel(new BorderLayout());
-		ComponentTools.lockComponentSize(chitDisplay,90,150);
+		ComponentTools.lockComponentSize(chitDisplay,90,170);
 		iconLabel = new JLabel();
 		ComponentTools.lockComponentSize(iconLabel,90,80);
 		iconLabel.setBorder(BorderFactory.createEtchedBorder());
 		chitDisplay.add(iconLabel,BorderLayout.NORTH);
-		JPanel buttons = new JPanel(new GridLayout(3,1));
+		JPanel buttons = new JPanel(new GridLayout(4,1));
 		loadIconButton = new JButton("Load Icon");
 		loadIconButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent ev) {
@@ -180,10 +176,8 @@ public class MinorCharacterEditor extends GenericEditor {
 		clearIconButton = new JButton("Clear Icon");
 		clearIconButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent ev) {
-				iconFolder = QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER;
-				iconType = QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE;
-				minorCharacter.getGameObject().setThisAttribute(Constants.ICON_FOLDER, iconFolder);
-				minorCharacter.getGameObject().setThisAttribute(Constants.ICON_TYPE, iconType);
+				minorCharacter.getGameObject().setThisAttribute(Constants.ICON_FOLDER, QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER);
+				minorCharacter.getGameObject().setThisAttribute(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE);
 				refreshIcon();
 			}
 		});
@@ -200,6 +194,23 @@ public class MinorCharacterEditor extends GenericEditor {
 			}
 		});
 		buttons.add(hideLabelButton,BorderLayout.SOUTH);
+		
+		UniformLabelGroup iconSizeGroup = new UniformLabelGroup();
+		Box iconSizeLabel = iconSizeGroup.createLabelLine("Icon Size");
+		ComponentTools.lockComponentSize(name,90,25);
+		iconSizeInput = new JTextField();
+		iconSizeInput.addCaretListener(new CaretListener() {
+			public void caretUpdate(CaretEvent e) {
+				if (iconSizeInput.getText()!=null && !iconSizeInput.getText().isEmpty()) {
+					minorCharacter.getGameObject().setThisAttribute(Constants.ICON_SIZE,iconSizeInput.getText());
+				} else {
+					minorCharacter.getGameObject().removeThisAttribute(Constants.ICON_SIZE);
+				}
+				refreshIcon();
+			}
+		});
+		iconSizeLabel.add(iconSizeInput);
+		buttons.add(iconSizeLabel,BorderLayout.SOUTH);
 		chitDisplay.add(buttons,BorderLayout.SOUTH);
 		
 		line.add(chitDisplay,BorderLayout.EAST);
@@ -315,20 +326,7 @@ public class MinorCharacterEditor extends GenericEditor {
 			return null;
 		}
 	}
-	
-	public void setIconFolder(String folder) {
-		minorCharacter.getGameObject().setThisAttribute(Constants.ICON_FOLDER,folder);
-	}
-	public void setIconType(String icon) {
-		minorCharacter.getGameObject().setThisAttribute(Constants.ICON_TYPE,icon);
-	}
-	public String getIconFolder() {
-		return minorCharacter.getGameObject().getThisAttribute(Constants.ICON_FOLDER);
-	}
-	public String getIconType() {
-		return minorCharacter.getGameObject().getThisAttribute(Constants.ICON_TYPE);
-	}
-	
+		
 	private void loadIcon() {
 		File file = graphicsManager.getLoadPath();
 		if (file!=null) {
@@ -345,10 +343,8 @@ public class MinorCharacterEditor extends GenericEditor {
 		String iconName = quest.getName().replace(" ","_")+QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS+name.getText().replace(" ", "_");
 		String iconPath = iconFolder+"/"+iconName;
 		ImageCache._placeImage(iconPath,icon);
-		this.iconFolder = iconFolder;
-		this.iconType = iconName;
-		setIconFolder(this.iconFolder);
-		setIconType(this.iconType);
+		minorCharacter.getGameObject().setThisAttribute(Constants.ICON_FOLDER,iconFolder);
+		minorCharacter.getGameObject().setThisAttribute(Constants.ICON_TYPE,iconName);
 	}
 	
 	private ImageIcon refreshIcon() {

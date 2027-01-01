@@ -1,4 +1,4 @@
-Quests: Custom image for minor characters: image size + if you change quest name after icon, icon has wrong name
+Quests: Custom image for minor charcaters: joining network game doesn't find image
 Quests: Display custom image (with optional text)
 Scenarios (Tutorials): separate XML file with rules configuration (default, community, super realm, +customizing), setup, and custom settings: preselecting character, starting position, preselecting tiles, preselecting quests
 

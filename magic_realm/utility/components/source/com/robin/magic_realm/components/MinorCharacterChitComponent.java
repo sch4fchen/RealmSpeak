@@ -33,9 +33,13 @@ public class MinorCharacterChitComponent extends RoundChitComponent {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		
+		double size = 0.7;
+		if (gameObject.hasThisAttribute(Constants.ICON_SIZE)) {
+			size = Double.parseDouble(gameObject.getThisAttribute(Constants.ICON_SIZE));
+		}
 		String icon_type = gameObject.getThisAttribute(Constants.ICON_TYPE);
 		String iconDir = gameObject.getThisAttribute(Constants.ICON_FOLDER);
-		drawIcon(g, iconDir, icon_type, 0.7);
+		drawIcon(g, iconDir, icon_type, size);
 
 		if (!getGameObject().hasThisAttribute(Constants.ICON_HIDE_LABEL)) {
 			int pos = (M_CHIT_SIZE>>1)-10;
