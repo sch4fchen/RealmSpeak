@@ -54,6 +54,85 @@ public class TileComponent extends ChitComponent {
 	protected static final double radians_degrees60 = (Math.PI * 60.0) / 180.0;
 	public static final float[] dash_style = { 7.0f, 3.0f };
 
+	/** Single-clearing key fragment: tileName_sideIndex_numString. */
+	public static String clearingKey(ClearingDetail c) {
+		return c.getParent().getTileName() + "_" + c.getSide() + "_" + c.getNumString();
+	}
+
+	/**
+	 * Normalizes a clearing to its game-state face (isLightSideUp only, ignoring showFlipside).
+	 * showFlipside is a view-only toggle (user holds Shift to peek at the other side) and must
+	 * not affect character placement — the character hasn't moved.
+	 */
+	private static ClearingDetail gameStateClearing(ClearingDetail c) {
+		TileComponent tile = c.getParent();
+		int gameFace = tile.isLightSideUp() ? NORMAL_INDEX : ENCHANTED_INDEX;
+		if (c.getSide() == gameFace) return c;
+		for (ClearingDetail cd : tile.clearings[gameFace]) {
+			if (cd.getNumString().equals(c.getNumString())) return cd;
+		}
+		return c;
+	}
+
+	/**
+	 * The drawn route from c1 to c2, in absolute map coordinates. c2 may be a map edge.
+	 * Returns null if they aren't connected, or the tiles aren't positioned yet.
+	 */
+	public static PathCurve getClearingPath(ClearingDetail c1, ClearingDetail c2) {
+		c1 = gameStateClearing(c1);
+		c2 = gameStateClearing(c2);
+		TileComponent tile1 = c1.getParent();
+		TileComponent tile2 = c2.getParent();
+		if (tile1 == tile2) {
+			PathDetail path = c1.getConnectingPath(c2);
+			return path == null ? null : cpSegment(path, c1);
+		}
+		PathDetail pathOut = cpFindEdgePathToTile(c1, tile2);
+		PathDetail pathIn  = cpFindEdgePathToTile(c2, tile1);
+		if (pathOut == null || pathIn == null) return null;
+		PathCurve out = cpSegment(pathOut, c1);
+		PathCurve in  = cpSegment(pathIn, c2); // runs c2 to the edge
+		return out == null || in == null ? null : out.then(in.reversed());
+	}
+
+	/** One tile's piece of a route, running from start toward the path's other end. */
+	private static PathCurve cpSegment(PathDetail path, ClearingDetail start) {
+		TileComponent tile = start.getParent();
+		java.awt.Rectangle loc = tile.getLastPaintLocation();
+		if (loc == null) return null;
+		boolean forward = path.getFrom().getNumString().equals(start.getNumString());
+		PathCurve curve = forward ? path.getCurve() : path.getCurve().reversed();
+		// Unrotated tile coordinates to map coordinates, as convertPoint() does
+		AffineTransform toMap = AffineTransform.getTranslateInstance(loc.x, loc.y);
+		toMap.rotate(tile.rotation * radians_degrees60, TILE_WIDTH >> 1, TILE_HEIGHT >> 1);
+		return curve.transformed(toMap);
+	}
+
+	private static PathDetail cpFindEdgePathToTile(ClearingDetail clearing, TileComponent targetTile) {
+		TileComponent tile = clearing.getParent();
+		// Iterate tile.paths directly and use hasClearing() — getConnectedPaths() calls
+		// findConnection() which has a c2 bug that silently drops cross-tile edge paths when
+		// the interior clearing is stored as c2 in PathDetail.
+		// ClearingDetail.equals() ignores side, so a cross-face path matches via hasClearing().
+		// Always prefer the game-state face so we get the correct arc data for the tile's current
+		// enchantment state; fall back to the other face only if no match is found there.
+		ClearingDetail altClearing = tile.getClearing(clearing.getNumString());
+		int gameFace = tile.isLightSideUp() ? NORMAL_INDEX : ENCHANTED_INDEX;
+		int[] faceOrder = { gameFace, 1 - gameFace };
+		for (int face : faceOrder) {
+			for (PathDetail path : tile.paths[face]) {
+				if (!path.connectsToAnEdge()) continue;
+				if (!path.hasClearing(clearing) && (altClearing == null || !path.hasClearing(altClearing))) continue;
+				String rawEdge = path.getEdge();
+				if (rawEdge == null) continue;
+				String rotEdge = com.robin.magic_realm.map.Tile.convertEdge(rawEdge, tile.getRotation());
+				TileComponent adj = tile.getAdjacentTile(rotEdge);
+				if (adj == targetTile) return path;
+			}
+		}
+		return null;
+	}
+
 	private static Color DEFAULT_MARK_COLOR = Color.green;
 
 	protected boolean marked = false;
@@ -361,6 +440,7 @@ public class TileComponent extends ChitComponent {
 			String to = (String) hash.get("path_" + i + "_to");
 			String type = (String) hash.get("path_" + i + "_type");
 			String arcPoint = (String) hash.get("path_" + i + "_arc"); // optional
+			String arcPoint2 = (String) hash.get("path_" + i + "_arc2"); // optional second control, for S curves
 
 			ClearingDetail fromC = (ClearingDetail) clearingPositionHash.get(from);
 			ClearingDetail toC = (ClearingDetail) clearingPositionHash.get(to);
@@ -374,6 +454,13 @@ public class TileComponent extends ChitComponent {
 				ClearingDetail c1 = fromC == null ? new ClearingDetail(this, from, (Point) edgePositionHash.get(from), side) : fromC;
 				ClearingDetail c2 = toC == null ? new ClearingDetail(this, to, (Point) edgePositionHash.get(to), side) : toC;
 				pathDetail = new PathDetail(this, i, from, to, c1, c2, arc, type, tileSideName);
+			}
+			if (arcPoint2 != null) {
+				pathDetail.setArc2Point(readPoint(arcPoint2));
+			}
+			String mid = (String) hash.get("path_" + i + "_mid"); // optional runaway icon position
+			if (mid != null) {
+				pathDetail.setMid(Double.valueOf(mid));
 			}
 			paths[side].add(pathDetail);
 			i++;
@@ -915,7 +1002,14 @@ public class TileComponent extends ChitComponent {
 						}
 					}
 					if (loc.isBetweenClearings()) {
-						p = GraphicsUtil.midPoint(p, loc.getOther().clearing.getAbsolutePosition());
+						ClearingDetail self  = loc.clearing.correctSide();
+						ClearingDetail other = loc.getOther().clearing.correctSide();
+						PathCurve curve = getClearingPath(self, other);
+						if (curve != null) {
+							p = curve.getIconPoint();
+						} else {
+							p = GraphicsUtil.midPoint(p, other.getAbsolutePosition());
+						}
 					}
 					if (p != null) {
 						// if (rc==null) throw new IllegalStateException("rc is null!?!");

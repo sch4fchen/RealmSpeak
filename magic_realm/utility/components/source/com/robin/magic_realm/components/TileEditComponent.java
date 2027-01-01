@@ -85,6 +85,13 @@ public class TileEditComponent extends TileComponent {
 			if (arc!=null) {
 				gameObject.setAttribute(blockName,baseKey+"_arc",encodePoint(arc));
 			}
+			Point arc2 = detail.getArc2Point();
+			if (arc2!=null) {
+				gameObject.setAttribute(blockName,baseKey+"_arc2",encodePoint(arc2));
+			}
+			if (detail.getMid()!=null) {
+				gameObject.setAttribute(blockName,baseKey+"_mid",detail.getMid().toString());
+			}
 			n++;
 		}
 		
