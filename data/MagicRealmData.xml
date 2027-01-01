@@ -64630,17 +64630,6 @@
         </attributeList>
       </AttributeBlock>
     </GameObject>
-    <GameObject id="2490" name="Created by GameWrapper">
-      <AttributeBlock blockName="_gb__">
-        <attribute _v_="1.2.6.8" />
-        <attribute _d__="0" />
-        <attribute _m__="1" />
-        <attribute _gs__="1" />
-        <attribute _weth_="clear" />
-        <attribute _wtdi_="2" />
-        <attribute _seasoff_="-1" />
-      </AttributeBlock>
-    </GameObject>
     <GameObject id="2491" name="GameObject">
       <AttributeBlock blockName="_host_preferences_">
         <attribute h_name__="default" />
