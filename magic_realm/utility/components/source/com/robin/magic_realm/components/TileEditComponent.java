@@ -92,6 +92,9 @@ public class TileEditComponent extends TileComponent {
 			if (detail.getMid()!=null) {
 				gameObject.setAttribute(blockName,baseKey+"_mid",detail.getMid().toString());
 			}
+			else if (detail.getMid()==null) {
+				gameObject.removeAttribute(blockName,baseKey+"_mid");
+			}
 			n++;
 		}
 		

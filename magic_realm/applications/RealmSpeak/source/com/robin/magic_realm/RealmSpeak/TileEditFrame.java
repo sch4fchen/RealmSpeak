@@ -89,7 +89,8 @@ public class TileEditFrame extends JFrame {
 			protected JButton moveUp;
 			protected JButton moveDn;
 			protected JButton clearArc;
-			protected JToggleButton editMidButton;
+			protected JToggleButton addMidButton;
+			protected JButton removeMidButton;
 	protected JToggleButton markOffroad;
 	
 	private boolean changed = false;
@@ -101,9 +102,9 @@ public class TileEditFrame extends JFrame {
 	private void initComponents() {
 		setTitle("Tile Editor");
 		setIconImage(IconFactory.findIcon("images/interface/build.gif").getImage());
-		setSize(900,600);
+		setSize(1050,600);
 		getContentPane().setLayout(new BorderLayout());
-		setLocation(50,50);
+		setLocationRelativeTo(null);
 		
 		prefs = new PreferenceManager("RealmSpeak","TileEditor");
 		prefs.loadPreferences();
@@ -148,7 +149,7 @@ public class TileEditFrame extends JFrame {
 								editOffroad = false;
 								editClearing = true;
 								editPath = false;
-								editMidButton.setSelected(false);
+								addMidButton.setSelected(false);
 								editMidPoint=false;
 								selectionLock = false;
 							}
@@ -281,7 +282,7 @@ public class TileEditFrame extends JFrame {
 								editOffroad = false;
 								editClearing = false;
 								editPath = true;
-								editMidButton.setSelected(false);
+								addMidButton.setSelected(false);
 								editMidPoint=false;
 								selectionLock = false;
 							}
@@ -334,7 +335,7 @@ public class TileEditFrame extends JFrame {
 							pathTypeGroup.add(riverPathType);
 							pathTypeButtons.add(riverPathType);
 					pathControls.add(pathTypeButtons,"Center");
-					JPanel pathEditButtons = new JPanel(new GridLayout(2,3));
+					JPanel pathEditButtons = new JPanel(new GridLayout(3,3));
 							addPathButton = new JButton("Add");
 							addPathButton.addActionListener(new ActionListener() {
 								public void actionPerformed(ActionEvent ev) {
@@ -365,8 +366,8 @@ public class TileEditFrame extends JFrame {
 									movePathDown();
 								}
 							});
-							editMidButton = new JToggleButton("Add Mid Point");
-							editMidButton.addActionListener(new ActionListener() {
+							addMidButton = new JToggleButton("Add Mid");
+							addMidButton.addActionListener(new ActionListener() {
 								public void actionPerformed(ActionEvent ev) {
 									if (!selectionLock && activeTile!=null) {
 										selectionLock = true;
@@ -380,12 +381,30 @@ public class TileEditFrame extends JFrame {
 									}
 								}
 							});
+							removeMidButton = new JButton("Remove Mid");
+							removeMidButton.addActionListener(new ActionListener() {
+								public void actionPerformed(ActionEvent ev) {
+									if (!selectionLock && activeTile!=null) {
+										int index = pathList.getSelectedIndex();
+										if (index>0) {
+											ArrayList<PathDetail> list = new ArrayList<>(activeTile.getPathDetail());
+											PathDetail selected = list.get(index);
+											selected.setMid(null);
+											activeTile.didChange();
+											updateControls();
+											activeTile.repaint();
+										}
+									}
+								}
+							});
 						pathEditButtons.add(addPathButton);
 						pathEditButtons.add(removePathButton);
 						pathEditButtons.add(clearArc);
 						pathEditButtons.add(moveUp);
 						pathEditButtons.add(moveDn);
-						pathEditButtons.add(editMidButton);
+						pathEditButtons.add(new JPanel());
+						pathEditButtons.add(addMidButton);
+						pathEditButtons.add(removeMidButton);
 					pathControls.add(pathEditButtons,"South");
 				pathEditPanel.add(pathControls,"South");
 			editPanel.add(pathEditPanel);
@@ -446,7 +465,7 @@ public class TileEditFrame extends JFrame {
 								editOffroad = true;
 								editClearing = false;
 								editPath = false;
-								editMidButton.setSelected(false);
+								addMidButton.setSelected(false);
 								editMidPoint=false;
 								selectionLock = false;
 								
@@ -743,7 +762,8 @@ public class TileEditFrame extends JFrame {
 		
 		addPathButton.setEnabled(activeTile!=null);
 		removePathButton.setEnabled(activeTile!=null && selected!=null);
-		editMidButton.setEnabled(activeTile!=null && selected!=null);
+		addMidButton.setEnabled(activeTile!=null && selected!=null);
+		removeMidButton.setEnabled(activeTile!=null && selected!=null);
 	}
 	public void updatePaths() {
 		PathDetail selected = null;
@@ -889,16 +909,27 @@ public class TileEditFrame extends JFrame {
 			activeTile.repaint();
 		}
 	}
-	public void setMidPoint(Point pos) {
+	private void setMidPoint(Point pos) {
 		if (activeTile!=null) {
 			int index = pathList.getSelectedIndex();
 			if (index>0) {
 				ArrayList<PathDetail> list = new ArrayList<>(activeTile.getPathDetail());
 				PathDetail selected = list.get(index);
-				Double fraction = 0.5;
-				selected.setMid(fraction);
+				
+				// Calculate fraction based on clicked position along the line from c1 to c2
+				Point c1Pos = selected.getFrom().getPosition();
+				Point c2Pos = selected.getTo().getPosition();
+				double dx = c2Pos.x - c1Pos.x;
+				double dy = c2Pos.y - c1Pos.y;
+				double dist = Math.sqrt(dx*dx + dy*dy);
+				if (dist > 0) {
+					double fraction = Math.sqrt((Math.pow(((pos.x-c1Pos.x)),2) + Math.pow(((pos.y-c1Pos.y)),2)))/dist;
+					fraction = Math.max(0.0, Math.min(1.0, fraction));
+					selected.setMid(fraction);
+				}
+				
 				editMidPoint=false;
-				editMidButton.setSelected(false);
+				addMidButton.setSelected(false);
 				activeTile.didChange();
 				updateControls();
 				activeTile.repaint();
