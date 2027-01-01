@@ -1,4 +1,4 @@
-<game file_version="1.0" name="Magic Realm" description="Avalon Hill's Fantasy Game" _rndSetup="false">
+<game file_version="1.0" name="Magic Realm" description="Avalon Hill's Fantasy Game">
   <objects>
     <GameObject id="0" name="T Flying Dragon">
       <AttributeBlock blockName="this">
@@ -11266,7 +11266,7 @@
         <attribute original_game="" />
         <attribute print="" />
         <attribute image="highpass" />
-        <attribute facing="dark" />
+        <attribute facing="light" />
         <attribute code="HP" />
         <attribute alt_monsters1_game="" />
         <attribute folder="tiles" />

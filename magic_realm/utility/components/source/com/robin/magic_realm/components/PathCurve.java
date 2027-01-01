@@ -126,7 +126,7 @@ public class PathCurve {
 		return path;
 	}
 
-	private Point2D getEnd() {
+	public Point2D getEnd() {
 		return segments.get(segments.size() - 1).getP2();
 	}
 

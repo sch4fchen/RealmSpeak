@@ -50,6 +50,7 @@ public class TileEditFrame extends JFrame {
 	protected boolean editOffroad = false;
 	protected boolean editClearing = false;
 	protected boolean editPath = false;
+	protected boolean editMidPoint = false;
 	
 	protected JLabel nameLabel;
 	protected JLabel changeWarningLabel;
@@ -88,6 +89,7 @@ public class TileEditFrame extends JFrame {
 			protected JButton moveUp;
 			protected JButton moveDn;
 			protected JButton clearArc;
+			protected JToggleButton editMidButton;
 	protected JToggleButton markOffroad;
 	
 	private boolean changed = false;
@@ -125,6 +127,7 @@ public class TileEditFrame extends JFrame {
 				editOffroad = false;
 				editClearing = false;
 				editPath = false;
+				editMidPoint=false;
 			}
 		});
 		sp = new JScrollPane(tileList);
@@ -145,6 +148,8 @@ public class TileEditFrame extends JFrame {
 								editOffroad = false;
 								editClearing = true;
 								editPath = false;
+								editMidButton.setSelected(false);
+								editMidPoint=false;
 								selectionLock = false;
 							}
 						}
@@ -276,6 +281,8 @@ public class TileEditFrame extends JFrame {
 								editOffroad = false;
 								editClearing = false;
 								editPath = true;
+								editMidButton.setSelected(false);
+								editMidPoint=false;
 								selectionLock = false;
 							}
 						}
@@ -358,11 +365,27 @@ public class TileEditFrame extends JFrame {
 									movePathDown();
 								}
 							});
+							editMidButton = new JToggleButton("Add Mid Point");
+							editMidButton.addActionListener(new ActionListener() {
+								public void actionPerformed(ActionEvent ev) {
+									if (!selectionLock && activeTile!=null) {
+										selectionLock = true;
+										editMidPoint=true;
+										clearingList.clearSelection();
+										editOffroad = false;
+										editClearing = false;
+										editPath = false;
+										selectionLock = false;
+										updatePathButtons();
+									}
+								}
+							});
 						pathEditButtons.add(addPathButton);
 						pathEditButtons.add(removePathButton);
 						pathEditButtons.add(clearArc);
 						pathEditButtons.add(moveUp);
 						pathEditButtons.add(moveDn);
+						pathEditButtons.add(editMidButton);
 					pathControls.add(pathEditButtons,"South");
 				pathEditPanel.add(pathControls,"South");
 			editPanel.add(pathEditPanel);
@@ -423,6 +446,8 @@ public class TileEditFrame extends JFrame {
 								editOffroad = true;
 								editClearing = false;
 								editPath = false;
+								editMidButton.setSelected(false);
+								editMidPoint=false;
 								selectionLock = false;
 								
 								updateClearingList();
@@ -462,6 +487,9 @@ public class TileEditFrame extends JFrame {
 					}
 					else if (editOffroad) {
 						setOffroadPos(mp);
+					}
+					else if (editMidPoint) {
+						setMidPoint(mp);
 					}
 				}
 				public void mouseDragged(MouseEvent ev) {
@@ -715,6 +743,7 @@ public class TileEditFrame extends JFrame {
 		
 		addPathButton.setEnabled(activeTile!=null);
 		removePathButton.setEnabled(activeTile!=null && selected!=null);
+		editMidButton.setEnabled(activeTile!=null && selected!=null);
 	}
 	public void updatePaths() {
 		PathDetail selected = null;
@@ -858,6 +887,22 @@ public class TileEditFrame extends JFrame {
 			updateControls();
 			activeTile.setOffroadPos(pos);
 			activeTile.repaint();
+		}
+	}
+	public void setMidPoint(Point pos) {
+		if (activeTile!=null) {
+			int index = pathList.getSelectedIndex();
+			if (index>0) {
+				ArrayList<PathDetail> list = new ArrayList<>(activeTile.getPathDetail());
+				PathDetail selected = list.get(index);
+				Double fraction = 0.5;
+				selected.setMid(fraction);
+				editMidPoint=false;
+				editMidButton.setSelected(false);
+				activeTile.didChange();
+				updateControls();
+				activeTile.repaint();
+			}
 		}
 	}
 	public void saveFile() {
