@@ -64,6 +64,21 @@ public class PathCurve {
 		return curve;
 	}
 
+	/** The fraction of the length at which the curve passes closest to the point. */
+	public double nearestFraction(Point2D point) {
+		double best = 0.5;
+		double bestDistance = Double.MAX_VALUE;
+		for (int i = 0; i <= 100; i++) {
+			PathCurve part = withIconAt(i / 100.0).toIcon();
+			double distance = part.getEnd().distance(point);
+			if (distance < bestDistance) {
+				bestDistance = distance;
+				best = i / 100.0;
+			}
+		}
+		return best;
+	}
+
 	/** This curve followed by the other, joined by a straight piece if they don't quite meet. */
 	public PathCurve then(PathCurve next) {
 		PathCurve curve = new PathCurve();
