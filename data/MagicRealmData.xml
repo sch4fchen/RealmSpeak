@@ -1,4 +1,4 @@
-<game file_version="1.0" name="Magic Realm" description="Avalon Hill's Fantasy Game">
+<game file_version="1.0" name="Magic Realm" description="Avalon Hill's Fantasy Game" _rndSetup="false">
   <objects>
     <GameObject id="0" name="T Flying Dragon">
       <AttributeBlock blockName="this">
@@ -11266,7 +11266,7 @@
         <attribute original_game="" />
         <attribute print="" />
         <attribute image="highpass" />
-        <attribute facing="light" />
+        <attribute facing="dark" />
         <attribute code="HP" />
         <attribute alt_monsters1_game="" />
         <attribute folder="tiles" />
@@ -11274,19 +11274,19 @@
         <attribute super_realm="" />
       </AttributeBlock>
       <AttributeBlock blockName="normal">
-        <attribute offroad_xy="13.5,50.3" />
+        <attribute offroad_xy="13.3,50.1" />
         <attribute clearing_1_type="mountain" />
-        <attribute clearing_1_xy="67.6,56.6" />
+        <attribute clearing_1_xy="68.3,59.6" />
         <attribute clearing_2_type="mountain" />
-        <attribute clearing_2_xy="49.5,17.4" />
+        <attribute clearing_2_xy="49.1,20.2" />
         <attribute clearing_3_type="caves" />
-        <attribute clearing_3_xy="72.2,32.2" />
+        <attribute clearing_3_xy="71.9,35.1" />
         <attribute clearing_4_type="mountain" />
-        <attribute clearing_4_xy="43.3,52.2" />
+        <attribute clearing_4_xy="44.3,54.3" />
         <attribute clearing_5_type="mountain" />
-        <attribute clearing_5_xy="50.5,78.9" />
+        <attribute clearing_5_xy="50.4,81.1" />
         <attribute clearing_6_type="caves" />
-        <attribute clearing_6_xy="27.8,31.8" />
+        <attribute clearing_6_xy="26.8,34.2" />
         <attribute path_1_from="clearing_1" />
         <attribute path_1_to="clearing_4" />
         <attribute path_1_type="normal" />
@@ -11296,12 +11296,12 @@
         <attribute path_3_from="clearing_3" />
         <attribute path_3_to="clearing_6" />
         <attribute path_3_type="caves" />
+        <attribute path_3_arc="51.6,37.9" />
         <attribute path_3_mid="0.36" />
-        <attribute path_3_arc="51.7,38.1" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="clearing_4" />
         <attribute path_4_type="normal" />
-        <attribute path_4_mid="0.70" />
+        <attribute path_4_mid="0.7" />
         <attribute path_5_from="clearing_2" />
         <attribute path_5_to="N" />
         <attribute path_5_type="normal" />
@@ -11316,46 +11316,46 @@
         <attribute path_8_type="normal" />
       </AttributeBlock>
       <AttributeBlock blockName="enchanted">
-        <attribute offroad_xy="13.5,50.3" />
+        <attribute offroad_xy="12.7,49.4" />
         <attribute clearing_1_type="mountain" />
-        <attribute clearing_1_xy="67.6,60.8" />
+        <attribute clearing_1_xy="67.7,59.6" />
         <attribute clearing_1_magic="P" />
         <attribute clearing_2_type="mountain" />
-        <attribute clearing_2_xy="49.5,17.4" />
+        <attribute clearing_2_xy="48.7,18.6" />
         <attribute clearing_2_magic="P" />
         <attribute clearing_3_type="caves" />
-        <attribute clearing_3_xy="72.2,32.2" />
+        <attribute clearing_3_xy="72.1,34.2" />
         <attribute clearing_3_magic="P" />
         <attribute clearing_4_type="mountain" />
-        <attribute clearing_4_xy="38.5,56.8" />
+        <attribute clearing_4_xy="42.3,56.8" />
         <attribute clearing_4_magic="P" />
         <attribute clearing_5_type="mountain" />
-        <attribute clearing_5_xy="50.5,78.9" />
+        <attribute clearing_5_xy="48.9,80.6" />
         <attribute clearing_5_magic="P" />
         <attribute clearing_6_type="caves" />
-        <attribute clearing_6_xy="27.8,31.8" />
+        <attribute clearing_6_xy="27.2,34.2" />
         <attribute clearing_6_magic="P" />
         <attribute path_1_from="clearing_1" />
         <attribute path_1_to="clearing_4" />
         <attribute path_1_type="normal" />
-        <attribute path_1_arc="58.9,60.4" />
-        <attribute path_1_arc2="60.1,57.0" />
+        <attribute path_1_arc="58.2,59.6" />
+        <attribute path_1_arc2="59.4,56.1" />
         <attribute path_2_from="clearing_1" />
         <attribute path_2_to="clearing_5" />
         <attribute path_2_type="normal" />
-        <attribute path_2_arc="63.1,66.8" />
-        <attribute path_2_arc2="58.6,72.9" />
+        <attribute path_2_arc="62.5,65.9" />
+        <attribute path_2_arc2="57.8,72.0" />
         <attribute path_3_from="clearing_3" />
         <attribute path_3_to="clearing_6" />
         <attribute path_3_type="caves" />
+        <attribute path_3_arc="51.0,37.2" />
         <attribute path_3_mid="0.35" />
-        <attribute path_3_arc="51.7,38.1" />
         <attribute path_4_from="clearing_2" />
         <attribute path_4_to="clearing_4" />
         <attribute path_4_type="normal" />
+        <attribute path_4_arc="45.1,30.7" />
+        <attribute path_4_arc2="41.5,42.4" />
         <attribute path_4_mid="0.66" />
-        <attribute path_4_arc="45.8,31.5" />
-        <attribute path_4_arc2="42.2,43.2" />
         <attribute path_5_from="clearing_2" />
         <attribute path_5_to="N" />
         <attribute path_5_type="normal" />
@@ -64621,13 +64621,33 @@
         <attribute stabbing="" />
         <attribute optional="add" />
         <attribute table="stabbing" />
-		<attribute no_fumble="" />
+        <attribute no_fumble="" />
         <attribute no_riding="" />
         <attributeList keyName="weapon_restrictions">
           <attributeVal N0="sword" />
           <attributeVal N1="spear" />
           <attributeVal N2="dagger" />
         </attributeList>
+      </AttributeBlock>
+    </GameObject>
+    <GameObject id="2490" name="Created by GameWrapper">
+      <AttributeBlock blockName="_gb__">
+        <attribute _v_="1.2.6.8" />
+        <attribute _d__="0" />
+        <attribute _m__="1" />
+        <attribute _gs__="1" />
+        <attribute _weth_="clear" />
+        <attribute _wtdi_="2" />
+        <attribute _seasoff_="-1" />
+      </AttributeBlock>
+    </GameObject>
+    <GameObject id="2491" name="GameObject">
+      <AttributeBlock blockName="_host_preferences_">
+        <attribute h_name__="default" />
+        <attribute g_setup="standard_game" />
+        <attribute g_keyvals="original_game" />
+        <attribute n_brd_use="1" />
+        <attribute start_season="No Seasons" />
       </AttributeBlock>
     </GameObject>
   </objects>
