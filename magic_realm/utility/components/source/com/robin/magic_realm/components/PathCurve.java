@@ -16,9 +16,6 @@ public class PathCurve {
 	/** Where a runaway character's icon sits, as a fraction of the length from the start. */
 	private double iconFraction = 0.5;
 
-	private PathCurve() {
-	}
-
 	/**
 	 * One segment from start to end.
 	 * No controls: straight line.  One control: the quadratic C curve, expressed as a cubic.

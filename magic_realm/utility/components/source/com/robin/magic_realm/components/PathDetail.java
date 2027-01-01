@@ -1,7 +1,6 @@
 package com.robin.magic_realm.components;
 
 import java.awt.*;
-import java.awt.geom.*;
 
 import com.robin.magic_realm.map.Tile;
 

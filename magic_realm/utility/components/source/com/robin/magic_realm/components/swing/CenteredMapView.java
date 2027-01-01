@@ -4,7 +4,6 @@ import java.awt.*;
 import java.awt.event.*;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
-import java.awt.geom.Path2D;
 import java.awt.image.BufferedImage;
 import java.util.*;
 
@@ -1978,14 +1977,13 @@ public class CenteredMapView extends JComponent {
 		}
 		return tileChooser("Select a tile to remove", tileList,hash);
 	}
+
 	/** Draws a curve given in absolute map coordinates, using the current stroke. */
 	private static void drawCurve(Graphics2D g, PathCurve curve, double scale, int sx, int sy) {
 		AffineTransform toScreen = AffineTransform.getTranslateInstance(sx, sy);
 		toScreen.scale(scale, scale);
 		g.draw(toScreen.createTransformedShape(curve.toShape()));
 	}
-
-	// -------------------------------------------------------------------------
 
 	/** Draws the full planned move path by iterating consecutive location pairs and delegating each leg to drawMoveLeg. */
 	private void drawMovePath(Graphics2D g, ArrayList<TileLocation> plot, double scale, int sx, int sy) {
@@ -2051,7 +2049,7 @@ public class CenteredMapView extends JComponent {
 			return;
 		}
 		if (from.isBetweenClearings() && from.hasClearing() && from.getOther() != null && from.getOther().hasClearing() && to.hasClearing()) {
-			ClearingDetail fc     = from.clearing.correctSide();
+			ClearingDetail fc = from.clearing.correctSide();
 			ClearingDetail fOther = from.getOther().clearing.correctSide();
 			PathCurve curve = TileComponent.getClearingPath(fc, fOther);
 			if (curve == null) {

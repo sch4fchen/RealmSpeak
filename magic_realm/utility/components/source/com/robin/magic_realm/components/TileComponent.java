@@ -61,8 +61,6 @@ public class TileComponent extends ChitComponent {
 
 	/**
 	 * Normalizes a clearing to its game-state face (isLightSideUp only, ignoring showFlipside).
-	 * showFlipside is a view-only toggle (user holds Shift to peek at the other side) and must
-	 * not affect character placement — the character hasn't moved.
 	 */
 	private static ClearingDetail gameStateClearing(ClearingDetail c) {
 		TileComponent tile = c.getParent();
@@ -110,12 +108,6 @@ public class TileComponent extends ChitComponent {
 
 	private static PathDetail cpFindEdgePathToTile(ClearingDetail clearing, TileComponent targetTile) {
 		TileComponent tile = clearing.getParent();
-		// Iterate tile.paths directly and use hasClearing() — getConnectedPaths() calls
-		// findConnection() which has a c2 bug that silently drops cross-tile edge paths when
-		// the interior clearing is stored as c2 in PathDetail.
-		// ClearingDetail.equals() ignores side, so a cross-face path matches via hasClearing().
-		// Always prefer the game-state face so we get the correct arc data for the tile's current
-		// enchantment state; fall back to the other face only if no match is found there.
 		ClearingDetail altClearing = tile.getClearing(clearing.getNumString());
 		int gameFace = tile.isLightSideUp() ? NORMAL_INDEX : ENCHANTED_INDEX;
 		int[] faceOrder = { gameFace, 1 - gameFace };
@@ -440,7 +432,7 @@ public class TileComponent extends ChitComponent {
 			String to = (String) hash.get("path_" + i + "_to");
 			String type = (String) hash.get("path_" + i + "_type");
 			String arcPoint = (String) hash.get("path_" + i + "_arc"); // optional
-			String arcPoint2 = (String) hash.get("path_" + i + "_arc2"); // optional second control, for S curves
+			String arcPoint2 = (String) hash.get("path_" + i + "_arc2"); // optional, for S curves
 
 			ClearingDetail fromC = (ClearingDetail) clearingPositionHash.get(from);
 			ClearingDetail toC = (ClearingDetail) clearingPositionHash.get(to);
