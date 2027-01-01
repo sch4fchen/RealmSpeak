@@ -31,6 +31,7 @@ import com.robin.magic_realm.components.GoldSpecialChitComponent;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestDeck;
+import com.robin.magic_realm.components.quest.QuestLoader;
 import com.robin.magic_realm.components.swing.*;
 import com.robin.magic_realm.components.utility.*;
 import com.robin.magic_realm.components.wrapper.*;
@@ -2212,6 +2213,7 @@ public class RealmSpeakFrame extends JFrameWithStatus {
 		prefMan.set("joinEMail",dialog.getText("email"));
 		prefMan.savePreferences();
 		if (dialog.saidOkay()) {
+			QuestLoader.loadAllQuestImagesFromQuestFolder();
 			startRealmGameHandler(
 					ip.trim(),
 					readInt(dialog.getText("port")),

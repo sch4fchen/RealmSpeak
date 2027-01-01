@@ -135,4 +135,22 @@ public class QuestLoader {
 			}
 		}
 	}
+	
+	public static ArrayList<Quest> loadAllQuestImagesFromQuestFolder() {
+		ArrayList<Quest> quests = new ArrayList<>();
+		File questFolder = new File(getQuestFolderPath());
+		if (questFolder.isDirectory() && questFolder.exists()) {
+			File[] questFile = questFolder.listFiles();
+			for (int i = 0; i < questFile.length; i++) {
+				if (questFile[i].getAbsolutePath().endsWith(".rsqst")) {
+					try {
+						unzipAndSaveImagesToCache(questFile[i]);
+					} catch (Exception e) {
+						e.printStackTrace();
+					}
+				}
+			}
+		}
+		return quests;
+	}
 }
