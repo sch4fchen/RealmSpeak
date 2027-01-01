@@ -344,7 +344,7 @@ public class MinorCharacterEditor extends GenericEditor {
 		String iconFolder = QuestConstants.CUSTOM_ASSETS_PATH;
 		String iconName = quest.getName().replace(" ","_")+QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS+name.getText().replace(" ", "_");
 		String iconPath = iconFolder+"/"+iconName;
-		ImageCache._placeImage(iconPath,icon); // Trick the cache to use this icon
+		ImageCache._placeImage(iconPath,icon);
 		this.iconFolder = iconFolder;
 		this.iconType = iconName;
 		setIconFolder(this.iconFolder);

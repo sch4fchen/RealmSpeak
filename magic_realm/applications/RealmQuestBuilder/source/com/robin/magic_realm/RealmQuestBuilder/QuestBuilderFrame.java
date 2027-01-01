@@ -363,27 +363,37 @@ public class QuestBuilderFrame extends JFrame {
 				return;
 		}
 		quest.autoRepair();
-		
-		String dir = FileUtilities.getFilePathString(selectedFile,false,false);
 		ArrayList<File> fileList = new ArrayList<>();
-		File xmlFile = new File(dir+"GameData_CHEATER_.xml");
-		xmlFile.deleteOnExit();
-		quest.getGameData().saveToFile(xmlFile);
-		fileList.add(xmlFile);
 		
 		for (QuestMinorCharacter minorCharacter : quest.getMinorCharacters()) {
-				if (!minorCharacter.getGameObject().getThisAttribute(Constants.ICON_FOLDER).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER)
-					&& !minorCharacter.getGameObject().getThisAttribute(Constants.ICON_TYPE).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE)) {
+			if (!minorCharacter.getGameObject().getThisAttribute(Constants.ICON_FOLDER).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_FOLDER)
+				&& !minorCharacter.getGameObject().getThisAttribute(Constants.ICON_TYPE).matches(QuestConstants.DEFAULT_MINOR_CHARACTER_ICON_TYPE)) {
+				String oldIconFolder = minorCharacter.getGameObject().getThisAttribute(Constants.ICON_FOLDER);
+				String oldIconName = minorCharacter.getGameObject().getThisAttribute(Constants.ICON_TYPE);
+				String oldIconPath = oldIconFolder+"/"+oldIconName;
+				
 				RealmComponent rc = RealmComponent.getRealmComponent(minorCharacter.getGameObject());
 				String iconFolder = QuestConstants.CUSTOM_ASSETS_PATH;
 				String iconName = quest.getName().replace(" ","_")+QuestConstants.CUSTOM_ICON_PATH_MINOR_CHARACTERS+rc.getName().replace(" ", "_");
 				String iconPath = iconFolder+"/"+iconName;
+				if (!oldIconPath.matches(iconPath)) {
+					ImageCache._placeImage(iconPath,ImageCache.getIcon(oldIconPath));
+					minorCharacter.getGameObject().setThisAttribute(Constants.ICON_FOLDER,iconFolder);
+					minorCharacter.getGameObject().setThisAttribute(Constants.ICON_TYPE,iconName);
+				}
+				
 				File symbolFile = new File(iconName+IMAGE_EXTENSION);
 				exportImage(symbolFile,ImageCache.getIcon(iconPath));
 				symbolFile.deleteOnExit();
 				fileList.add(symbolFile);
 			}
 		}
+		
+		String dir = FileUtilities.getFilePathString(selectedFile,false,false);
+		File xmlFile = new File(dir+"GameData_CHEATER_.xml");
+		xmlFile.deleteOnExit();
+		quest.getGameData().saveToFile(xmlFile);
+		fileList.add(xmlFile);
 		
 		ZipUtilities.zip(selectedFile,fileList.toArray(new File[fileList.size()]));
 		setFile(selectedFile);
@@ -688,6 +698,7 @@ public class QuestBuilderFrame extends JFrame {
 			public void caretUpdate(CaretEvent e) {
 				quest.setName(questName.getText());
 				updateCard();
+				
 			}
 		});
 		ComponentTools.lockComponentSize(questName, 300, 25);

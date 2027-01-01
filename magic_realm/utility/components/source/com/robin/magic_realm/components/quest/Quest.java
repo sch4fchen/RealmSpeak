@@ -106,8 +106,7 @@ public class Quest extends GameObjectWrapper {
 		}
 
 		// Remove unused objects (but only when quest is in a gamedata by itself)
-		if (!getGameData().getGameName().equals(GAME_DATA_NAME))
-			return;
+		if (!getGameData().getGameName().equals(GAME_DATA_NAME)) return;
 		ArrayList<GameObject> toRemove = new ArrayList<>();
 		for (GameObject go : getGameData().getGameObjects()) {
 			if (go.getId() > 0 && go.getHeldBy() == null) { // Not the quest, and not held by anything... get rid of it!!
