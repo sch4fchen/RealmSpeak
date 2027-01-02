@@ -853,6 +853,39 @@ public class Quest extends GameObjectWrapper {
 		}
 		JOptionPane.showMessageDialog(frame, area, title, JOptionPane.PLAIN_MESSAGE, icon);
 	}
+	public static void showQuestMessageWithImage(JFrame frame,Quest quest,String message1,String message2,String title,RealmComponent rc) {
+		Box display = Box.createVerticalBox();
+		JTextArea area1 = new JTextArea();
+		area1.setFont(Constants.RESULT_FONT);
+		area1.setText(message1);
+		area1.setWrapStyleWord(true);
+		area1.setLineWrap(true);
+		area1.setEditable(false);
+		area1.setOpaque(false);
+		area1.setSize(600, CardComponent.CARD_HEIGHT);
+		JTextArea area2 = new JTextArea();
+		area2.setFont(Constants.RESULT_FONT);
+		area2.setText(message2);
+		area2.setWrapStyleWord(true);
+		area2.setLineWrap(true);
+		area2.setEditable(false);
+		area2.setOpaque(false);
+		area2.setSize(600, CardComponent.CARD_HEIGHT);
+		display.add(area1);
+		display.add(area2);
+		QuestCardComponent card = (QuestCardComponent)RealmComponent.getRealmComponent(quest.getGameObject());
+		ImageIcon icon = null;
+		if (rc==null) {
+			icon = card.getFaceUpIcon();
+		}
+		else {
+			IconGroup group = new IconGroup(IconGroup.HORIZONTAL,5);
+			group.addIcon(card.getFaceUpIcon());
+			group.addIcon(rc.getFaceUpIcon());
+			icon = group;
+		}
+		JOptionPane.showMessageDialog(frame, display, title, JOptionPane.PLAIN_MESSAGE, icon);
+	}
 	public boolean isMultipleUse() {
 		return getBoolean(QuestConstants.QUEST_MULTIPLE_USE);
 	}

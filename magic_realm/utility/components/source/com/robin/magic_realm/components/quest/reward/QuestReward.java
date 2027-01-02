@@ -54,6 +54,7 @@ public abstract class QuestReward extends AbstractQuestObject {
 		Heal,
 		Hireling,
 		Information,
+		InformationImage,
 		Item,
 		Journal,
 		KillDenizen,
@@ -164,6 +165,7 @@ public abstract class QuestReward extends AbstractQuestObject {
 				case Heal:						return "Heals action chits of the character.";
 				case Hireling:					return "Add or remove a hireling.";
 				case Information:				return "Displays a dialog with information in it.  This is a good way to inform the player what is happening.";
+				case InformationImage:			return "Displays a dialog with and image and information in it.  This is a good way to inform the player what is happening.";
 				case Item:						return "Add an item to the character inventory, or take one away (placed to location defined by 'LostInventoryToLocation/Default').  Allows for choosing items from a group.";
 				case Journal:					return "Add or update a journal entry for this quest.";
 				case KillDenizen:				return "Kills a denizen.";
@@ -430,6 +432,9 @@ public abstract class QuestReward extends AbstractQuestObject {
 				break;
 			case Information:
 				reward = new QuestRewardInformation(go);
+				break;
+			case InformationImage:
+				reward = new QuestRewardInformationImage(go);
 				break;
 			case Item:
 				reward = new QuestRewardItem(go);
