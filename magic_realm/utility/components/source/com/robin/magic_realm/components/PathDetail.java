@@ -151,6 +151,9 @@ public class PathDetail implements Comparable {
 		}
 		return null;
 	}
+	public int getNum() {
+		return num;
+	}
 	public String getType() {
 		return type;
 	}

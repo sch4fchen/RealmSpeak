@@ -65,11 +65,11 @@ public class CenteredMapView extends JComponent {
 	private static final Font MAP_ATTENTION_FONT_SMALL = new Font("Arial",Font.BOLD,16);
 	private static final Stroke THIN_STROKE = new BasicStroke(2);
 	private static final Stroke THICK_STROKE = new BasicStroke(3);
-	private static final Stroke PLOT_PATH_STROKE = new BasicStroke(10.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
+	static final Stroke PLOT_PATH_STROKE = new BasicStroke(10.0f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
 	private static final Stroke PLOT_PATH_LEGACY_STROKE = new BasicStroke(5,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND);
 	private static final Stroke PLOT_OFFROAD_PATH_LEGACY_STROKE = new BasicStroke(5,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND,1.0f,DASH,0);
 	private static final Color HIGHLIGHT_COLOR = new Color(255,255,255,120);
-	private static final Color PLOT_PATH_COLOR = new Color(255,255,0,128);
+	static final Color PLOT_PATH_COLOR = new Color(255,255,0,128);
 	
 	private static double MIN_SCALE = 0.1;
 	private static double MAX_SCALE = 1.0;

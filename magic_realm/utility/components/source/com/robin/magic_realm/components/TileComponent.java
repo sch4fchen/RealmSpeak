@@ -322,6 +322,16 @@ public class TileComponent extends ChitComponent {
 		return gameObject.getThisAttribute(RealmComponent.TILE_TYPE);
 	}
 
+	/** The given side's paths, whichever side is showing. */
+	public ArrayList<PathDetail> getPaths(int side) {
+		return paths[side];
+	}
+
+	/** Resource path of the given side's year-round artwork. */
+	public String getArtworkPath(int side) {
+		return tileImagePath[side].get(DEFAULT_IMAGE_PATH);
+	}
+
 	public static Hashtable<String, Point> getEdgePositionHash() {
 		Hashtable<String, Point> edgePositionHash = new Hashtable<>();
 		edgePositionHash.put("S", new Point(TILE_WIDTH >> 1, TILE_HEIGHT));

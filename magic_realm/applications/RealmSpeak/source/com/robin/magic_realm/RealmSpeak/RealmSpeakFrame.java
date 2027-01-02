@@ -230,6 +230,7 @@ public class RealmSpeakFrame extends JFrameWithStatus {
 			protected JMenuItem launchGameEditor;
 			protected JMenuItem launchTileEditor;
 			protected JMenuItem launchRealmViewer;
+			protected JMenuItem launchTileGallery;
 	
 	public RealmSpeakFrame() {
 		initComponents();
@@ -1692,6 +1693,13 @@ public class RealmSpeakFrame extends JFrameWithStatus {
 			}
 		});
 		toolMenu.add(launchRealmViewer);
+		launchTileGallery = new JMenuItem("Tile Path Gallery");
+		launchTileGallery.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent ev) {
+				launchTileGalleryProcess();
+			}
+		});
+		toolMenu.add(launchTileGallery);
 		menu.add(toolMenu);
 		
 		setJMenuBar(menu);
@@ -2457,6 +2465,21 @@ public class RealmSpeakFrame extends JFrameWithStatus {
 			int weeksUsed = (i-1)/diw;
 			int v = vps - (vpPerWeek * weeksUsed);
 			System.out.println("day "+i+" vps "+v);
+		}
+	}
+	/**
+	 * Runs the gallery as its own program: loading it resets the shared component cache,
+	 * and closing its window exits, neither of which may happen to a game in progress.
+	 */
+	private void launchTileGalleryProcess() {
+		try {
+			new ProcessBuilder(new File(System.getProperty("java.home"),"bin/java").getPath(),
+					"-cp",System.getProperty("java.class.path"),TileGallery.class.getName())
+				.inheritIO()
+				.start();
+		}
+		catch (IOException ex) {
+			JOptionPane.showMessageDialog(this,"Unable to start the Tile Path Gallery: "+ex.getMessage(),"Tile Path Gallery",JOptionPane.ERROR_MESSAGE);
 		}
 	}
 	public static void main(String[]args) {
