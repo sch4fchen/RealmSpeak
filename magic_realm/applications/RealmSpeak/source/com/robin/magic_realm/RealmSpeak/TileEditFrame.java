@@ -924,15 +924,16 @@ public class TileEditFrame extends JFrame {
 				double dist = Math.sqrt(dx*dx + dy*dy);
 				if (dist > 0) {
 					double fraction = Math.sqrt((Math.pow(((pos.x-c1Pos.x)),2) + Math.pow(((pos.y-c1Pos.y)),2)))/dist;
-					fraction = Math.max(0.0, Math.min(1.0, fraction));
-					selected.setMid(fraction);
+					if (fraction>0 && fraction>1) {
+						selected.setMid(fraction);
+						activeTile.didChange();
+						activeTile.repaint();
+					}
 				}
 				
 				editMidPoint=false;
 				addMidButton.setSelected(false);
-				activeTile.didChange();
 				updateControls();
-				activeTile.repaint();
 			}
 		}
 	}
