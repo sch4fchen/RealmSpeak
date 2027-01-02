@@ -2456,17 +2456,6 @@ public class RealmSpeakFrame extends JFrameWithStatus {
 			chit.display(mainFrame,null);
 		}
 	}
-	public static void _main(String[] args) {
-		int vps = 5;
-		int dim = 28;
-		int diw = dim/4;
-		int vpPerWeek = vps/4;
-		for (int i=1;i<=28;i++) {
-			int weeksUsed = (i-1)/diw;
-			int v = vps - (vpPerWeek * weeksUsed);
-			System.out.println("day "+i+" vps "+v);
-		}
-	}
 	/**
 	 * Runs the gallery as its own program: loading it resets the shared component cache,
 	 * and closing its window exits, neither of which may happen to a game in progress.
@@ -2480,6 +2469,17 @@ public class RealmSpeakFrame extends JFrameWithStatus {
 		}
 		catch (IOException ex) {
 			JOptionPane.showMessageDialog(this,"Unable to start the Tile Path Gallery: "+ex.getMessage(),"Tile Path Gallery",JOptionPane.ERROR_MESSAGE);
+		}
+	}
+	public static void _main(String[] args) {
+		int vps = 5;
+		int dim = 28;
+		int diw = dim/4;
+		int vpPerWeek = vps/4;
+		for (int i=1;i<=28;i++) {
+			int weeksUsed = (i-1)/diw;
+			int v = vps - (vpPerWeek * weeksUsed);
+			System.out.println("day "+i+" vps "+v);
 		}
 	}
 	public static void main(String[]args) {

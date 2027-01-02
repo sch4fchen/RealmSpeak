@@ -5,6 +5,7 @@ Version 1.2.6.8
 NEW FEATURES:
 # In-App Updater
 # Alternative drawing for move path
+# TileGallery
 QUEST UPDATE:
 # Custom icons for Minor Characters
 # QuestRewardMarkTile
