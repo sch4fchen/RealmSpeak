@@ -75,6 +75,7 @@ public class QuestConstants {
 	public static String CUSTOM_ASSETS_PATH = "rsqst_assets";
 	public static String CUSTOM_QUEST_PATH = "_rsqst_";
 	public static String CUSTOM_ICON_PATH_MINOR_CHARACTERS = CUSTOM_QUEST_PATH+"minorCharacter_";
+	public static String CUSTOM_FILE_PATH = CUSTOM_QUEST_PATH+"image_";
 	public static String DEFAULT_MINOR_CHARACTER_ICON_FOLDER = "traveler";
 	public static String DEFAULT_MINOR_CHARACTER_ICON_TYPE = "t1";
 }

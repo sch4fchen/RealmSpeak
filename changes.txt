@@ -1,12 +1,10 @@
-Quests: Display custom image (with optional text above and below the image)
-Scenarios (Tutorials): separate XML files with rules configuration (default, community, super realm, +customizing), setup, and custom settings: preselecting character, starting position, preselecting tiles, preselecting quests
-
 Version 1.2.6.8
 NEW FEATURES:
 # In-App Updater
 # Alternative drawing for move path
 # TileGallery
 QUEST UPDATE:
+# QuestRewardInformationImage
 # Custom icons for Minor Characters
 # QuestRewardMarkTile
 # QuestRewardMarkGate

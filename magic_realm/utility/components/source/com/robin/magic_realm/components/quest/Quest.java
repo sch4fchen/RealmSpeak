@@ -853,7 +853,7 @@ public class Quest extends GameObjectWrapper {
 		}
 		JOptionPane.showMessageDialog(frame, area, title, JOptionPane.PLAIN_MESSAGE, icon);
 	}
-	public static void showQuestMessageWithImage(JFrame frame,Quest quest,String message1,String message2,String title,RealmComponent rc) {
+	public static void showQuestMessageWithImage(JFrame frame,Quest quest,ImageIcon image,String message1,String message2,String title,RealmComponent rc) {
 		Box display = Box.createVerticalBox();
 		JTextArea area1 = new JTextArea();
 		area1.setFont(Constants.RESULT_FONT);
@@ -872,6 +872,7 @@ public class Quest extends GameObjectWrapper {
 		area2.setOpaque(false);
 		area2.setSize(600, CardComponent.CARD_HEIGHT);
 		display.add(area1);
+		display.add(new JLabel(image));
 		display.add(area2);
 		QuestCardComponent card = (QuestCardComponent)RealmComponent.getRealmComponent(quest.getGameObject());
 		ImageIcon icon = null;

@@ -21,6 +21,7 @@ public class QuestPropertyBlock {
 		TextArea, 
 		TextLine,
 		CompanionSelector,
+		FileSelector
 	}
 
 	private String keyName;

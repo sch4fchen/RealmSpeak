@@ -3,12 +3,16 @@ package com.robin.magic_realm.RealmQuestBuilder;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import javax.swing.*;
+import javax.swing.filechooser.FileFilter;
 import javax.swing.text.*;
 
 import com.robin.game.objects.*;
+import com.robin.general.io.FileManager;
+import com.robin.general.io.FileUtilities;
 import com.robin.general.swing.*;
 import com.robin.magic_realm.RealmQuestBuilder.QuestPropertyBlock.FieldType;
 import com.robin.magic_realm.components.ChitComponent;
@@ -28,10 +32,35 @@ public abstract class QuestBlockEditor extends GenericEditor {
 	private GameObjectWrapper go;
 	private ChitTypePanel chitTypePanel; // important to remember this one, in case it is used
 	
+	private FileManager graphicsManager;
+	
+	private String[] ACCEPT_EXT = {".png",".gif",".jpg"};
+	private FileFilter loadFileFilter = new FileFilter() {
+		public boolean accept(File f) {
+			if (f.isDirectory()) {
+				return true;
+			}
+			else if (f.isFile()) {
+				for (int i=0;i<ACCEPT_EXT.length;i++) {
+					if (f.getPath().toLowerCase().endsWith(ACCEPT_EXT[i])) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		public String getDescription() {
+			return "Graphics Files (*.png,*.gif,*.jpg)";
+		}
+	};
+	
 	public QuestBlockEditor(JFrame parent, GameData realmSpeakData, GameObjectWrapper go) {
 		super(parent, realmSpeakData);
 		this.parent = parent;
 		this.go = go;
+		graphicsManager = new FileManager(parent,"JPG Files (*.jpg)","jpg");
+		graphicsManager.setLoadFileFilter(loadFileFilter);
 	}
 	public void setVisible(boolean val) {
 		if (!propertyBlocks.isEmpty()) {
@@ -93,6 +122,10 @@ public abstract class QuestBlockEditor extends GenericEditor {
 					go.setList(block.getKeyName(),((ChitTypePanel)block.getComponent()).getChitTypeList());
 					break;
 				case CompanionSelector:
+					go.setString(QuestConstants.KEY_PREFIX+block.getKeyName(),((JLabel)block.getComponent()).getText());
+					go.setString(QuestConstants.VALUE_PREFIX+block.getKeyName(),block.getComponent().getToolTipText());
+					break;
+				case FileSelector:
 					go.setString(QuestConstants.KEY_PREFIX+block.getKeyName(),((JLabel)block.getComponent()).getText());
 					go.setString(QuestConstants.VALUE_PREFIX+block.getKeyName(),block.getComponent().getToolTipText());
 					break;
@@ -253,6 +286,30 @@ public abstract class QuestBlockEditor extends GenericEditor {
 								field.setIcon(chit.getIcon());
 								field.setText(chit.getGameObject().getName());
 								field.setToolTipText(chit.getGameObject().getThisAttribute("query")); // just a hacky way to capture the info
+							}
+						}
+					});
+					break;
+				case FileSelector:
+					JLabel fileLabel = new JLabel();
+					component = fileLabel;
+					String currentFile = go.getString(block.getKeyName());
+					if (currentFile!=null) {
+						currentFile = go.getString(QuestConstants.KEY_PREFIX+block.getKeyName());
+					}
+					fileLabel.setText(currentFile);
+					button = new PropertyButton("...",component,block);
+					button.addActionListener(new ActionListener() {
+						public void actionPerformed(ActionEvent ev) {
+							File file = graphicsManager.getLoadPath();
+							if (file!=null) {
+								String filename = FileUtilities.getFilename(file,false);
+								ImageIcon icon = IconFactory.findIcon(file.getAbsolutePath());
+								String iconFolder = QuestConstants.CUSTOM_ASSETS_PATH;
+								String iconName = QuestConstants.CUSTOM_FILE_PATH+filename.replace(" ", "_");
+								String iconPath = iconFolder+"/"+iconName;
+								ImageCache._placeImage(iconPath,icon);
+								fileLabel.setText(iconPath);
 							}
 						}
 					});

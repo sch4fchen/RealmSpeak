@@ -118,15 +118,11 @@ public class QuestLoader {
 		tempDir.deleteOnExit();
 		
 		for (File imageFile : files) {
-			String filename = FileUtilities.getFilename(imageFile,true);
+			String filename = FileUtilities.getFilename(imageFile,false);
 			if (filename.indexOf(QuestConstants.CUSTOM_QUEST_PATH)>=0) {
 				ImageIcon icon = IconFactory.findIcon(imageFile.getAbsolutePath());
 				String iconFolder = QuestConstants.CUSTOM_ASSETS_PATH;
 				String iconName = filename;
-			    int dotIndex = filename.lastIndexOf('.');
-			    if (dotIndex > 0) {
-			    	iconName = filename.substring(0, dotIndex);
-			    }
 				String iconPath = iconFolder+"/"+iconName;
 				if (!ImageCache.iconExists(iconPath)) {
 					ImageCache._placeImage(iconPath,icon);

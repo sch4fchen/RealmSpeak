@@ -213,6 +213,7 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardInformation.INFORMATION_TEXT, "Information to provide", FieldType.TextArea));
 				break;
 			case InformationImage:
+				list.add(new QuestPropertyBlock(QuestRewardInformationImage.INFORMATION_TEXT2, "Image", FieldType.FileSelector));
 				list.add(new QuestPropertyBlock(QuestRewardInformationImage.INFORMATION_TEXT1, "Information to provide above the image", FieldType.TextArea));
 				list.add(new QuestPropertyBlock(QuestRewardInformationImage.INFORMATION_TEXT2, "Information to provide below the image", FieldType.TextArea));
 				break;

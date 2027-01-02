@@ -1,8 +1,10 @@
 package com.robin.magic_realm.components.quest.reward;
 
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 
 import com.robin.game.objects.GameObject;
+import com.robin.general.swing.IconFactory;
 import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.wrapper.CharacterWrapper;
 
@@ -17,7 +19,12 @@ public class QuestRewardInformationImage extends QuestReward {
 	}
 
 	public void processReward(JFrame frame, CharacterWrapper character) {
-		Quest.showQuestMessageWithImage(frame, getParentQuest(), getString(INFORMATION_TEXT1), getString(INFORMATION_TEXT2), getTitleForDialog(), null);
+		String iconPath = getString(INFORMATION_IMAGE);
+		ImageIcon image = null;
+		if (iconPath!=null) {
+			IconFactory.findIcon(getString(INFORMATION_IMAGE));
+		}
+		Quest.showQuestMessageWithImage(frame, getParentQuest(), image, getString(INFORMATION_TEXT1), getString(INFORMATION_TEXT2), getTitleForDialog(), null);
 	}
 
 	public String getDescription() {
