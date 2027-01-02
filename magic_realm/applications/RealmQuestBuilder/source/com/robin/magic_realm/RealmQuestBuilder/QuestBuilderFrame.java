@@ -22,6 +22,7 @@ import com.robin.general.util.StringUtilities;
 import com.robin.magic_realm.components.EmptyCardComponent;
 import com.robin.magic_realm.components.RealmComponent;
 import com.robin.magic_realm.components.quest.*;
+import com.robin.magic_realm.components.quest.reward.QuestReward;
 import com.robin.magic_realm.components.utility.Constants;
 import com.robin.magic_realm.components.utility.GameFileFilters;
 import com.robin.magic_realm.components.utility.RealmLoader;
@@ -386,6 +387,28 @@ public class QuestBuilderFrame extends JFrame {
 				exportImage(symbolFile,ImageCache.getIcon(iconPath));
 				symbolFile.deleteOnExit();
 				fileList.add(symbolFile);
+			}
+		}
+		
+		for (QuestStep step : quest.getSteps()) {
+			for (QuestReward reward : step.getRewards()) {
+				if (reward.getGameObject().hasAttribute(Quest.QUEST_BLOCK,QuestConstants.IMAGE) && reward.getGameObject().hasAttribute(Quest.QUEST_BLOCK, QuestConstants.IMAGE+QuestConstants.SHORT_NAME)) {
+					String oldIconPath = reward.getGameObject().getAttribute(Quest.QUEST_BLOCK, QuestConstants.IMAGE);
+					
+					String fileName=reward.getGameObject().getAttribute(Quest.QUEST_BLOCK, QuestConstants.IMAGE+QuestConstants.SHORT_NAME);
+					String iconFolder = QuestConstants.CUSTOM_ASSETS_PATH;
+					String iconName = quest.getName().replace(" ","_")+QuestConstants.CUSTOM_IMAGE_PATH+fileName.replace(" ", "_");
+					String iconPath = iconFolder+"/"+iconName;
+					if (!oldIconPath.matches(iconPath)) {
+						ImageCache._placeImage(iconPath,ImageCache.getIcon(oldIconPath));
+						reward.getGameObject().setAttribute(Quest.QUEST_BLOCK,QuestConstants.IMAGE,iconPath);
+					}
+					
+					File symbolFile = new File(iconName+IMAGE_EXTENSION);
+					exportImage(symbolFile,ImageCache.getIcon(iconPath));
+					symbolFile.deleteOnExit();
+					fileList.add(symbolFile);
+				}
 			}
 		}
 		

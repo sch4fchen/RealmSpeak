@@ -871,9 +871,13 @@ public class Quest extends GameObjectWrapper {
 		area2.setEditable(false);
 		area2.setOpaque(false);
 		area2.setSize(600, CardComponent.CARD_HEIGHT);
-		display.add(area1);
+		if (message1!=null && !message1.isEmpty()) {
+			display.add(area1);
+		}
 		display.add(new JLabel(image));
-		display.add(area2);
+		if (message2!=null && !message2.isEmpty()) {
+			display.add(area2);
+		}
 		QuestCardComponent card = (QuestCardComponent)RealmComponent.getRealmComponent(quest.getGameObject());
 		ImageIcon icon = null;
 		if (rc==null) {

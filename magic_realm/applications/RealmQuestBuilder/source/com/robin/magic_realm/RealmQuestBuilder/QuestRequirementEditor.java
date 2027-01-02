@@ -22,7 +22,7 @@ public class QuestRequirementEditor extends QuestBlockEditor {
 	private QuestRequirement requirement;
 
 	public QuestRequirementEditor(JFrame parent, GameData realmSpeakData, Quest quest, QuestRequirement requirement) {
-		super(parent, realmSpeakData, requirement);
+		super(parent, realmSpeakData, requirement, quest);
 		this.quest = quest;
 		this.requirement = requirement;
 		setLocationRelativeTo(parent);

@@ -17,6 +17,7 @@ import com.robin.general.swing.*;
 import com.robin.magic_realm.RealmQuestBuilder.QuestPropertyBlock.FieldType;
 import com.robin.magic_realm.components.ChitComponent;
 import com.robin.magic_realm.components.RealmComponent;
+import com.robin.magic_realm.components.quest.Quest;
 import com.robin.magic_realm.components.quest.QuestConstants;
 import com.robin.magic_realm.components.quest.reward.QuestRewardItem;
 import com.robin.magic_realm.components.swing.RealmObjectChooser;
@@ -30,6 +31,7 @@ public abstract class QuestBlockEditor extends GenericEditor {
 	private JFrame parent;
 	private ArrayList<QuestPropertyBlock> propertyBlocks;
 	private GameObjectWrapper go;
+	private Quest quest;
 	private ChitTypePanel chitTypePanel; // important to remember this one, in case it is used
 	
 	private FileManager graphicsManager;
@@ -55,10 +57,11 @@ public abstract class QuestBlockEditor extends GenericEditor {
 		}
 	};
 	
-	public QuestBlockEditor(JFrame parent, GameData realmSpeakData, GameObjectWrapper go) {
+	public QuestBlockEditor(JFrame parent, GameData realmSpeakData, GameObjectWrapper go, Quest quest) {
 		super(parent, realmSpeakData);
 		this.parent = parent;
 		this.go = go;
+		this.quest = quest;
 		graphicsManager = new FileManager(parent,"JPG Files (*.jpg)","jpg");
 		graphicsManager.setLoadFileFilter(loadFileFilter);
 	}
@@ -126,8 +129,8 @@ public abstract class QuestBlockEditor extends GenericEditor {
 					go.setString(QuestConstants.VALUE_PREFIX+block.getKeyName(),block.getComponent().getToolTipText());
 					break;
 				case FileSelector:
-					go.setString(QuestConstants.KEY_PREFIX+block.getKeyName(),((JLabel)block.getComponent()).getText());
-					go.setString(QuestConstants.VALUE_PREFIX+block.getKeyName(),block.getComponent().getToolTipText());
+					go.setString(block.getKeyName()+QuestConstants.SHORT_NAME,((JLabel)block.getComponent()).getText());
+					go.setString(block.getKeyName(),block.getComponent().getToolTipText());
 					break;
 			}
 		}
@@ -293,11 +296,8 @@ public abstract class QuestBlockEditor extends GenericEditor {
 				case FileSelector:
 					JLabel fileLabel = new JLabel();
 					component = fileLabel;
-					String currentFile = go.getString(block.getKeyName());
-					if (currentFile!=null) {
-						currentFile = go.getString(QuestConstants.KEY_PREFIX+block.getKeyName());
-					}
-					fileLabel.setText(currentFile);
+					fileLabel.setText(go.getString(block.getKeyName()+QuestConstants.SHORT_NAME));
+					fileLabel.setToolTipText(go.getString(block.getKeyName()));
 					button = new PropertyButton("...",component,block);
 					button.addActionListener(new ActionListener() {
 						public void actionPerformed(ActionEvent ev) {
@@ -306,10 +306,11 @@ public abstract class QuestBlockEditor extends GenericEditor {
 								String filename = FileUtilities.getFilename(file,false);
 								ImageIcon icon = IconFactory.findIcon(file.getAbsolutePath());
 								String iconFolder = QuestConstants.CUSTOM_ASSETS_PATH;
-								String iconName = QuestConstants.CUSTOM_FILE_PATH+filename.replace(" ", "_");
+								String iconName = quest.getName().replace(" ", "_")+QuestConstants.CUSTOM_IMAGE_PATH+filename.replace(" ", "_");
 								String iconPath = iconFolder+"/"+iconName;
 								ImageCache._placeImage(iconPath,icon);
-								fileLabel.setText(iconPath);
+								fileLabel.setText(filename);
+								fileLabel.setToolTipText(iconPath);
 							}
 						}
 					});

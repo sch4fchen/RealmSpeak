@@ -7,6 +7,8 @@ public class QuestConstants {
 	
 	public static final String KEY_PREFIX = "k";
 	public static final String VALUE_PREFIX = "v";
+	public static final String SHORT_NAME = "_short_name_";
+	public static final String IMAGE = "_image";
 	public static final String QUEST_MARK = "_qmark__";
 	
 	public static final int ALL_VALUE = 999;
@@ -75,7 +77,7 @@ public class QuestConstants {
 	public static String CUSTOM_ASSETS_PATH = "rsqst_assets";
 	public static String CUSTOM_QUEST_PATH = "_rsqst_";
 	public static String CUSTOM_ICON_PATH_MINOR_CHARACTERS = CUSTOM_QUEST_PATH+"minorCharacter_";
-	public static String CUSTOM_FILE_PATH = CUSTOM_QUEST_PATH+"image_";
+	public static String CUSTOM_IMAGE_PATH = CUSTOM_QUEST_PATH+"image_";
 	public static String DEFAULT_MINOR_CHARACTER_ICON_FOLDER = "traveler";
 	public static String DEFAULT_MINOR_CHARACTER_ICON_TYPE = "t1";
 }

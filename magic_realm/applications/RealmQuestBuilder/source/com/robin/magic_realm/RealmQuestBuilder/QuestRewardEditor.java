@@ -26,7 +26,7 @@ public class QuestRewardEditor extends QuestBlockEditor {
 	private static final String[] RewardGroups = { QuestReward.ALL_REWARD_GROUP, "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
 
 	public QuestRewardEditor(JFrame parent, GameData realmSpeakData, Quest quest, QuestReward reward) {
-		super(parent, realmSpeakData, reward);
+		super(parent, realmSpeakData, reward, quest);
 		this.quest = quest;
 		this.reward = reward;
 		setLocationRelativeTo(parent);
@@ -213,7 +213,7 @@ public class QuestRewardEditor extends QuestBlockEditor {
 				list.add(new QuestPropertyBlock(QuestRewardInformation.INFORMATION_TEXT, "Information to provide", FieldType.TextArea));
 				break;
 			case InformationImage:
-				list.add(new QuestPropertyBlock(QuestRewardInformationImage.INFORMATION_TEXT2, "Image", FieldType.FileSelector));
+				list.add(new QuestPropertyBlock(QuestRewardInformationImage.INFORMATION_IMAGE, "Image", FieldType.FileSelector));
 				list.add(new QuestPropertyBlock(QuestRewardInformationImage.INFORMATION_TEXT1, "Information to provide above the image", FieldType.TextArea));
 				list.add(new QuestPropertyBlock(QuestRewardInformationImage.INFORMATION_TEXT2, "Information to provide below the image", FieldType.TextArea));
 				break;
